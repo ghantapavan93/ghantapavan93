@@ -201,105 +201,108 @@ def browser_frame(x: float, y: float, w: float, uri: str, ratio: float, host: st
 
 HERO = {
     "name": "Pavankalyan Ghanta",
-    "roles": "AI ENGINEER  /  FULL STACK ENGINEER  /  PRODUCT BUILDER",
-    "line": "I learn how a business works, find the problem worth solving and build the software around it.",
-    "stats": [
-        ("270,000", "people in the 100 Miles of Summer", "community we are building for"),
-        ("QUANTUM", "the AI health coach I proposed and built,", "used by 10,000+ subscribers"),
-    ],
-    "capabilities": ["AI SYSTEMS", "FULL STACK", "RELIABILITY", "OPERATIONS", "PRODUCT"],
-    "selected": ["Backstop", "Move Relay", "Verity", "ShelfTrace", "Revenue Signal", "Recovery Agent"],
+    "roles": "AI ENGINEER  /  AGENTIC AI  /  FULL STACK ENGINEER  /  PRODUCT BUILDER",
+    "headline": ["I get curious about how things work,", "and even more curious about what they could become."],
+    "line": ["That curiosity has taken me from university research to building AI products, working",
+             "with founders and exploring businesses across industries."],
+    "now": "CURRENTLY BUILDING AT 100 MILES OF SUMMER",
+    # The rail at the bottom: what meets in every product I build.
+    "rail": ["AGENTIC AI", "FULL STACK", "ARCHITECTURE", "PRODUCT DESIGN"],
+    "center": "PRODUCT ENGINEERING",
 }
 
 
 def build_hero(theme: str) -> str:
     c = THEMES[theme]
-    W, H = 960, 560
+    W, H = 960, 450
     x0 = 48
     body: list[str] = []
 
-    # Top rail: name tag on the left, a live "building" status on the right.
-    body.append(f'<g class="rise" {delay(0)}>'
-                + text(x0, 46, "PAVANKALYAN GHANTA", size=11.5, fill=c['dim'], family='mono', spacing=2.5)
-                + f'<circle class="pulse" cx="{W - 136}" cy="42" r="4" fill="{c["copper"]}"/>'
-                + f'<circle cx="{W - 136}" cy="42" r="8" fill="none" stroke="{c["copper"]}" stroke-opacity=".35"/>'
-                + text(W - 48, 46, "BUILDING", size=11.5, fill=c['copper'], family='mono', anchor='end', spacing=2.5)
-                + "</g>")
+    # Top rail: name on the left, where I am right now on the right.
+    body.append(text(x0, 46, "HELLO, I'M PAVAN", size=11.5, fill=c['dim'], family='mono', spacing=2.5))
+    now_w = len(HERO["now"]) * 8.75
+    body.append(f'<circle class="pulse" cx="{W - x0 - now_w - 16:.1f}" cy="42" r="4" fill="{c["copper"]}"/>'
+                f'<circle cx="{W - x0 - now_w - 16:.1f}" cy="42" r="8" fill="none" stroke="{c["copper"]}" stroke-opacity=".35"/>'
+                + text(W - x0, 46, HERO["now"], size=11.5, fill=c['copper'], family='mono', anchor='end', spacing=1.6))
     body.append(f'<line x1="{x0}" x2="{W - x0}" y1="66" y2="66" stroke="{c["line"]}"/>')
 
-    # Portrait and identity.
-    photo = portrait_uri(176)
-    body.append(f"""<g class="rise" {delay(0.1)}>
-  <clipPath id="face"><circle cx="{x0 + 44}" cy="128" r="44"/></clipPath>
-  <image x="{x0}" y="84" width="88" height="88" href="{photo}" xlink:href="{photo}" clip-path="url(#face)"/>
-  <circle cx="{x0 + 44}" cy="128" r="44" fill="none" stroke="{c['copper']}" stroke-width="1.5"/>
-  <circle cx="{x0 + 44}" cy="128" r="52" fill="none" stroke="{c['copper']}" stroke-opacity=".25" stroke-dasharray="2 5"/>
-</g>""")
-    body.append(f'<g class="rise" {delay(0.2)}>' + text(x0 + 116, 112, HERO["roles"], size=12, fill=c['copper'],
-                                                         family='mono', weight=600, spacing=1.6) + "</g>")
-    body.append(f'<g class="rise" {delay(0.28)}>' + text(x0 + 114, 160, HERO["name"], size=46, fill=c['text'],
-                                                          weight=800, spacing=-1.2) + "</g>")
-    body.append(f'<g class="rise" {delay(0.38)}>' + text(x0, 214, HERO["line"], size=17.5, fill=c['soft']) + "</g>")
+    # A small portrait beside the roles. The words carry the intro, not the photo.
+    photo = portrait_uri(128)
+    body.append(f"""<clipPath id="face"><circle cx="{x0 + 30}" cy="124" r="30"/></clipPath>
+<image x="{x0}" y="94" width="60" height="60" href="{photo}" xlink:href="{photo}" clip-path="url(#face)"/>
+<circle cx="{x0 + 30}" cy="124" r="30" fill="none" stroke="{c['copper']}" stroke-width="1.4"/>""")
+    body.append(text(x0 + 80, 118, HERO["name"], size=22, fill=c['text'], weight=800, spacing=-0.4))
+    body.append(text(x0 + 80, 142, HERO["roles"], size=11.5, fill=c['copper'], family='mono', weight=600, spacing=1.3))
 
-    # Left column: two evidence cards.
-    for i, (big, l1, l2) in enumerate(HERO["stats"]):
-        y = 246 + i * 112
-        body.append(f"""<g class="rise" {delay(0.5 + i * 0.15)}>
-  <rect x="{x0}" y="{y}" width="404" height="96" rx="14" fill="{c['panel']}" stroke="{c['line']}"/>
-  <rect x="{x0}" y="{y + 18}" width="3" height="60" rx="1.5" fill="{c['copper'] if i == 0 else c['ice']}"/>
-  {text(x0 + 24, y + 50, big, size=34, fill=c['text'], weight=800, spacing=-0.8)}
-  {text(x0 + 24, y + 72, l1, size=13.5, fill=c['soft'])}
-  {text(x0 + 24, y + 88, l2, size=13.5, fill=c['soft'])}
-</g>""")
+    # The headline is a sentence about me, not a list of titles.
+    for i, line in enumerate(HERO["headline"]):
+        body.append(text(x0 - 2, 214 + i * 42, line, size=33, fill=c['text'], weight=800, spacing=-1))
+    for i, line in enumerate(HERO["line"]):
+        body.append(text(x0, 300 + i * 24, line, size=16.5, fill=c['soft']))
 
-    # Right column: how the capabilities meet in a product, as a small orbit.
-    cx, cy, r = 704, 362, 70
-    body.append(f'<g class="rise" {delay(0.55)}>'
-                f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{c["line"]}" stroke-dasharray="3 6"/>'
-                f'<circle cx="{cx}" cy="{cy}" r="{r + 52}" fill="none" stroke="{c["line"]}" stroke-opacity=".6"/>'
-                "</g>")
-    nodes = HERO["capabilities"][:4]
-    for i, label in enumerate(nodes):
-        angle = math.radians(-135 + i * 90)
-        nx, ny = cx + (r + 52) * math.cos(angle), cy + (r + 52) * math.sin(angle)
-        length = math.dist((cx, cy), (nx, ny))
-        body.append(f'<line class="draw" x1="{cx}" y1="{cy}" x2="{nx:.1f}" y2="{ny:.1f}" stroke="{c["ice"]}" '
-                    f'stroke-opacity=".55" stroke-dasharray="{length:.0f}" style="--len:{length:.0f};animation-delay:{0.7 + i * 0.12:.2f}s"/>')
-        # A packet travels from each capability into the product, once.
-        body.append(playhead(f"M{nx:.1f},{ny:.1f} L{cx},{cy}", 0.1 + i * 0.12, 0.3 + i * 0.12, 7.0, c["ice"], r=3))
+    # Capability rail: four disciplines flow into the product.
+    ry = 392
+    body.append(f'<line x1="{x0}" x2="{W - x0}" y1="{ry}" y2="{ry}" stroke="{c["line"]}"/>')
+    cw = len(HERO["center"]) * 9.4 + 40
+    cx = W / 2
+    left, right = HERO["rail"][:2], HERO["rail"][2:]
+    slots = [x0 + 82, x0 + 226, W - x0 - 230, W - x0 - 84]
+    for i, (label, nx) in enumerate(zip(left + right, slots)):
         bw = len(label) * 8.2 + 30
-        body.append(f'<g class="rise" {delay(0.8 + i * 0.12)}>'
-                    f'<rect x="{nx - bw / 2:.1f}" y="{ny - 17:.1f}" width="{bw:.1f}" height="34" rx="9" fill="{c["panel"]}" stroke="{c["line"]}"/>'
-                    f'<circle cx="{nx - bw / 2 + 14:.1f}" cy="{ny:.1f}" r="3" fill="{c["ice"]}"/>'
-                    + text(nx + 7, ny + 4.5, label, size=11.5, fill=c['text'], family='mono', anchor='middle', spacing=1.2)
-                    + "</g>")
-    body.append(f"""<g class="rise" {delay(1.2)}>
-  <circle cx="{cx}" cy="{cy}" r="46" fill="{c['panel']}" stroke="{c['copper']}" stroke-width="1.5"/>
-  <circle cx="{cx}" cy="{cy}" r="54" fill="none" stroke="{c['copper']}" stroke-opacity=".3"/>
-  {text(cx, cy - 2, "PRODUCT", size=15, fill=c['copper'], weight=800, anchor='middle', spacing=1.5)}
-  {text(cx, cy + 16, "what ships", size=11, fill=c['dim'], family='mono', anchor='middle')}
-</g>""")
+        target = cx - cw / 2 if nx < cx else cx + cw / 2
+        body.append(playhead(f"M{nx:.1f},{ry} L{target:.1f},{ry}", 0.08 + i * 0.1, 0.32 + i * 0.1, 8.0, c['ice'], r=3))
+        body.append(f'<rect x="{nx - bw / 2:.1f}" y="{ry - 16}" width="{bw:.1f}" height="32" rx="9" fill="{c["panel"]}" stroke="{c["line"]}"/>'
+                    f'<circle cx="{nx - bw / 2 + 13:.1f}" cy="{ry}" r="3" fill="{c["ice"]}"/>'
+                    + text(nx + 6, ry + 4.5, label, size=11.5, fill=c['text'], family='mono', anchor='middle', spacing=1.1))
+    body.append(f'<rect x="{cx - cw / 2:.1f}" y="{ry - 20}" width="{cw:.1f}" height="40" rx="20" fill="{c["panel"]}" stroke="{c["copper"]}" stroke-width="1.5"/>'
+                + text(cx, ry + 5, HERO["center"], size=13, fill=c['copper'], weight=800, anchor='middle', spacing=1.6))
+    body.append(flash(f'<rect x="{cx - cw / 2:.1f}" y="{ry - 20}" width="{cw:.1f}" height="40" rx="20" fill="{c["copper"]}"', 0.62, 8.0, peak=0.2, width=0.12))
 
-    # Bottom rail: the flagship work, so breadth is visible in the first screen.
-    body.append(f'<line x1="{x0}" x2="{W - x0}" y1="496" y2="496" stroke="{c["line"]}"/>')
-    body.append(f'<g class="rise" {delay(1.4)}>' + text(x0, 528, "SELECTED WORK", size=11, fill=c['dim'],
-                                                         family='mono', spacing=2.2) + "</g>")
-    x = x0 + 134
-    for i, name in enumerate(HERO["selected"]):
-        w = len(name) * 7.9 + 30
-        body.append(f'<g class="rise" {delay(1.5 + i * 0.07)}>'
-                    f'<rect x="{x:.1f}" y="510" width="{w:.1f}" height="28" rx="14" fill="none" stroke="{c["line"]}"/>'
-                    f'<circle cx="{x + 13:.1f}" cy="524" r="3" fill="{c["copper"] if i % 2 == 0 else c["ice"]}"/>'
-                    + text(x + 21, 528.5, name, size=12.5, fill=c['text'], weight=600) + "</g>")
-        x += w + 8
-    if x > W - x0 + 8:
-        raise ValueError("The selected work row is wider than the intro. Shorten HERO['selected'].")
-
-    desc = (f"{HERO['name']}. AI engineer, full stack engineer and product builder. {HERO['line']} "
-            "270,000 people in the 100 Miles of Summer community we are building for. QUANTUM, the AI health "
-            "coach I proposed and built, used by 10,000+ subscribers. Selected work: " + ", ".join(HERO["selected"]) + ".")
-    return svg_document(W, H, f"{HERO['name']}, AI Engineer, Full Stack Engineer and Product Builder", desc,
+    desc = (f"{HERO['name']}. AI engineer, agentic AI, full stack engineer and product builder. "
+            + " ".join(HERO["headline"]) + " " + " ".join(HERO["line"]) + " Currently building at 100 Miles of Summer. "
+            "Agentic AI, full stack, architecture and product design meet in product engineering.")
+    return svg_document(W, H, f"{HERO['name']}, AI Engineer, Agentic AI, Full Stack Engineer and Product Builder", desc,
                         theme, "\n".join(body))
+
+
+# --------------------------------------------------------------------------
+# The people behind the work: reach, with each number saying what it counts
+# --------------------------------------------------------------------------
+# Sources: 100 Miles of Summer figures from the README and portfolio, Krowd Guide
+# and UNT figures from portfolio-main/src/data/experiences.js. These are separate
+# groups of people and are never added together.
+
+IMPACT = [
+    ("COMMUNITY", "copper", "270,000", "people in the 100 Miles", "of Summer community"),
+    ("PRODUCT USERS", "copper", "10,000+", "subscribers using the", "QUANTUM coach I built"),
+    ("REACHED", "ice", "12,000+", "people reached by Krowd", "Guide at live venues"),
+    ("CAMPUS", "green", "10,000", "people Scrappy AI was", "built to serve at UNT"),
+    ("TAUGHT", "green", "200+", "learners across the 20+", "workshops I ran"),
+]
+
+
+def build_impact(theme: str) -> str:
+    c = THEMES[theme]
+    W, H = 960, 214
+    body = [text(32, 42, "THE PEOPLE BEHIND THE WORK", size=11.5, fill=c['copper'], family='mono', weight=700, spacing=2.4),
+            text(W - 32, 42, "EACH NUMBER SAYS WHAT IT COUNTS", size=10.5, fill=c['dim'], family='mono', anchor='end', spacing=1.8)]
+    col = (W - 64) / len(IMPACT)
+    cycle = 9.0
+    for i, (tag, color_key, big, l1, l2) in enumerate(IMPACT):
+        x = 32 + i * col
+        color = c[color_key]
+        if i:
+            body.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="72" y2="186" stroke="{c["line"]}"/>')
+        pad = 0 if i == 0 else 20
+        body.append(flash(f'<rect x="{x + pad - 8:.1f}" y="66" width="{col - pad:.1f}" height="126" rx="10" fill="{color}"',
+                          0.08 + i * 0.1, cycle, peak=0.1, width=0.14))
+        body.append(f'<rect x="{x + pad:.1f}" y="78" width="22" height="3" rx="1.5" fill="{color}"/>'
+                    + text(x + pad, 102, tag, size=10, fill=color, family='mono', weight=700, spacing=1.6)
+                    + text(x + pad - 1, 144, big, size=34, fill=c['text'], weight=800, spacing=-1)
+                    + text(x + pad, 168, l1, size=12.5, fill=c['soft'])
+                    + text(x + pad, 185, l2, size=12.5, fill=c['soft']))
+    desc = "The people behind the work. " + " ".join(f"{t.title()}: {b} {l1} {l2}." for t, _, b, l1, l2 in IMPACT)
+    return svg_document(W, H, "The people behind the work", desc, theme, "\n".join(body))
 
 
 # --------------------------------------------------------------------------
@@ -667,61 +670,6 @@ def _pill(right_x: float, y: float, label: str, c: dict, color: str | None = Non
             + text(right_x - w / 2, y + 16.5, label, size=11, fill=color or c['soft'], family='mono', anchor='middle', spacing=1.4))
 
 
-@dataclass
-class Station:
-    years: str
-    org: str
-    role: str
-    big: str
-    caption: tuple[str, str]
-    color: str
-
-
-JOURNEY = [
-    Station("2023 TO 2025", "University of North Texas", "Research and outreach",
-            "10,000", ("the campus community", "Scrappy AI was built for"), "green"),
-    Station("2025", "Krowd Guide", "Founding Software Engineer",
-            "12,000+", ("people reached", "at live venues"), "ice"),
-    Station("2025 TO 2026", "Vosyn", "Machine Learning Intern",
-            "Voice + video", ("localization models,", "gated before release"), "ice"),
-    Station("2026 TO NOW", "100 Miles of Summer", "Software Engineer, Full Stack AI",
-            "10,000+", ("subscribers coaching", "with QUANTUM"), "copper"),
-]
-
-
-def build_journey(theme: str) -> str:
-    c = THEMES[theme]
-    W, H = 960, 330
-    x0, x1, ty = 120, W - 120, 112
-    step = (x1 - x0) / (len(JOURNEY) - 1)
-    body = [text(32, 44, "THE PATH SO FAR", size=11.5, fill=c['copper'], family='mono', weight=700, spacing=2.4),
-            text(176, 44, "FROM UNIVERSITY RESEARCH TO PRODUCTION AI", size=11.5, fill=c['dim'], family='mono', spacing=2)]
-    body.append(f'<line x1="{x0 - 60}" x2="{x1 + 60}" y1="{ty}" y2="{ty}" stroke="{c["line"]}" stroke-width="2"/>')
-    body.append(f'<line x1="{x0}" x2="{x1}" y1="{ty}" y2="{ty}" stroke="{c["copper"]}" stroke-opacity=".5" stroke-width="2"/>')
-    cycle = 9.0
-    body.append(playhead(f"M{x0},{ty} H{x1}", 0.05, 0.6, cycle, c["copper"], r=5))
-    for i, s in enumerate(JOURNEY):
-        x = x0 + i * step
-        color = c[s.color]
-        at = 0.05 + 0.55 * i / (len(JOURNEY) - 1)
-        body.append(flash(f'<rect x="{x - 108:.1f}" y="70" width="216" height="244" rx="14" fill="{color}"', at, cycle, peak=0.08, width=0.12))
-        current = i == len(JOURNEY) - 1
-        body.append(text(x, 84, s.years, size=11, fill=c['dim'], family='mono', anchor='middle', spacing=1.6))
-        body.append(f'<circle cx="{x:.1f}" cy="{ty}" r="11" fill="{c["panel"]}" stroke="{color}" stroke-width="2"/>')
-        pulse = 'class="pulse" ' if current else ""
-        body.append(f'<circle {pulse}cx="{x:.1f}" cy="{ty}" r="4.5" fill="{color}"/>')
-        big_size = 30 if len(s.big) < 9 else 22
-        body.append(text(x, 158, s.org, size=16.5, fill=c['text'], weight=700, anchor='middle')
-                    + text(x, 180, s.role, size=12.5, fill=c['soft'], anchor='middle')
-                    + f'<line x1="{x - 40:.1f}" x2="{x + 40:.1f}" y1="200" y2="200" stroke="{c["line"]}"/>'
-                    + text(x, 240, s.big, size=big_size, fill=color, weight=800, anchor='middle', spacing=-0.6)
-                    + text(x, 266, s.caption[0], size=12.5, fill=c['soft'], anchor='middle')
-                    + text(x, 284, s.caption[1], size=12.5, fill=c['soft'], anchor='middle'))
-    desc = "Career path. " + " ".join(
-        f"{s.years.lower()}, {s.org}, {s.role}: {s.big} {s.caption[0]} {s.caption[1]}." for s in JOURNEY)
-    return svg_document(W, H, "From university research to production AI", desc, theme, "\n".join(body))
-
-
 SCRAPPY_STATS = [
     ("10,000", "campus community", "it was built for"),
     ("5", "person core team", "with faculty support"),
@@ -883,43 +831,160 @@ def build_scrappy_flow(theme: str) -> str:
     return svg_document(W, H, "How Scrappy answers, a simplified view", desc, theme, "\n".join(body))
 
 
-KROWD_POINTS = [
-    "Took it from a founder's idea to live venues",
-    "Built KrowdGuard, an agent that tells attendees where not to go",
-    "Kept it running when live traffic broke the first setup",
-]
+# Every step is an event from Pavan's portfolio record for Krowd Guide.
+KROWD_STORY = Exhibit(
+    "krowd", "", "Krowd Guide", "", "", "", "", "", "FROM A BLANK PAGE TO LIVE VENUES",
+    steps=[
+        Step("A founder's idea and a blank page"),
+        Step("Live heat maps of where crowds build"),
+        Step("KrowdGuard tells attendees where not to go"),
+        Step("Field tested at AfroTech Houston", "pass", "LIVE"),
+        Step("Live traffic broke the first setup", "fail", "BROKE"),
+        Step("Kept it running for real events", "pass", "HELD"),
+        Step("Operators now run the floor on the same signals", "done", "IN USE"),
+    ],
+    footnote="Events from my time as the founding engineer",
+)
 
 
 def build_krowd(theme: str) -> str:
     c = THEMES[theme]
-    W, H = 960, 380
+    W, H = 960, 480
     ice = c['ice']
     body = [text(32, 44, "FOUNDING SOFTWARE ENGINEER", size=11.5, fill=ice, family='mono', weight=700, spacing=2.4),
-            logo_tile("krowd-logo", 32, 62, 40, c),
-            text(84, 94, "Krowd Guide", size=36, fill=c['text'], weight=800, spacing=-1),
-            text(32, 132, "Live crowd intelligence for venues and events.", size=16, fill=c['soft']),
-            text(32, 206, "12,000+", size=62, fill=c['copper'], weight=800, spacing=-2),
-            text(34, 232, "people reached, field tested at AfroTech Houston", size=14, fill=c['soft'])]
-    for i, point in enumerate(KROWD_POINTS):
-        y = 274 + i * 30
-        body.append(f'<circle cx="38" cy="{y - 4.5}" r="3.5" fill="{ice}"/>' + text(52, y, point, size=13.5, fill=c['text']))
+            logo_tile("krowd-logo", 32, 66, 44, c),
+            text(90, 100, "Krowd Guide", size=36, fill=c['text'], weight=800, spacing=-1),
+            text(32, 140, "Live crowd intelligence for venues and events.", size=16, fill=c['soft']),
+            text(30, 232, "12,000+", size=70, fill=c['copper'], weight=800, spacing=-2.5),
+            text(34, 262, "people reached, field tested", size=15, fill=c['soft']),
+            text(34, 282, "at AfroTech Houston", size=15, fill=c['soft']),
+            f'<line x1="32" x2="380" y1="318" y2="318" stroke="{c["line"]}"/>',
+            text(32, 346, "I was the first engineer. I worked with the founder", size=13.5, fill=c['soft']),
+            text(32, 366, "and the people running the venues, from the first", size=13.5, fill=c['soft']),
+            text(32, 386, "line of code to the night it had to hold.", size=13.5, fill=c['soft']),
+            _pill(W - 32, 27, "JUN TO DEC 2025", c)]
 
-    uri, ratio = shot_uri("krowd", 900)
-    fw = 470
-    fx = W - 32 - fw
-    fh = fw * ratio + 30
-    fy = (H - fh) / 2 + 8
-    body.append(_pill(W - 32, 27, "JUN TO DEC 2025", c))
-    frame, _ = browser_frame(fx, fy, fw, uri, ratio, "krowd guide", c)
-    body.append(frame)
-    # A soft scan line over the live map, the only motion here.
-    body.append(f'<g class="motion"><rect x="{fx}" y="{fy + 30}" width="{fw}" height="2" fill="{ice}" opacity=".0">'
-                f'<animate attributeName="y" values="{fy + 30};{fy + fh - 2}" dur="5s" repeatCount="indefinite"/>'
-                f'<animate attributeName="opacity" values="0;.5;.5;0" keyTimes="0;.1;.9;1" dur="5s" repeatCount="indefinite"/></rect></g>')
+    # A field of dots behind the number: a crowd that thickens toward one spot. Decoration only.
+    for row in range(9):
+        for col in range(24):
+            dx, dy = 252 + col * 7, 244 + row * 7
+            heat = math.exp(-(((col - 18) / 6.5) ** 2 + ((row - 4) / 3.2) ** 2))
+            if heat > 0.08:
+                body.insert(0, f'<circle cx="{dx}" cy="{dy}" r="{1 + heat * 1.6:.2f}" fill="{c["copper"] if heat > .6 else ice}" opacity="{0.12 + heat * 0.5:.2f}"/>')
+
+    px, py, pw = 452, 66, W - 452 - 32
+    ph = H - py - 32
+    body.append(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="14" fill="{c["panel"]}" stroke="{c["line"]}"/>')
+    body.append(text(px + 22, py + 30, KROWD_STORY.trace_title, size=10.5, fill=c['dim'], family='mono', weight=700, spacing=1.6))
+    body.append(f'<line x1="{px + 22}" x2="{px + pw - 22}" y1="{py + 44}" y2="{py + 44}" stroke="{c["line"]}"/>')
+    body.append(_stepper(KROWD_STORY, px + 26, py + 74, pw - 60, c, start=0.6))
+    body.append(text(px + 22, py + ph - 16, KROWD_STORY.footnote, size=10, fill=c['dim'], family='mono'))
     desc = ("Krowd Guide. Founding software engineer, June to December 2025. Live crowd intelligence for venues and events. "
-            "12,000+ people reached, field tested at AfroTech Houston. " + " ".join(p + "." for p in KROWD_POINTS)
-            + " A real screenshot of the Krowd Guide home page.")
+            "12,000+ people reached, field tested at AfroTech Houston. From a blank page to live venues: "
+            + ", ".join(st.label.lower() for st in KROWD_STORY.steps) + ".")
     return svg_document(W, H, "Krowd Guide, founding software engineer", desc, theme, "\n".join(body))
+
+
+# --------------------------------------------------------------------------
+# 100 Miles of Summer: how the QUANTUM coach answers (behind a fold)
+# --------------------------------------------------------------------------
+
+def build_quantum_flow(theme: str) -> str:
+    c = THEMES[theme]
+    W, H = 960, 300
+    cu, ice, gr, am = c['copper'], c['ice'], c['green'], c['amber']
+    body = [text(32, 40, "HOW QUANTUM ANSWERS A MEMBER", size=11.5, fill=cu, family='mono', weight=700, spacing=2.4),
+            text(W - 32, 40, "SIMPLIFIED VIEW", size=11, fill=c['dim'], family='mono', anchor='end', spacing=2)]
+    cycle = 9.0
+
+    def box(x, y, w, h, title, sub, stroke, strong=False):
+        fill = c['panel']
+        return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{fill}" stroke="{stroke}" stroke-width="{1.6 if strong else 1}"/>'
+                + text(x + w / 2, y + (h / 2 + 5 if not sub else h / 2 - 3), title, size=15 if strong else 13.5,
+                       fill=cu if strong else c['text'], weight=800 if strong else 600, anchor='middle')
+                + (text(x + w / 2, y + h / 2 + 16, sub, size=11.5, fill=c['dim'], anchor='middle') if sub else ""))
+
+    sources = ["Apple Health", "Garmin", "Other wearables"]
+    sync = (196, 128, 150, 64)
+    for i, name in enumerate(sources):
+        y = 78 + i * 52
+        body.append(box(32, y, 132, 38, name, "", c['line']))
+        path = f"M164,{y + 19} C180,{y + 19} 180,{sync[1] + 32} {sync[0]},{sync[1] + 32}"
+        body.insert(2, f'<path d="{path}" fill="none" stroke="{ice}" stroke-opacity=".5" stroke-width="1.3"/>')
+        body.append(playhead(path, 0.03 + i * 0.03, 0.14 + i * 0.03, cycle, ice, r=3))
+    body.append(box(*sync, "Activity sync", "no walk counted twice", ice))
+    coach = (382, 120, 170, 80)
+    body.append(box(*coach, "QUANTUM", "personal coaching", cu, strong=True))
+    body.append(flash(f'<rect x="{coach[0]}" y="{coach[1]}" width="{coach[2]}" height="{coach[3]}" rx="12" fill="{cu}"', 0.3, cycle, 0.2, 0.12))
+    # Answer check as a diamond.
+    dx, dy, dr = 650, 160, 48
+    body.append(f'<path d="M{dx},{dy - dr} L{dx + dr},{dy} L{dx},{dy + dr} L{dx - dr},{dy} Z" fill="{c["panel"]}" stroke="{c["text"]}" stroke-opacity=".5"/>'
+                + text(dx, dy - 2, "Answer", size=13, fill=c['text'], weight=600, anchor='middle')
+                + text(dx, dy + 15, "check", size=13, fill=c['text'], weight=600, anchor='middle'))
+    member = (806, 136, 122, 48)
+    body.append(box(*member, "Member", "", gr))
+    safe = (726, 226, 150, 42)
+    body.append(box(*safe, "Safe reply", "", am))
+    flows = [
+        (f"M{sync[0] + sync[2]},{sync[1] + 32} H{coach[0]}", ice, 0.18, 0.26),
+        (f"M{coach[0] + coach[2]},{coach[1] + 40} H{dx - dr}", cu, 0.36, 0.44),
+        (f"M{dx + dr},{dy} H{member[0]}", gr, 0.5, 0.6),
+        (f"M{dx},{dy + dr} V{safe[1] + 21} H{safe[0]}", am, 0.66, 0.74),
+        (f"M{safe[0] + safe[2]},{safe[1] + 21} H{member[0] + 61} V{member[1] + member[3]}", am, 0.76, 0.86),
+    ]
+    for path, color, a, b in flows:
+        body.insert(2, f'<path d="{path}" fill="none" stroke="{color}" stroke-opacity=".6" stroke-width="1.4"/>')
+        body.append(playhead(path, a, b, cycle, color, r=3.4))
+    body.append(_chip(dx + dr + 64, dy - 16, "PASSES", gr, c))
+    body.append(_chip(dx - 8, dy + dr + 30, "FAILS", am, c))
+    body.append(text(32, H - 18, "The coach never sends an answer that fails the check. The member gets a safe reply instead.",
+                     size=11, fill=c['dim'], family='mono'))
+    desc = ("How QUANTUM answers a member, a simplified view. Apple Health, Garmin and other wearables feed an activity "
+            "sync that never counts a walk twice. QUANTUM writes personal coaching. Every answer is checked. An answer "
+            "that passes goes to the member. One that fails is replaced by a safe reply.")
+    return svg_document(W, H, "How the QUANTUM Health Coach answers a member", desc, theme, "\n".join(body))
+
+
+# --------------------------------------------------------------------------
+# Industries I explore: CanopyOps, the one product shown before the fold
+# --------------------------------------------------------------------------
+
+def build_canopy(theme: str) -> str:
+    c = THEMES[theme]
+    W, H = 960, 560
+    leaf = c['green']
+    body = []
+    # Contour lines in the background, the way a field map reads terrain. Decoration only.
+    for i in range(9):
+        y = 90 + i * 56
+        amp = 18 + (i % 3) * 8
+        body.append(f'<path d="M-20,{y} C180,{y - amp} 320,{y + amp} 520,{y} S820,{y - amp} 990,{y + 6}" fill="none" '
+                    f'stroke="{leaf}" stroke-opacity="{0.07 if theme == "dark" else 0.1}" stroke-width="1.2"/>')
+    body += [text(32, 44, "INDUSTRIES I EXPLORE", size=11.5, fill=leaf, family='mono', weight=700, spacing=2.4),
+             _pill(W - 32, 27, "UTILITIES AND FIELD WORK", c, leaf),
+             text(30, 94, "CanopyOps", size=36, fill=c['text'], weight=800, spacing=-1),
+             text(32, 124, "Proves tree trimming near power lines was done right, even when the crew worked offline.",
+                  size=16, fill=c['soft'])]
+    uri, ratio = shot_uri("canopyops", 1100)
+    frame, fh = browser_frame(32, 152, 620, uri, ratio, "canopyops-uvm.vercel.app", c)
+    body.append(frame)
+    px, pw = 676, W - 676 - 32
+    body.append(f'<rect x="{px}" y="152" width="{pw}" height="{fh:.1f}" rx="12" fill="{c["panel"]}" stroke="{c["line"]}"/>')
+    body.append(text(px + 20, 182, "THE QUESTION", size=10.5, fill=leaf, family='mono', weight=700, spacing=1.6))
+    for i, line in enumerate(["What happens when a", "field crew works offline", "and two edits collide?"]):
+        body.append(text(px + 20, 216 + i * 26, line, size=19, fill=c['text'], weight=700, spacing=-0.3))
+    body.append(f'<line x1="{px + 20}" x2="{px + pw - 20}" y1="306" y2="306" stroke="{c["line"]}"/>')
+    body.append(text(px + 20, 334, "WHY IT MATTERS", size=10.5, fill=c['dim'], family='mono', weight=700, spacing=1.6))
+    for i, line in enumerate(["A utility pays for the outcome,", "not the work order. The crew's",
+                              "record has to survive a dead", "signal and still be the truth."]):
+        body.append(text(px + 20, 360 + i * 21, line, size=13.5, fill=c['soft']))
+    # A sync pulse along the panel's bottom edge: offline edits coming home.
+    body.append(playhead(f"M{px + 20},{152 + fh - 24:.1f} H{px + pw - 20}", 0.1, 0.6, 7.0, leaf, r=3.5))
+    body.append(f'<line x1="{px + 20}" x2="{px + pw - 20}" y1="{152 + fh - 24:.1f}" y2="{152 + fh - 24:.1f}" stroke="{leaf}" stroke-opacity=".35" stroke-dasharray="3 5"/>')
+    desc = ("Industries I explore. CanopyOps, utilities and field work. Proves tree trimming near power lines was done "
+            "right, even when the crew worked offline. A real screenshot of the product beside the question it "
+            "investigates: what happens when a field crew works offline and two edits collide.")
+    return svg_document(W, H, "CanopyOps, utilities and field work", desc, theme, "\n".join(body))
 
 
 # --------------------------------------------------------------------------
@@ -983,11 +1048,13 @@ def main() -> None:
     for theme in THEMES:
         for name, svg in [
             (f"hero-{theme}.svg", build_hero(theme)),
+            (f"impact-{theme}.svg", build_impact(theme)),
             (f"process-{theme}.svg", build_process(theme)),
             (f"atlas-{theme}.svg", build_atlas(theme)),
-            (f"journey-{theme}.svg", build_journey(theme)),
             (f"scrappy-{theme}.svg", build_scrappy(theme)),
             (f"krowd-{theme}.svg", build_krowd(theme)),
+            (f"quantum-flow-{theme}.svg", build_quantum_flow(theme)),
+            (f"canopy-{theme}.svg", build_canopy(theme)),
             (f"unt-banner-{theme}.svg", build_unt_banner(theme)),
             (f"scrappy-flow-{theme}.svg", build_scrappy_flow(theme)),
             *[(f"exhibit-{ex.slug}-{theme}.svg", build_exhibit(ex, theme)) for ex in EXHIBITS],

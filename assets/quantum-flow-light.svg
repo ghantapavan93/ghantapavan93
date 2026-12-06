@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="t d">
+<title id="t">How the QUANTUM Health Coach answers a member</title>
+<desc id="d">How QUANTUM answers a member, a simplified view. Apple Health, Garmin and other wearables feed an activity sync that never counts a walk twice. QUANTUM writes personal coaching. Every answer is checked. An answer that passes goes to the member. One that fails is replaced by a safe reply.</desc>
+<defs>
+  <pattern id="minor" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M24 0H0V24" fill="none" stroke="#2B7A98" stroke-opacity="0.06" stroke-width="1"/>
+  </pattern>
+  <pattern id="major" width="120" height="120" patternUnits="userSpaceOnUse">
+    <rect width="120" height="120" fill="url(#minor)"/>
+    <path d="M120 0H0V120" fill="none" stroke="#2B7A98" stroke-opacity="0.108" stroke-width="1"/>
+  </pattern>
+  <radialGradient id="fade" cx="0.5" cy="0.35" r="0.75">
+    <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <mask id="gridmask"><rect width="960" height="300" fill="url(#fade)"/></mask>
+  <clipPath id="frame"><rect x="1" y="1" width="958" height="298" rx="18"/></clipPath>
+</defs>
+<style>
+  .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace; }
+  .pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .pulse { animation: none; }
+    .motion { display: none; }
+  }
+</style>
+<g clip-path="url(#frame)">
+  <rect width="960" height="300" fill="#F7F9FC"/>
+  <rect width="960" height="300" fill="url(#major)" mask="url(#gridmask)"/>
+  <text x="32.0" y="40.0" class="mono" text-anchor="start" fill="#B8662E" style="font-size:11.5px;font-weight:700;letter-spacing:2.4px;" >HOW QUANTUM ANSWERS A MEMBER</text>
+<text x="928.0" y="40.0" class="mono" text-anchor="end" fill="#64748B" style="font-size:11px;font-weight:400;letter-spacing:2px;" >SIMPLIFIED VIEW</text>
+<path d="M876,247 H867 V184" fill="none" stroke="#A86B00" stroke-opacity=".6" stroke-width="1.4"/>
+<path d="M650,208 V247 H726" fill="none" stroke="#A86B00" stroke-opacity=".6" stroke-width="1.4"/>
+<path d="M698,160 H806" fill="none" stroke="#1F8F5F" stroke-opacity=".6" stroke-width="1.4"/>
+<path d="M552,160 H602" fill="none" stroke="#B8662E" stroke-opacity=".6" stroke-width="1.4"/>
+<path d="M346,160 H382" fill="none" stroke="#2B7A98" stroke-opacity=".6" stroke-width="1.4"/>
+<path d="M164,201 C180,201 180,160 196,160" fill="none" stroke="#2B7A98" stroke-opacity=".5" stroke-width="1.3"/>
+<path d="M164,149 C180,149 180,160 196,160" fill="none" stroke="#2B7A98" stroke-opacity=".5" stroke-width="1.3"/>
+<path d="M164,97 C180,97 180,160 196,160" fill="none" stroke="#2B7A98" stroke-opacity=".5" stroke-width="1.3"/>
+<rect x="32" y="78" width="132" height="38" rx="12" fill="#FFFFFF" stroke="#D3DCE6" stroke-width="1"/><text x="98.0" y="102.0" class="sans" text-anchor="middle" fill="#0C1119" style="font-size:13.5px;font-weight:600;" >Apple Health</text>
+<g class="motion"><circle r="3" fill="#2B7A98" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.030;0.040;0.140;0.170;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M164,97 C180,97 180,160 196,160" keyPoints="0;0;1;1" keyTimes="0;0.030;0.140;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle><circle r="7.2" fill="#2B7A98" opacity="0"><animate attributeName="opacity" values="0;0;.18;.18;0;0" keyTimes="0;0.030;0.040;0.140;0.170;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M164,97 C180,97 180,160 196,160" keyPoints="0;0;1;1" keyTimes="0;0.030;0.140;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle></g>
+<rect x="32" y="130" width="132" height="38" rx="12" fill="#FFFFFF" stroke="#D3DCE6" stroke-width="1"/><text x="98.0" y="154.0" class="sans" text-anchor="middle" fill="#0C1119" style="font-size:13.5px;font-weight:600;" >Garmin</text>
+<g class="motion"><circle r="3" fill="#2B7A98" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.060;0.070;0.170;0.200;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M164,149 C180,149 180,160 196,160" keyPoints="0;0;1;1" keyTimes="0;0.060;0.170;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle><circle r="7.2" fill="#2B7A98" opacity="0"><animate attributeName="opacity" values="0;0;.18;.18;0;0" keyTimes="0;0.060;0.070;0.170;0.200;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M164,149 C180,149 180,160 196,160" keyPoints="0;0;1;1" keyTimes="0;0.060;0.170;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle></g>
+<rect x="32" y="182" width="132" height="38" rx="12" fill="#FFFFFF" stroke="#D3DCE6" stroke-width="1"/><text x="98.0" y="206.0" class="sans" text-anchor="middle" fill="#0C1119" style="font-size:13.5px;font-weight:600;" >Other wearables</text>
+<g class="motion"><circle r="3" fill="#2B7A98" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.090;0.100;0.200;0.230;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M164,201 C180,201 180,160 196,160" keyPoints="0;0;1;1" keyTimes="0;0.090;0.200;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle><circle r="7.2" fill="#2B7A98" opacity="0"><animate attributeName="opacity" values="0;0;.18;.18;0;0" keyTimes="0;0.090;0.100;0.200;0.230;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M164,201 C180,201 180,160 196,160" keyPoints="0;0;1;1" keyTimes="0;0.090;0.200;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle></g>
+<rect x="196" y="128" width="150" height="64" rx="12" fill="#FFFFFF" stroke="#2B7A98" stroke-width="1"/><text x="271.0" y="157.0" class="sans" text-anchor="middle" fill="#0C1119" style="font-size:13.5px;font-weight:600;" >Activity sync</text><text x="271.0" y="176.0" class="sans" text-anchor="middle" fill="#64748B" style="font-size:11.5px;font-weight:400;" >no walk counted twice</text>
+<rect x="382" y="120" width="170" height="80" rx="12" fill="#FFFFFF" stroke="#B8662E" stroke-width="1.6"/><text x="467.0" y="157.0" class="sans" text-anchor="middle" fill="#B8662E" style="font-size:15px;font-weight:800;" >QUANTUM</text><text x="467.0" y="176.0" class="sans" text-anchor="middle" fill="#64748B" style="font-size:11.5px;font-weight:400;" >personal coaching</text>
+<g class="motion"><rect x="382" y="120" width="170" height="80" rx="12" fill="#B8662E" opacity="0"><animate attributeName="opacity" values="0;0;0.2;0;0" keyTimes="0;0.300;0.360;0.420;1" dur="9.00s" repeatCount="indefinite"/></rect></g>
+<path d="M650,112 L698,160 L650,208 L602,160 Z" fill="#FFFFFF" stroke="#0C1119" stroke-opacity=".5"/><text x="650.0" y="158.0" class="sans" text-anchor="middle" fill="#0C1119" style="font-size:13px;font-weight:600;" >Answer</text><text x="650.0" y="175.0" class="sans" text-anchor="middle" fill="#0C1119" style="font-size:13px;font-weight:600;" >check</text>
+<rect x="806" y="136" width="122" height="48" rx="12" fill="#FFFFFF" stroke="#1F8F5F" stroke-width="1"/><text x="867.0" y="165.0" class="sans" text-anchor="middle" fill="#0C1119" style="font-size:13.5px;font-weight:600;" >Member</text>
+<rect x="726" y="226" width="150" height="42" rx="12" fill="#FFFFFF" stroke="#A86B00" stroke-width="1"/><text x="801.0" y="252.0" class="sans" text-anchor="middle" fill="#0C1119" style="font-size:13.5px;font-weight:600;" >Safe reply</text>
+<g class="motion"><circle r="3.4" fill="#2B7A98" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.180;0.190;0.260;0.290;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M346,160 H382" keyPoints="0;0;1;1" keyTimes="0;0.180;0.260;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle><circle r="8.2" fill="#2B7A98" opacity="0"><animate attributeName="opacity" values="0;0;.18;.18;0;0" keyTimes="0;0.180;0.190;0.260;0.290;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M346,160 H382" keyPoints="0;0;1;1" keyTimes="0;0.180;0.260;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle></g>
+<g class="motion"><circle r="3.4" fill="#B8662E" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.360;0.370;0.440;0.470;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M552,160 H602" keyPoints="0;0;1;1" keyTimes="0;0.360;0.440;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle><circle r="8.2" fill="#B8662E" opacity="0"><animate attributeName="opacity" values="0;0;.18;.18;0;0" keyTimes="0;0.360;0.370;0.440;0.470;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M552,160 H602" keyPoints="0;0;1;1" keyTimes="0;0.360;0.440;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle></g>
+<g class="motion"><circle r="3.4" fill="#1F8F5F" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.500;0.510;0.600;0.630;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M698,160 H806" keyPoints="0;0;1;1" keyTimes="0;0.500;0.600;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle><circle r="8.2" fill="#1F8F5F" opacity="0"><animate attributeName="opacity" values="0;0;.18;.18;0;0" keyTimes="0;0.500;0.510;0.600;0.630;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M698,160 H806" keyPoints="0;0;1;1" keyTimes="0;0.500;0.600;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle></g>
+<g class="motion"><circle r="3.4" fill="#A86B00" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.660;0.670;0.740;0.770;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M650,208 V247 H726" keyPoints="0;0;1;1" keyTimes="0;0.660;0.740;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle><circle r="8.2" fill="#A86B00" opacity="0"><animate attributeName="opacity" values="0;0;.18;.18;0;0" keyTimes="0;0.660;0.670;0.740;0.770;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M650,208 V247 H726" keyPoints="0;0;1;1" keyTimes="0;0.660;0.740;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle></g>
+<g class="motion"><circle r="3.4" fill="#A86B00" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.760;0.770;0.860;0.890;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M876,247 H867 V184" keyPoints="0;0;1;1" keyTimes="0;0.760;0.860;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle><circle r="8.2" fill="#A86B00" opacity="0"><animate attributeName="opacity" values="0;0;.18;.18;0;0" keyTimes="0;0.760;0.770;0.860;0.890;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M876,247 H867 V184" keyPoints="0;0;1;1" keyTimes="0;0.760;0.860;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle></g>
+<rect x="699.6" y="132" width="62.4" height="20" rx="5" fill="#1F8F5F" fill-opacity=".12" stroke="#1F8F5F" stroke-opacity=".55"/><text x="730.8" y="146.5" class="mono" text-anchor="middle" fill="#1F8F5F" style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;" >PASSES</text>
+<rect x="587.0" y="226" width="55.0" height="20" rx="5" fill="#A86B00" fill-opacity=".12" stroke="#A86B00" stroke-opacity=".55"/><text x="614.5" y="240.5" class="mono" text-anchor="middle" fill="#A86B00" style="font-size:10.5px;font-weight:700;letter-spacing:0.8px;" >FAILS</text>
+<text x="32.0" y="282.0" class="mono" text-anchor="start" fill="#64748B" style="font-size:11px;font-weight:400;" >The coach never sends an answer that fails the check. The member gets a safe reply instead.</text>
+</g>
+<rect x="1" y="1" width="958" height="298" rx="18" fill="none" stroke="#D3DCE6"/>
+</svg>
