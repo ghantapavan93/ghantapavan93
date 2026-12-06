@@ -64,6 +64,23 @@ THEMES = {
 
 STATUS_COLOR = {"pass": "green", "fail": "red", "hold": "amber", "info": "ice", "done": "green"}
 
+# The personal mark, "Proof Path": one unbroken line drawn on a 64 unit grid.
+# It leaves an open ring (a question), climbs and turns into a P, then steps
+# down and runs on to a filled node (the thing that was checked). The bowl of
+# the P stays open on purpose: the line keeps going until there is proof.
+MARK_PATH = "M20 50V14H36A10 10 0 0 1 36 34H28V44H46"
+
+
+def mark(x: float, y: float, size: float, c: dict, bg: str | None = None) -> str:
+    """Draw the mark with its top left corner at (x, y), `size` units square."""
+    s = size / 64
+    hole = bg or c['bg']
+    return (f'<g transform="translate({x:.1f} {y:.1f}) scale({s:.4f})">'
+            f'<path d="{MARK_PATH}" fill="none" stroke="{c["copper"]}" stroke-width="6" '
+            f'stroke-linejoin="round" stroke-linecap="round"/>'
+            f'<circle cx="20" cy="50" r="4.6" fill="{hole}" stroke="{c["copper"]}" stroke-width="3.4"/>'
+            f'<circle cx="46" cy="44" r="5.4" fill="{c["ice"]}"/></g>')
+
 
 # --------------------------------------------------------------------------
 # Shared helpers
@@ -219,7 +236,7 @@ def build_hero(theme: str) -> str:
     body: list[str] = []
 
     # Top rail: name on the left, where I am right now on the right.
-    body.append(text(x0, 46, "HELLO, I'M PAVAN", size=11.5, fill=c['dim'], family='mono', spacing=2.5))
+    body.append(mark(x0 - 3, 29, 24, c) + text(x0 + 30, 46, "HELLO, I'M PAVAN", size=12, fill=c['soft'], family='mono', spacing=2.5))
     now_w = len(HERO["now"]) * 8.75
     body.append(f'<circle class="pulse" cx="{W - x0 - now_w - 16:.1f}" cy="42" r="4" fill="{c["copper"]}"/>'
                 f'<circle cx="{W - x0 - now_w - 16:.1f}" cy="42" r="8" fill="none" stroke="{c["copper"]}" stroke-opacity=".35"/>'
@@ -232,13 +249,13 @@ def build_hero(theme: str) -> str:
 <image x="{x0}" y="94" width="60" height="60" href="{photo}" xlink:href="{photo}" clip-path="url(#face)"/>
 <circle cx="{x0 + 30}" cy="124" r="30" fill="none" stroke="{c['copper']}" stroke-width="1.4"/>""")
     body.append(text(x0 + 80, 118, HERO["name"], size=22, fill=c['text'], weight=800, spacing=-0.4))
-    body.append(text(x0 + 80, 142, HERO["roles"], size=11.5, fill=c['copper'], family='mono', weight=600, spacing=1.3))
+    body.append(text(x0 + 80, 143, HERO["roles"], size=12.5, fill=c['copper'], family='mono', weight=600, spacing=1.3))
 
     # The headline is a sentence about me, not a list of titles.
     for i, line in enumerate(HERO["headline"]):
         body.append(text(x0 - 2, 214 + i * 42, line, size=33, fill=c['text'], weight=800, spacing=-1))
     for i, line in enumerate(HERO["line"]):
-        body.append(text(x0, 300 + i * 24, line, size=16.5, fill=c['soft']))
+        body.append(text(x0, 300 + i * 25, line, size=17.5, fill=c['soft']))
 
     # Capability rail: four disciplines flow into the product.
     ry = 392
@@ -248,12 +265,12 @@ def build_hero(theme: str) -> str:
     left, right = HERO["rail"][:2], HERO["rail"][2:]
     slots = [x0 + 82, x0 + 226, W - x0 - 230, W - x0 - 84]
     for i, (label, nx) in enumerate(zip(left + right, slots)):
-        bw = len(label) * 8.2 + 30
+        bw = len(label) * 8.6 + 30
         target = cx - cw / 2 if nx < cx else cx + cw / 2
         body.append(playhead(f"M{nx:.1f},{ry} L{target:.1f},{ry}", 0.08 + i * 0.1, 0.32 + i * 0.1, 8.0, c['ice'], r=3))
         body.append(f'<rect x="{nx - bw / 2:.1f}" y="{ry - 16}" width="{bw:.1f}" height="32" rx="9" fill="{c["panel"]}" stroke="{c["line"]}"/>'
                     f'<circle cx="{nx - bw / 2 + 13:.1f}" cy="{ry}" r="3" fill="{c["ice"]}"/>'
-                    + text(nx + 6, ry + 4.5, label, size=11.5, fill=c['text'], family='mono', anchor='middle', spacing=1.1))
+                    + text(nx + 6, ry + 4.5, label, size=12, fill=c['text'], family='mono', anchor='middle', spacing=1.1))
     body.append(f'<rect x="{cx - cw / 2:.1f}" y="{ry - 20}" width="{cw:.1f}" height="40" rx="20" fill="{c["panel"]}" stroke="{c["copper"]}" stroke-width="1.5"/>'
                 + text(cx, ry + 5, HERO["center"], size=13, fill=c['copper'], weight=800, anchor='middle', spacing=1.6))
     body.append(flash(f'<rect x="{cx - cw / 2:.1f}" y="{ry - 20}" width="{cw:.1f}" height="40" rx="20" fill="{c["copper"]}"', 0.62, 8.0, peak=0.2, width=0.12))
@@ -285,7 +302,7 @@ def build_impact(theme: str) -> str:
     c = THEMES[theme]
     W, H = 960, 214
     body = [text(32, 42, "THE PEOPLE BEHIND THE WORK", size=11.5, fill=c['copper'], family='mono', weight=700, spacing=2.4),
-            text(W - 32, 42, "EACH NUMBER SAYS WHAT IT COUNTS", size=10.5, fill=c['dim'], family='mono', anchor='end', spacing=1.8)]
+            text(W - 32, 42, "EACH NUMBER SAYS WHAT IT COUNTS", size=11, fill=c['dim'], family='mono', anchor='end', spacing=1.8)]
     col = (W - 64) / len(IMPACT)
     cycle = 9.0
     for i, (tag, color_key, big, l1, l2) in enumerate(IMPACT):
@@ -297,10 +314,10 @@ def build_impact(theme: str) -> str:
         body.append(flash(f'<rect x="{x + pad - 8:.1f}" y="66" width="{col - pad:.1f}" height="126" rx="10" fill="{color}"',
                           0.08 + i * 0.1, cycle, peak=0.1, width=0.14))
         body.append(f'<rect x="{x + pad:.1f}" y="78" width="22" height="3" rx="1.5" fill="{color}"/>'
-                    + text(x + pad, 102, tag, size=10, fill=color, family='mono', weight=700, spacing=1.6)
+                    + text(x + pad, 102, tag, size=11, fill=color, family='mono', weight=700, spacing=1.6)
                     + text(x + pad - 1, 144, big, size=34, fill=c['text'], weight=800, spacing=-1)
-                    + text(x + pad, 168, l1, size=12.5, fill=c['soft'])
-                    + text(x + pad, 185, l2, size=12.5, fill=c['soft']))
+                    + text(x + pad, 168, l1, size=13.5, fill=c['soft'])
+                    + text(x + pad, 186, l2, size=13.5, fill=c['soft']))
     desc = "The people behind the work. " + " ".join(f"{t.title()}: {b} {l1} {l2}." for t, _, b, l1, l2 in IMPACT)
     return svg_document(W, H, "The people behind the work", desc, theme, "\n".join(body))
 
@@ -551,6 +568,74 @@ def build_exhibit(ex: Exhibit, theme: str) -> str:
     return svg_document(W, H, f"Exhibit {ex.number}: {ex.title}", desc.replace(";", ","), theme, "\n".join(body))
 
 
+# The finding Backstop is built around, from the held out check documented in
+# EIP-Proto/docs/reviewer-faq.md (recorded 2026-09-23, same local 7B model, same
+# rules). Counts are wrong disclaimer judgments out of 60 synthetic calls.
+BACKSTOP_FINDING = {
+    "tuned": {"title": "THE 60 CALLS I TUNED IT ON", "verdict": "LOOKED BETTER", "status": "green",
+              "before": 20, "after": 5},
+    "unseen": {"title": "60 CALLS IT HAD NEVER SEEN", "verdict": "GOT WORSE", "status": "red",
+               "before": 5, "after": 22},
+    "calls": 60,
+}
+
+
+def _call_strip(x: float, y: float, wrong: int, total: int, c: dict) -> str:
+    """One square per call, two rows. The wrong ones are filled. Counts, not positions."""
+    per_row, cell, gap = total // 2, 9.2, 2.6
+    out = []
+    for i in range(total):
+        cx = x + (i % per_row) * (cell + gap)
+        cy = y + (i // per_row) * (cell + gap)
+        fill, op = (c['red'], 1) if i < wrong else (c['line'], 0.9)
+        out.append(f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="2" fill="{fill}" opacity="{op}"/>')
+    return "".join(out)
+
+
+def build_backstop_finding(theme: str) -> str:
+    c = THEMES[theme]
+    W, H = 960, 312
+    f = BACKSTOP_FINDING
+    body = [text(32, 40, "WHAT BACKSTOP CAUGHT IN MY OWN FIX", size=11.5, fill=c['copper'], family='mono', weight=700, spacing=2.4),
+            text(W - 32, 40, f"WRONG JUDGMENTS OUT OF {f['calls']} CALLS", size=11, fill=c['dim'], family='mono',
+                 anchor='end', spacing=1.8)]
+    pw, gap = (W - 64 - 24) / 2, 24
+    for i, key in enumerate(("tuned", "unseen")):
+        side = f[key]
+        x, y = 32 + i * (pw + gap), 62
+        color = c[side["status"]]
+        body.append(f'<g class="rise" {delay(0.15 + i * 0.5)}>'
+                    f'<rect x="{x:.1f}" y="{y}" width="{pw:.1f}" height="178" rx="12" fill="{c["panel"]}" stroke="{c["line"]}"/>'
+                    + text(x + 20, y + 32, side["title"], size=11.5, fill=c['soft'], family='mono', weight=700, spacing=1.4))
+        chip_w = len(side["verdict"]) * 7.9 + 22
+        body.append(f'<rect x="{x + pw - 20 - chip_w:.1f}" y="{y + 16}" width="{chip_w:.1f}" height="24" rx="6" '
+                    f'fill="{color}" fill-opacity=".14" stroke="{color}" stroke-opacity=".5"/>'
+                    + text(x + pw - 20 - chip_w / 2, y + 32.5, side["verdict"], size=11, fill=color, family='mono',
+                           weight=700, anchor='middle', spacing=1.2))
+        for r, (label, count) in enumerate((("Before my fix", side["before"]), ("After my fix", side["after"]))):
+            ry = y + 66 + r * 56
+            body.append(text(x + 20, ry, label, size=13.5, fill=c['text'] if r else c['soft'], weight=600 if r else 400)
+                        + _call_strip(x + 20, ry + 10, count, f["calls"], c)
+                        + text(x + pw - 20, ry + 28, str(count), size=26, fill=color if r else c['soft'], weight=800,
+                               anchor='end', spacing=-0.6))
+        body.append("</g>")
+    # The decision, in words.
+    dy = 268
+    body.append(f'<g class="rise" {delay(1.3)}>'
+                f'<circle cx="41" cy="{dy - 5}" r="9" fill="none" stroke="{c["green"]}" stroke-width="1.6"/>'
+                f'<path d="M36.5 {dy - 5}l3 3 5.5 -6" fill="none" stroke="{c["green"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+                + text(60, dy, "Neither prompt ships.", size=16, fill=c['text'], weight=700)
+                + text(232, dy, "The failed fix is kept as a regression test, so the lesson can't be lost.", size=15, fill=c['soft'])
+                + text(32, dy + 28, "From the held out check documented in the repo. Synthetic insurance calls, same model, same rules.",
+                       size=11, fill=c['dim'], family='mono')
+                + "</g>")
+    t, u = f["tuned"], f["unseen"]
+    desc = (f"What Backstop caught in my own fix. On the {f['calls']} calls I tuned it on, wrong judgments fell from "
+            f"{t['before']} to {t['after']}, so it looked better. On {f['calls']} calls it had never seen, they rose from "
+            f"{u['before']} to {u['after']}, so it got worse. Neither prompt ships. The failed fix is kept as a regression test.")
+    return svg_document(W, H, "What Backstop caught in my own fix", desc, theme, "\n".join(body))
+
+
 # --------------------------------------------------------------------------
 # 05  How I build: six stages
 # --------------------------------------------------------------------------
@@ -584,10 +669,10 @@ def build_process(theme: str) -> str:
                     f'<circle cx="{x:.1f}" cy="86" r="22" fill="{c["panel"]}" stroke="{c["copper"] if i in (0, 5) else c["ice"]}" stroke-width="1.6"/>'
                     + text(x, 91, f"0{i + 1}", size=13, fill=c['text'], family='mono', weight=700, anchor='middle')
                     + text(x, 142, verb, size=16, fill=c['text'], weight=700, anchor='middle')
-                    + text(x, 162, obj, size=13.5, fill=c['soft'], anchor='middle')
-                    + text(x, 186, note, size=12, fill=c['dim'], anchor='middle')
+                    + text(x, 162, obj, size=14, fill=c['soft'], anchor='middle')
+                    + text(x, 186, note, size=12.5, fill=c['soft'], anchor='middle', extra='opacity=".8"')
                     + "</g>")
-    body.insert(0, text(32, 38, "HOW A PRODUCT GETS BUILT, END TO END", size=11, fill=c['dim'], family='mono', spacing=2.2))
+    body.insert(0, text(32, 38, "HOW A PRODUCT GETS BUILT, END TO END", size=11.5, fill=c['dim'], family='mono', spacing=2.2))
     desc = "Six stages: " + ", ".join(f"{v} {o} ({n})" for v, o, n in PROCESS) + "."
     return svg_document(W, H, "How I build a product, end to end", desc, theme, "\n".join(body))
 
@@ -1050,6 +1135,7 @@ def main() -> None:
             (f"hero-{theme}.svg", build_hero(theme)),
             (f"impact-{theme}.svg", build_impact(theme)),
             (f"process-{theme}.svg", build_process(theme)),
+            (f"backstop-finding-{theme}.svg", build_backstop_finding(theme)),
             (f"atlas-{theme}.svg", build_atlas(theme)),
             (f"scrappy-{theme}.svg", build_scrappy(theme)),
             (f"krowd-{theme}.svg", build_krowd(theme)),

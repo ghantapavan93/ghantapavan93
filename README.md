@@ -12,11 +12,15 @@
 </picture>
 
 <p align="center">
+  <a href="#building-the-coach-at-100-miles-of-summer"><img src="assets/start/quantum.svg" width="260" alt="Production AI. QUANTUM Health Coach, the product I shipped."/></a>
+  <a href="#products-and-the-systems-behind-them"><img src="assets/start/backstop.svg" width="260" alt="Independent engineering. Backstop, what it caught in my own fix."/></a>
+  <a href="#industries-i-explore"><img src="assets/start/collection.svg" width="260" alt="Product curiosity. 12 products I built, the industries I explore."/></a>
+</p>
+
+<p align="center">
   <a href="https://pavankalyan-eta.vercel.app"><b>Portfolio</b></a>&nbsp;&nbsp;&nbsp;&nbsp;
   <a href="https://www.linkedin.com/in/pavankalyan-ghanta-b20115200/"><b>LinkedIn</b></a>&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="mailto:gpavankalyan1102@gmail.com"><b>Email</b></a>&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://apps.apple.com/us/app/100milessummer/id6762247223"><b>The app I ship</b></a>&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="#products-and-the-systems-behind-them"><b>Selected work</b></a>
+  <a href="mailto:gpavankalyan1102@gmail.com"><b>Email</b></a>
 </p>
 
 <picture>
@@ -27,17 +31,15 @@
 
 <br/>
 
-<sub><b>01</b>&nbsp;&nbsp;&nbsp;WHAT YOU GET</sub>
+<sub><b>01</b>&nbsp;&nbsp;&nbsp;WHAT I BRING</sub>
 
-## What you get when I join your team
+## What I bring to a team
 
-| What I bring | Where you can see it |
-|:---|:---|
-| **I learn how your business makes money before I write code.** | [Revenue Signal](https://github.com/ghantapavan93/Mox-Pes) traces lost customers back to the records behind them. [Value Shift](https://github.com/ghantapavan93/Ytech) asks whether a faster AI agent really pays for itself. |
-| **I find the product nobody asked for yet.** | At 100 Miles of Summer I was hired to build the app. I pitched an AI coach, and [QUANTUM](#building-the-coach-at-100-miles-of-summer) now serves 10,000+ subscribers. |
-| **I build the whole thing, from the database to the screen.** | [Move Relay](https://github.com/ghantapavan93/Utility-Connect---Move-Relay) and [ShelfTrace](https://github.com/ghantapavan93/ShelfTrace) are complete products, from the data model to a live demo you can open. |
-| **I don't take an AI's word for it.** | [Backstop](#products-and-the-systems-behind-them) rejected my own fix when it failed on calls it had never seen. [Verity](https://github.com/ghantapavan93/Verity) checks every quote word for word. |
-| **I start before I'm asked.** | Most products on this page began as a working prototype for a company I wanted to understand. [See the collection](#industries-i-explore). |
+- **I find opportunities inside a business.** I was hired to build the 100 Miles of Summer app, pitched an AI coach, and [QUANTUM](#building-the-coach-at-100-miles-of-summer) now serves 10,000+ subscribers.
+- **I learn unfamiliar industries quickly.** [Revenue Signal](https://github.com/ghantapavan93/Mox-Pes) follows a marketing team's lost customers back to the records behind them.
+- **I build across the whole stack.** [Move Relay](https://github.com/ghantapavan93/Utility-Connect---Move-Relay) is a complete product, from the data model to a live demo you can try to break.
+- **I question AI results, including my own.** [Backstop](#products-and-the-systems-behind-them) rejected my own fix when it failed on calls it had never seen. [Verity](https://github.com/ghantapavan93/Verity) checks every quote word for word.
+- **I design for how operations really run.** [ShelfTrace](https://github.com/ghantapavan93/ShelfTrace) catches the shelf and the register disagreeing on a price. [CanopyOps](#industries-i-explore) keeps a field crew's record true through a dead signal.
 
 <br/>
 
@@ -101,9 +103,15 @@ I build products around failures that are easy to miss. Backstop is the one I le
   <img src="assets/exhibit-backstop-dark.svg" width="100%" alt="Backstop, insurance. A real screenshot of the compare runs screen beside the flow: a compliance rule changes, every prompt using it goes stale, a prompt fix looks better on tuning calls, the same fix gets worse on unseen calls, contracts block the release, and the result is pinned as a regression test."/>
 </picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/backstop-finding-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="assets/backstop-finding-light.svg"/>
+  <img src="assets/backstop-finding-dark.svg" width="100%" alt="What Backstop caught in my own fix, as wrong judgments out of 60 calls. On the 60 calls I tuned it on, my fix took wrong judgments from 20 down to 5, so it looked better. On 60 calls it had never seen, it took them from 5 up to 22, so it got worse. Neither prompt ships. The failed fix is kept as a regression test."/>
+</picture>
+
 **My best fix looked like a win, until it met calls it had never seen.**
 
-Insurance teams change rules, prompts and models all the time, and an AI workflow can go wrong while every API stays green. Backstop tests each change against behavioural contracts before it ships. It caught my own prompt fix doing better on the calls it was tuned on and worse on everything else. Neither prompt ships, and a regression test keeps that result from being forgotten.
+Insurance teams change rules, prompts and models all the time, and an AI workflow can go wrong while every API stays green. Backstop tests each change against behavioural contracts before it ships. The result above is the one I learned the most from, and it was a plain contract that caught it, not the model's own explanation.
 
 <p>
   <a href="https://github.com/ghantapavan93/EIP-Proto/blob/main/docs/reviewer-faq.md"><b>Read what changed my mind</b></a>&nbsp;&nbsp;&nbsp;&nbsp;
@@ -444,15 +452,23 @@ I also design and build marketing sites for local businesses, from the first ske
 
 ## Let's build something fun
 
-I enjoy meeting people who are curious about the world and ambitious about what they want to build. If your problem makes me curious, there's a good chance I'll start exploring it before our first conversation.
+I have a habit of getting carried away by interesting problems. Sometimes a conversation about a business turns into a weekend of research and a working product.
 
-**Tell me what you're building. I'd love to know more.**
+**If you're building something you care deeply about, I'd love to hear about it.** We might find something interesting to build together.
 
 <p>
   <a href="https://pavankalyan-eta.vercel.app"><img src="assets/contact/portfolio.svg" height="46" alt="Portfolio"/></a>&nbsp;
   <a href="https://www.linkedin.com/in/pavankalyan-ghanta-b20115200/"><img src="assets/contact/linkedin.svg" height="46" alt="LinkedIn"/></a>&nbsp;
   <a href="mailto:gpavankalyan1102@gmail.com"><img src="assets/contact/email.svg" height="46" alt="Email"/></a>&nbsp;
   <a href="https://github.com/ghantapavan93?tab=repositories"><img src="assets/contact/github.svg" height="46" alt="GitHub repositories"/></a>
+</p>
+
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/mark/signoff-dark.svg"/>
+    <source media="(prefers-color-scheme: light)" srcset="assets/mark/signoff-light.svg"/>
+    <img src="assets/mark/signoff-dark.svg" width="150" alt="Pavan"/>
+  </picture>
 </p>
 
 <sub>Everything above links to something you can open and try. If something doesn't work, <a href="https://github.com/ghantapavan93/ghantapavan93/issues/new">open an issue</a> and I'll fix it.</sub>

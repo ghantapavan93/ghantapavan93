@@ -59,11 +59,40 @@ def button(name: str) -> str:
 """
 
 
+# The three shortcuts under the hero: one way in for each kind of reader.
+SHORTCUT_OUT = ASSETS / "start"
+SHORTCUT_W, SHORTCUT_H = 260, 84
+SHORTCUTS = {
+    "quantum": ("PRODUCTION AI", "QUANTUM Health Coach", "The product I shipped", "#E9A16D"),
+    "backstop": ("INDEPENDENT ENGINEERING", "Backstop", "What it caught in my own fix", "#83C5DC"),
+    "collection": ("PRODUCT CURIOSITY", "12 products I built", "Industries I explore", "#6FD3A5"),
+}
+
+
+def shortcut(name: str) -> str:
+    kicker, title, line, accent = SHORTCUTS[name]
+    w, h = SHORTCUT_W, SHORTCUT_H
+    mono = "ui-monospace, SFMono-Regular, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace"
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{title}. {line}">
+<title>{title}. {line}</title>
+<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="12" fill="{FILL}" stroke="{STROKE}"/>
+<rect x="0.5" y="16" width="3" height="{h - 32}" rx="1.5" fill="{accent}"/>
+<text x="20" y="27" fill="{accent}" style="font-family:{mono};font-size:10.5px;font-weight:700;letter-spacing:1.4px">{kicker}</text>
+<text x="20" y="50" fill="{TEXT}" style="font-family:{SANS};font-size:16px;font-weight:700">{title}</text>
+<text x="20" y="69" fill="#B4C1CF" style="font-family:{SANS};font-size:13px">{line}</text>
+<path d="M{w - 28} {h / 2 - 6}L{w - 22} {h / 2}L{w - 28} {h / 2 + 6}" fill="none" stroke="#7C8CA1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+"""
+
+
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     for name in ICONS:
         (OUT / f"{name}.svg").write_text(button(name), encoding="utf-8")
-    print(f"Wrote {len(ICONS)} buttons to {OUT.relative_to(ASSETS.parent)}")
+    SHORTCUT_OUT.mkdir(exist_ok=True)
+    for name in SHORTCUTS:
+        (SHORTCUT_OUT / f"{name}.svg").write_text(shortcut(name), encoding="utf-8")
+    print(f"Wrote {len(ICONS)} buttons and {len(SHORTCUTS)} shortcuts")
 
 
 if __name__ == "__main__":
