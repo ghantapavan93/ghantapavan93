@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="t d">
+<title id="t">What happens underneath Backstop</title>
+<desc id="d">What happens underneath Backstop on every change. A change arrives: a new rule date, prompt or model. Then the same calls run again: same model and same rule date. Then contracts score every call: exact quotes, no invented figures. Then the gate decides: a blocking failure stops the release. Then a person reviews: an override becomes a new test case. Then every step is recorded: append only, each row hashed. It runs on a browser, nginx, FastAPI and PostgreSQL, with models run locally and recorded so the demo replays offline.</desc>
+<defs>
+  <pattern id="minor" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M24 0H0V24" fill="none" stroke="#2B7A98" stroke-opacity="0.06" stroke-width="1"/>
+  </pattern>
+  <pattern id="major" width="120" height="120" patternUnits="userSpaceOnUse">
+    <rect width="120" height="120" fill="url(#minor)"/>
+    <path d="M120 0H0V120" fill="none" stroke="#2B7A98" stroke-opacity="0.108" stroke-width="1"/>
+  </pattern>
+  <radialGradient id="fade" cx="0.5" cy="0.35" r="0.75">
+    <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <mask id="gridmask"><rect width="960" height="300" fill="url(#fade)"/></mask>
+  <clipPath id="frame"><rect x="1" y="1" width="958" height="298" rx="18"/></clipPath>
+</defs>
+<style>
+  .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace; }
+  .pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .pulse { animation: none; }
+    .motion { display: none; }
+  }
+</style>
+<g clip-path="url(#frame)">
+  <rect width="960" height="300" fill="#F7F9FC"/>
+  <rect width="960" height="300" fill="url(#major)" mask="url(#gridmask)"/>
+  <text x="32.0" y="40.0" class="mono" text-anchor="start" fill="#B8662E" style="font-size:11.5px;font-weight:700;letter-spacing:2.4px;" >WHAT HAPPENS UNDERNEATH ON EVERY CHANGE</text>
+<text x="928.0" y="40.0" class="mono" text-anchor="end" fill="#64748B" style="font-size:11px;font-weight:400;letter-spacing:1.8px;" >FROM THE ARCHITECTURE DOC</text>
+<g class="motion"><circle r="4" fill="#B8662E" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.050;0.060;0.750;0.780;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M100.0,130.0 H860.0" keyPoints="0;0;1;1" keyTimes="0;0.050;0.750;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle><circle r="9.6" fill="#B8662E" opacity="0"><animate attributeName="opacity" values="0;0;.18;.18;0;0" keyTimes="0;0.050;0.060;0.750;0.780;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M100.0,130.0 H860.0" keyPoints="0;0;1;1" keyTimes="0;0.050;0.750;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle></g>
+<g class="rise" style="animation-delay:0.20s"><rect x="32.0" y="62" width="136.0" height="136" rx="12" fill="#FFFFFF" stroke="#2B7A98" stroke-opacity=".7"/><text x="48.0" y="92.0" class="mono" text-anchor="start" fill="#2B7A98" style="font-size:11px;font-weight:700;letter-spacing:1px;" >01</text><text x="48.0" y="120.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:700;" >A change</text><text x="48.0" y="139.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:700;" >arrives</text><text x="48.0" y="166.0" class="sans" text-anchor="start" fill="#334155" style="font-size:12px;font-weight:400;" >A new rule date,</text><text x="48.0" y="183.0" class="sans" text-anchor="start" fill="#334155" style="font-size:12px;font-weight:400;" >prompt or model</text></g>
+<g class="motion"><rect x="32.0" y="62" width="136.0" height="136" rx="12" fill="#B8662E" opacity="0"><animate attributeName="opacity" values="0;0;0.12;0;0" keyTimes="0;0.050;0.100;0.150;1" dur="9.00s" repeatCount="indefinite"/></rect></g>
+<path d="M171.0 130.0h9m-4 -4l4 4l-4 4" fill="none" stroke="#64748B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="rise" style="animation-delay:0.45s"><rect x="184.0" y="62" width="136.0" height="136" rx="12" fill="#FFFFFF" stroke="#2B7A98" stroke-opacity=".7"/><text x="200.0" y="92.0" class="mono" text-anchor="start" fill="#2B7A98" style="font-size:11px;font-weight:700;letter-spacing:1px;" >02</text><text x="200.0" y="120.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:700;" >The same calls</text><text x="200.0" y="139.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:700;" >run again</text><text x="200.0" y="166.0" class="sans" text-anchor="start" fill="#334155" style="font-size:12px;font-weight:400;" >Same model and</text><text x="200.0" y="183.0" class="sans" text-anchor="start" fill="#334155" style="font-size:12px;font-weight:400;" >same rule date</text></g>
+<g class="motion"><rect x="184.0" y="62" width="136.0" height="136" rx="12" fill="#B8662E" opacity="0"><animate attributeName="opacity" values="0;0;0.12;0;0" keyTimes="0;0.190;0.240;0.290;1" dur="9.00s" repeatCount="indefinite"/></rect></g>
+<path d="M323.0 130.0h9m-4 -4l4 4l-4 4" fill="none" stroke="#64748B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="rise" style="animation-delay:0.70s"><rect x="336.0" y="62" width="136.0" height="136" rx="12" fill="#FFFFFF" stroke="#2B7A98" stroke-opacity=".7"/><text x="352.0" y="92.0" class="mono" text-anchor="start" fill="#2B7A98" style="font-size:11px;font-weight:700;letter-spacing:1px;" >03</text><text x="352.0" y="120.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:700;" >Contracts score</text><text x="352.0" y="139.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:700;" >every call</text><text x="352.0" y="166.0" class="sans" text-anchor="start" fill="#334155" style="font-size:12px;font-weight:400;" >Exact quotes, no</text><text x="352.0" y="183.0" class="sans" text-anchor="start" fill="#334155" style="font-size:12px;font-weight:400;" >invented figures</text></g>
+<g class="motion"><rect x="336.0" y="62" width="136.0" height="136" rx="12" fill="#B8662E" opacity="0"><animate attributeName="opacity" values="0;0;0.12;0;0" keyTimes="0;0.330;0.380;0.430;1" dur="9.00s" repeatCount="indefinite"/></rect></g>
+<path d="M475.0 130.0h9m-4 -4l4 4l-4 4" fill="none" stroke="#64748B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="rise" style="animation-delay:0.95s"><rect x="488.0" y="62" width="136.0" height="136" rx="12" fill="#FFFFFF" stroke="#C2413A" stroke-opacity=".7"/><text x="504.0" y="92.0" class="mono" text-anchor="start" fill="#C2413A" style="font-size:11px;font-weight:700;letter-spacing:1px;" >04</text><text x="504.0" y="120.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:700;" >The gate</text><text x="504.0" y="139.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:700;" >decides</text><text x="504.0" y="166.0" class="sans" text-anchor="start" fill="#334155" style="font-size:12px;font-weight:400;" >A blocking failure</text><text x="504.0" y="183.0" class="sans" text-anchor="start" fill="#334155" style="font-size:12px;font-weight:400;" >stops the release</text></g>
+<g class="motion"><rect x="488.0" y="62" width="136.0" height="136" rx="12" fill="#B8662E" opacity="0"><animate attributeName="opacity" values="0;0;0.12;0;0" keyTimes="0;0.470;0.520;0.570;1" dur="9.00s" repeatCount="indefinite"/></rect></g>
+<path d="M627.0 130.0h9m-4 -4l4 4l-4 4" fill="none" stroke="#64748B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="rise" style="animation-delay:1.20s"><rect x="640.0" y="62" width="136.0" height="136" rx="12" fill="#FFFFFF" stroke="#A86B00" stroke-opacity=".7"/><text x="656.0" y="92.0" class="mono" text-anchor="start" fill="#A86B00" style="font-size:11px;font-weight:700;letter-spacing:1px;" >05</text><text x="656.0" y="120.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:700;" >A person</text><text x="656.0" y="139.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:700;" >reviews</text><text x="656.0" y="166.0" class="sans" text-anchor="start" fill="#334155" style="font-size:12px;font-weight:400;" >An override becomes</text><text x="656.0" y="183.0" class="sans" text-anchor="start" fill="#334155" style="font-size:12px;font-weight:400;" >a new test case</text></g>
+<g class="motion"><rect x="640.0" y="62" width="136.0" height="136" rx="12" fill="#B8662E" opacity="0"><animate attributeName="opacity" values="0;0;0.12;0;0" keyTimes="0;0.610;0.660;0.710;1" dur="9.00s" repeatCount="indefinite"/></rect></g>
+<path d="M779.0 130.0h9m-4 -4l4 4l-4 4" fill="none" stroke="#64748B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="rise" style="animation-delay:1.45s"><rect x="792.0" y="62" width="136.0" height="136" rx="12" fill="#FFFFFF" stroke="#1F8F5F" stroke-opacity=".7"/><text x="808.0" y="92.0" class="mono" text-anchor="start" fill="#1F8F5F" style="font-size:11px;font-weight:700;letter-spacing:1px;" >06</text><text x="808.0" y="120.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:700;" >Every step</text><text x="808.0" y="139.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:700;" >is recorded</text><text x="808.0" y="166.0" class="sans" text-anchor="start" fill="#334155" style="font-size:12px;font-weight:400;" >Append only, each</text><text x="808.0" y="183.0" class="sans" text-anchor="start" fill="#334155" style="font-size:12px;font-weight:400;" >row hashed</text></g>
+<g class="motion"><rect x="792.0" y="62" width="136.0" height="136" rx="12" fill="#B8662E" opacity="0"><animate attributeName="opacity" values="0;0;0.12;0;0" keyTimes="0;0.750;0.800;0.850;1" dur="9.00s" repeatCount="indefinite"/></rect></g>
+<rect x="32" y="222" width="896" height="50" rx="12" fill="#EDF2F7" fill-opacity=".6" stroke="#D3DCE6"/><text x="52.0" y="252.0" class="mono" text-anchor="start" fill="#64748B" style="font-size:11px;font-weight:700;letter-spacing:1.6px;" >RUNS ON</text><text x="136.0" y="252.5" class="sans" text-anchor="start" fill="#0C1119" style="font-size:13.5px;font-weight:600;" >Browser  →  nginx  →  FastAPI  →  PostgreSQL</text><text x="908.0" y="252.5" class="sans" text-anchor="end" fill="#334155" style="font-size:12.5px;font-weight:400;" >Models run locally, recorded so the demo replays offline</text>
+</g>
+<rect x="1" y="1" width="958" height="298" rx="18" fill="none" stroke="#D3DCE6"/>
+</svg>

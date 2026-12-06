@@ -69,8 +69,16 @@ SHORTCUTS = {
 }
 
 
-def shortcut(name: str) -> str:
-    kicker, title, line, accent = SHORTCUTS[name]
+# The invitation inside the selected work: three places to try breaking what I built.
+CHALLENGE_OUT = ASSETS / "challenge"
+CHALLENGES = {
+    "move-relay": ("CHALLENGE 01  /  MOVE RELAY", "Lose an order reply", "Then see if it books twice", "#83C5DC"),
+    "verity": ("CHALLENGE 02  /  VERITY", "Catch a wrong conclusion", "Questions built to trick it", "#E9A16D"),
+    "backstop": ("CHALLENGE 03  /  BACKSTOP", "Question my best fix", "Why I refused to ship it", "#F07C7C"),
+}
+
+
+def shortcut(kicker: str, title: str, line: str, accent: str) -> str:
     w, h = SHORTCUT_W, SHORTCUT_H
     mono = "ui-monospace, SFMono-Regular, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace"
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{title}. {line}">
@@ -90,9 +98,12 @@ def main() -> None:
     for name in ICONS:
         (OUT / f"{name}.svg").write_text(button(name), encoding="utf-8")
     SHORTCUT_OUT.mkdir(exist_ok=True)
-    for name in SHORTCUTS:
-        (SHORTCUT_OUT / f"{name}.svg").write_text(shortcut(name), encoding="utf-8")
-    print(f"Wrote {len(ICONS)} buttons and {len(SHORTCUTS)} shortcuts")
+    for name, spec in SHORTCUTS.items():
+        (SHORTCUT_OUT / f"{name}.svg").write_text(shortcut(*spec), encoding="utf-8")
+    CHALLENGE_OUT.mkdir(exist_ok=True)
+    for name, spec in CHALLENGES.items():
+        (CHALLENGE_OUT / f"{name}.svg").write_text(shortcut(*spec), encoding="utf-8")
+    print(f"Wrote {len(ICONS)} buttons, {len(SHORTCUTS)} shortcuts and {len(CHALLENGES)} challenges")
 
 
 if __name__ == "__main__":

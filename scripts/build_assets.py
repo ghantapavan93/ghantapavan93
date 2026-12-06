@@ -214,7 +214,8 @@ def browser_frame(x: float, y: float, w: float, uri: str, ratio: float, host: st
 
 HERO = {
     "name": "Pavankalyan Ghanta",
-    "roles": "AI ENGINEER  /  AGENTIC AI  /  FULL STACK ENGINEER  /  PRODUCT BUILDER",
+    "title": "Full Stack AI Engineer & Product Builder",
+    "focus": "AGENTIC AI  /  INTELLIGENT SYSTEMS  /  PRODUCT ENGINEERING",
     "headline": ["I get curious about how things work,", "and even more curious about what they could become."],
     "line": ["That curiosity has taken me from university research to building AI products, working",
              "with founders and exploring businesses across industries."],
@@ -227,7 +228,7 @@ HERO = {
 
 def build_hero(theme: str) -> str:
     c = THEMES[theme]
-    W, H = 960, 450
+    W, H = 960, 470
     x0 = 48
     body: list[str] = []
 
@@ -240,21 +241,24 @@ def build_hero(theme: str) -> str:
     body.append(f'<line x1="{x0}" x2="{W - x0}" y1="66" y2="66" stroke="{c["line"]}"/>')
 
     # A small portrait beside the roles. The words carry the intro, not the photo.
-    photo = portrait_uri(128)
-    body.append(f"""<clipPath id="face"><circle cx="{x0 + 30}" cy="124" r="30"/></clipPath>
-<image x="{x0}" y="94" width="60" height="60" href="{photo}" xlink:href="{photo}" clip-path="url(#face)"/>
-<circle cx="{x0 + 30}" cy="124" r="30" fill="none" stroke="{c['copper']}" stroke-width="1.4"/>""")
-    body.append(text(x0 + 80, 118, HERO["name"], size=22, fill=c['text'], weight=800, spacing=-0.4))
-    body.append(text(x0 + 80, 143, HERO["roles"], size=12.5, fill=c['copper'], family='mono', weight=600, spacing=1.3))
+    # Name first and large, then what I do, then where I go deep.
+    photo = portrait_uri(160)
+    body.append(f"""<clipPath id="face"><circle cx="{x0 + 39}" cy="132" r="39"/></clipPath>
+<image x="{x0}" y="93" width="78" height="78" href="{photo}" xlink:href="{photo}" clip-path="url(#face)"/>
+<circle cx="{x0 + 39}" cy="132" r="39" fill="none" stroke="{c['copper']}" stroke-width="1.5"/>""")
+    tx = x0 + 100
+    body.append(text(tx, 122, HERO["name"], size=31, fill=c['text'], weight=800, spacing=-0.6))
+    body.append(text(tx, 149, HERO["title"], size=17, fill=c['text'], weight=600))
+    body.append(text(tx, 172, HERO["focus"], size=12, fill=c['copper'], family='mono', weight=600, spacing=1.3))
 
     # The headline is a sentence about me, not a list of titles.
     for i, line in enumerate(HERO["headline"]):
-        body.append(text(x0 - 2, 214 + i * 42, line, size=33, fill=c['text'], weight=800, spacing=-1))
+        body.append(text(x0 - 2, 240 + i * 42, line, size=33, fill=c['text'], weight=800, spacing=-1))
     for i, line in enumerate(HERO["line"]):
-        body.append(text(x0, 300 + i * 25, line, size=17.5, fill=c['soft']))
+        body.append(text(x0, 324 + i * 25, line, size=17.5, fill=c['soft']))
 
     # Capability rail: four disciplines flow into the product.
-    ry = 392
+    ry = 414
     body.append(f'<line x1="{x0}" x2="{W - x0}" y1="{ry}" y2="{ry}" stroke="{c["line"]}"/>')
     cw = len(HERO["center"]) * 9.4 + 40
     cx = W / 2
@@ -271,10 +275,10 @@ def build_hero(theme: str) -> str:
                 + text(cx, ry + 5, HERO["center"], size=13, fill=c['copper'], weight=800, anchor='middle', spacing=1.6))
     body.append(flash(f'<rect x="{cx - cw / 2:.1f}" y="{ry - 20}" width="{cw:.1f}" height="40" rx="20" fill="{c["copper"]}"', 0.62, 8.0, peak=0.2, width=0.12))
 
-    desc = (f"{HERO['name']}. AI engineer, agentic AI, full stack engineer and product builder. "
+    desc = (f"{HERO['name']}. Full stack AI engineer and product builder, working in agentic AI, intelligent systems and product engineering. "
             + " ".join(HERO["headline"]) + " " + " ".join(HERO["line"]) + " Currently building at 100 Miles of Summer. "
             "Agentic AI, full stack, architecture and product design meet in product engineering.")
-    return svg_document(W, H, f"{HERO['name']}, AI Engineer, Agentic AI, Full Stack Engineer and Product Builder", desc,
+    return svg_document(W, H, f"{HERO['name']}, Full Stack AI Engineer and Product Builder", desc,
                         theme, "\n".join(body))
 
 
@@ -630,6 +634,58 @@ def build_backstop_finding(theme: str) -> str:
             f"{t['before']} to {t['after']}, so it looked better. On {f['calls']} calls it had never seen, they rose from "
             f"{u['before']} to {u['after']}, so it got worse. Neither prompt ships. The failed fix is kept as a regression test.")
     return svg_document(W, H, "What Backstop caught in my own fix", desc, theme, "\n".join(body))
+
+
+# What happens underneath Backstop on every change, from the run lifecycle in
+# EIP-Proto/docs/architecture.md. Each stage: two title lines, two detail lines,
+# and the colour that marks it.
+BACKSTOP_XRAY = [
+    (("A change", "arrives"), ("A new rule date,", "prompt or model"), "ice"),
+    (("The same calls", "run again"), ("Same model and", "same rule date"), "ice"),
+    (("Contracts score", "every call"), ("Exact quotes, no", "invented figures"), "ice"),
+    (("The gate", "decides"), ("A blocking failure", "stops the release"), "red"),
+    (("A person", "reviews"), ("An override becomes", "a new test case"), "amber"),
+    (("Every step", "is recorded"), ("Append only, each", "row hashed"), "green"),
+]
+BACKSTOP_STACK = "Browser  →  nginx  →  FastAPI  →  PostgreSQL"
+
+
+def build_backstop_xray(theme: str) -> str:
+    c = THEMES[theme]
+    W, H = 960, 300
+    body = [text(32, 40, "WHAT HAPPENS UNDERNEATH ON EVERY CHANGE", size=11.5, fill=c['copper'], family='mono', weight=700, spacing=2.4),
+            text(W - 32, 40, "FROM THE ARCHITECTURE DOC", size=11, fill=c['dim'], family='mono', anchor='end', spacing=1.8)]
+    n, gap = len(BACKSTOP_XRAY), 16
+    bw = (W - 64 - gap * (n - 1)) / n
+    y, bh = 62, 136
+    cycle = 9.0
+    body.append(playhead(f"M{32 + bw / 2:.1f},{y + bh / 2} H{W - 32 - bw / 2:.1f}", 0.05, 0.75, cycle, c['copper'], r=4))
+    for i, (title, detail, key) in enumerate(BACKSTOP_XRAY):
+        x = 32 + i * (bw + gap)
+        color = c[key]
+        if i:
+            ax = x - gap
+            body.append(f'<path d="M{ax + 3:.1f} {y + bh / 2}h{gap - 7}m-4 -4l4 4l-4 4" fill="none" stroke="{c["dim"]}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>')
+        body.append(f'<g class="rise" {delay(0.2 + i * 0.25)}>'
+                    f'<rect x="{x:.1f}" y="{y}" width="{bw:.1f}" height="{bh}" rx="12" fill="{c["panel"]}" stroke="{color}" stroke-opacity=".7"/>'
+                    + text(x + 16, y + 30, f"0{i + 1}", size=11, fill=color, family='mono', weight=700, spacing=1)
+                    + text(x + 16, y + 58, title[0], size=14.5, fill=c['text'], weight=700)
+                    + text(x + 16, y + 77, title[1], size=14.5, fill=c['text'], weight=700)
+                    + text(x + 16, y + 104, detail[0], size=12, fill=c['soft'])
+                    + text(x + 16, y + 121, detail[1], size=12, fill=c['soft'])
+                    + "</g>")
+        body.append(flash(f'<rect x="{x:.1f}" y="{y}" width="{bw:.1f}" height="{bh}" rx="12" fill="{c["copper"]}"',
+                          0.05 + 0.7 * i / (n - 1), cycle, peak=0.12, width=0.1))
+    # What it runs on, in one line.
+    by = 222
+    body.append(f'<rect x="32" y="{by}" width="{W - 64}" height="50" rx="12" fill="{c["slate"]}" fill-opacity=".6" stroke="{c["line"]}"/>'
+                + text(52, by + 30, "RUNS ON", size=11, fill=c['dim'], family='mono', weight=700, spacing=1.6)
+                + text(136, by + 30.5, BACKSTOP_STACK, size=13.5, fill=c['text'], weight=600)
+                + text(W - 52, by + 30.5, "Models run locally, recorded so the demo replays offline", size=12.5, fill=c['soft'], anchor='end'))
+    stages = " Then ".join(f"{' '.join(t).lower()}: {' '.join(d).lower()}." for t, d, _ in BACKSTOP_XRAY)
+    desc = (f"What happens underneath Backstop on every change. {stages[0].upper()}{stages[1:]} "
+            "It runs on a browser, nginx, FastAPI and PostgreSQL, with models run locally and recorded so the demo replays offline.")
+    return svg_document(W, H, "What happens underneath Backstop", desc, theme, "\n".join(body))
 
 
 # --------------------------------------------------------------------------
@@ -1132,6 +1188,7 @@ def main() -> None:
             (f"impact-{theme}.svg", build_impact(theme)),
             (f"process-{theme}.svg", build_process(theme)),
             (f"backstop-finding-{theme}.svg", build_backstop_finding(theme)),
+            (f"backstop-xray-{theme}.svg", build_backstop_xray(theme)),
             (f"atlas-{theme}.svg", build_atlas(theme)),
             (f"scrappy-{theme}.svg", build_scrappy(theme)),
             (f"krowd-{theme}.svg", build_krowd(theme)),

@@ -8,7 +8,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"/>
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg"/>
-  <img src="assets/hero-dark.svg" width="100%" alt="Pavankalyan Ghanta. AI engineer, agentic AI, full stack engineer and product builder. I get curious about how things work, and even more curious about what they could become. That curiosity has taken me from university research to building AI products, working with founders and exploring businesses across industries. Currently building at 100 Miles of Summer."/>
+  <img src="assets/hero-dark.svg" width="100%" alt="Pavankalyan Ghanta. Full stack AI engineer and product builder, working in agentic AI, intelligent systems and product engineering. I get curious about how things work, and even more curious about what they could become. That curiosity has taken me from university research to building AI products, working with founders and exploring businesses across industries. Currently building at 100 Miles of Summer."/>
 </picture>
 
 <p align="center">
@@ -76,7 +76,7 @@ It is called the **QUANTUM Health Coach**. Today it is live in our iOS and Andro
 | A coach that only gets better | A test gate in our release pipeline that blocks any update that answers worse |
 
 <details>
-<summary><b>See how QUANTUM answers a member</b></summary>
+<summary><b>What's underneath QUANTUM</b>, from a wearable to a safe answer</summary>
 <br/>
 
 <picture>
@@ -95,7 +95,7 @@ Get the app on the [App Store](https://apps.apple.com/us/app/100milessummer/id67
 
 ## Products and the systems behind them
 
-I build products around failures that are easy to miss. Backstop is the one I learned the most from. Five more sit below it, each opening with the question it investigates.
+I build products around failures that are easy to miss. Backstop is the one I learned the most from. Five more sit below it, each named for the question it investigates. Open any of them for the real product, the failure it was built around and the code.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/exhibit-backstop-dark.svg"/>
@@ -119,10 +119,39 @@ Insurance teams change rules, prompts and models all the time, and an AI workflo
   <a href="https://github.com/ghantapavan93/EIP-Proto">Code</a>
 </p>
 
+<details>
+<summary><b>What's underneath Backstop</b>, the path every change takes before it can ship</summary>
+<br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/backstop-xray-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="assets/backstop-xray-light.svg"/>
+  <img src="assets/backstop-xray-dark.svg" width="100%" alt="What happens underneath Backstop on every change. A new rule date, prompt or model arrives. The same calls run again under the same model and rule date. Contracts score every call, checking for exact quotes and invented figures. The gate decides, and a blocking failure stops the release. A person reviews, and an override becomes a new test case. Every step is recorded in an append only log where each row is hashed. It runs on a browser, nginx, FastAPI and PostgreSQL, with models run locally and recorded so the demo replays offline."/>
+</picture>
+
+</details>
+
+#### Don't take my word for it
+
+I spend a lot of my time trying to break what I build. You're welcome to try too.
+
+<p>
+  <a href="https://utility-connect-move-relay.vercel.app/theater"><img src="assets/challenge/move-relay.svg" width="260" alt="Challenge 01, Move Relay. Lose an order reply, then see if it books twice."/></a>
+  <a href="https://github.com/ghantapavan93/Verity/blob/main/docs/GOLDENS.md#categories"><img src="assets/challenge/verity.svg" width="260" alt="Challenge 02, Verity. Catch a wrong conclusion, with the questions built to trick it."/></a>
+  <a href="https://github.com/ghantapavan93/EIP-Proto/blob/main/docs/reviewer-faq.md#the-measured-results-in-full-demo-acts-45"><img src="assets/challenge/backstop.svg" width="260" alt="Challenge 03, Backstop. Question my best fix, and see why I refused to ship it."/></a>
+</p>
+
+**What I chose not to ship.** Some of the most useful things I learned came from ideas that looked promising and didn't survive testing.
+
+- **Backstop:** my own prompt fix. It looked better on the calls I tuned it on and got worse on calls it had never seen.
+- **Verity:** fuzzy quote matching. One quote that was almost right had a changed number in it, so every letter and digit still has to match.
+- **Verity:** hybrid search. It found the right section more often but broke an answer that already worked, so it stays off by default.
+- **Revenue Signal:** AI itself. Every AI idea I tried failed the simplest test, which was whether the product got worse without it.
+
 #### More engineering investigations
 
 <details>
-<summary><b>Move Relay</b>&nbsp;&nbsp;&nbsp;What happens when an order goes through but the reply never arrives?</summary>
+<summary><b>02&nbsp;&nbsp;Move Relay</b>&nbsp;&nbsp;&nbsp;<sub>HOME SERVICES</sub><br/>&nbsp;&nbsp;&nbsp;&nbsp;<i>What happens when an order goes through but the reply never arrives?</i></summary>
 <br/>
 
 <picture>
@@ -142,7 +171,7 @@ When a provider's reply gets lost, the obvious fix is to retry, and that is how 
 </details>
 
 <details>
-<summary><b>Verity</b>&nbsp;&nbsp;&nbsp;Can an AI quote the right clause and still reach the wrong conclusion?</summary>
+<summary><b>03&nbsp;&nbsp;Verity</b>&nbsp;&nbsp;&nbsp;<sub>LEGAL</sub><br/>&nbsp;&nbsp;&nbsp;&nbsp;<i>Can an AI quote the right clause and still reach the wrong conclusion?</i></summary>
 <br/>
 
 <picture>
@@ -151,11 +180,11 @@ When a provider's reply gets lost, the obvious fix is to retry, and that is how 
   <img src="assets/exhibit-verity-dark.svg" width="100%" alt="Verity, legal. A real screenshot of the evidence drawer next to a contract clause, beside the flow: the contract is split into sections, a local model answers with quotes, code finds every quote word for word, the conclusion still needs judgment, a person confirms or overrules it, and the run is frozen so it can be rebuilt."/>
 </picture>
 
-A contract AI can quote the right passage and still reach the wrong conclusion. In Verity a local model answers, so contract text never leaves the machine. Code checks every quote word for word, and a person makes the call. I also tried a check that looked promising on the examples I built it from. It failed on new contracts, so I left it out and wrote down why.
+A contract AI can quote the right passage and still reach the wrong conclusion. In Verity a local model answers, so contract text never leaves the machine. Code checks every quote word for word, and a person makes the call. I turned down fuzzy matching after one quote that was almost right turned out to have a changed number in it, and the decision log says why.
 
 <p>
   <a href="https://github.com/ghantapavan93/Verity/blob/main/docs/CASEBOOK.md"><b>Read the casebook</b></a>&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/ghantapavan93/Verity/blob/main/DECISIONS.md">The check I rejected</a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/ghantapavan93/Verity/blob/main/DECISIONS.md">What I turned down</a>&nbsp;&nbsp;&nbsp;&nbsp;
   <a href="https://github.com/ghantapavan93/Verity">Code</a>&nbsp;&nbsp;&nbsp;&nbsp;
   <sub>Live demo on request</sub>
 </p>
@@ -163,7 +192,7 @@ A contract AI can quote the right passage and still reach the wrong conclusion. 
 </details>
 
 <details>
-<summary><b>ShelfTrace</b>&nbsp;&nbsp;&nbsp;What happens when the shelf and the register disagree on a price?</summary>
+<summary><b>04&nbsp;&nbsp;ShelfTrace</b>&nbsp;&nbsp;&nbsp;<sub>GROCERY RETAIL</sub><br/>&nbsp;&nbsp;&nbsp;&nbsp;<i>What happens when the shelf and the register disagree on a price?</i></summary>
 <br/>
 
 <picture>
@@ -183,7 +212,7 @@ An approved price can land on the shelf label and still miss the register. Shelf
 </details>
 
 <details>
-<summary><b>Revenue Signal</b>&nbsp;&nbsp;&nbsp;What if the numbers behind a marketing decision are wrong?</summary>
+<summary><b>05&nbsp;&nbsp;Revenue Signal</b>&nbsp;&nbsp;&nbsp;<sub>MARKETING</sub><br/>&nbsp;&nbsp;&nbsp;&nbsp;<i>What if the numbers behind a marketing decision are wrong?</i></summary>
 <br/>
 
 <picture>
@@ -203,7 +232,7 @@ Ad platforms often claim more customers than the CRM can find. Revenue Signal tr
 </details>
 
 <details>
-<summary><b>Verified Recovery Agent</b>&nbsp;&nbsp;&nbsp;Does a finished repair mean the factory has recovered?</summary>
+<summary><b>06&nbsp;&nbsp;Verified Recovery Agent</b>&nbsp;&nbsp;&nbsp;<sub>MANUFACTURING</sub><br/>&nbsp;&nbsp;&nbsp;&nbsp;<i>Does a finished repair mean the factory has recovered?</i></summary>
 <br/>
 
 <picture>
@@ -267,7 +296,7 @@ On a five person core team, I helped build **Scrappy AI**, a campus assistant fo
 I also designed and ran more than 20 workshops for over 200 learners, from first lines of Python and JavaScript to building their own AI projects. Teaching is where I learned to explain a system simply, and I still use that every day.
 
 <details>
-<summary><b>See how Scrappy answers</b></summary>
+<summary><b>What's underneath Scrappy</b>, from a question to a cited answer</summary>
 <br/>
 
 <picture>
@@ -452,9 +481,11 @@ I also design and build marketing sites for local businesses, from the first ske
 
 ## Let's build something fun
 
-I have a habit of getting carried away by interesting problems. Sometimes a conversation about a business turns into a weekend of research and a working product.
+I enjoy the early days of a product, when there are more possibilities than answers and a small team can make a real difference.
 
-**If you're building something you care deeply about, I'd love to hear about it.** We might find something interesting to build together.
+Much of the work on this page began with curiosity about a business I didn't know. I have a habit of getting carried away by interesting problems, and sometimes a conversation turns into a weekend of research and a working product.
+
+**I'd love to know what you're building.** Even if we never end up working together, we might discover something interesting along the way.
 
 <p>
   <a href="https://pavankalyan-eta.vercel.app"><img src="assets/contact/portfolio.svg" height="46" alt="Portfolio"/></a>&nbsp;
