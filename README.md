@@ -170,12 +170,24 @@ I spend a lot of my time trying to break what I build. You're welcome to try too
   <a href="https://github.com/ghantapavan93/EIP-Proto/blob/main/docs/reviewer-faq.md#the-measured-results-in-full-demo-acts-45"><img src="assets/challenge/backstop.svg" width="260" alt="Challenge 03, Backstop. Question my best fix, and see why I refused to ship it."/></a>
 </p>
 
-**What I chose not to ship.** Some of the most useful things I learned came from ideas that looked promising and didn't survive testing.
+Some of the most useful things I learned came from ideas that looked promising and didn't survive testing.
 
-- **Backstop:** my own prompt fix. It looked better on the calls I tuned it on and got worse on calls it had never seen.
-- **Verity:** fuzzy quote matching. One quote that was almost right had a changed number in it, so every letter and digit still has to match.
-- **Verity:** hybrid search. It found the right section more often but broke an answer that already worked, so it stays off by default.
-- **Revenue Signal:** AI itself. Every AI idea I tried failed the simplest test, which was whether the product got worse without it.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/rejected-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="assets/rejected-light.svg"/>
+  <img src="assets/rejected-dark.svg" width="100%" alt="What I chose not to ship, four ideas that looked promising and then failed a test. Backstop, my own prompt fix: better on the calls I tuned it on, worse on 60 calls it had never seen, so I held both prompts back and kept the fix as a regression test. Verity, fuzzy quote matching: one quote that was almost right had a changed number in it, so every letter and digit of a quote still has to match. Verity, hybrid search: it found the right section more often but broke an answer that worked, so it stays behind a setting, off by default. Revenue Signal, AI in the product: every AI idea failed one test, whether the product was worse without it, so I shipped it with no AI at all, on purpose."/>
+</picture>
+
+<details>
+<summary><b>Read each decision</b>, and the evidence that settled it</summary>
+<br/>
+
+- **Backstop:** my own prompt fix. It looked better on the calls I tuned it on and got worse on calls it had never seen. [The held out check](https://github.com/ghantapavan93/EIP-Proto/blob/main/docs/reviewer-faq.md#the-measured-results-in-full-demo-acts-45)
+- **Verity:** fuzzy quote matching. One quote that was almost right had a changed number in it, so every letter and digit still has to match. [Decisions log](https://github.com/ghantapavan93/Verity/blob/main/DECISIONS.md)
+- **Verity:** hybrid search. It found the right section more often but broke an answer that already worked, so it stays off by default. [Decisions log](https://github.com/ghantapavan93/Verity/blob/main/DECISIONS.md)
+- **Revenue Signal:** AI itself. Every AI idea I tried failed the simplest test, which was whether the product got worse without it. [ADR 10, no AI in the build](https://github.com/ghantapavan93/Mox-Pes/blob/main/docs/decisions.md#adr-10-no-ai-in-the-build)
+
+</details>
 
 #### More engineering investigations
 
@@ -307,6 +319,12 @@ A closed work order does not prove a production line recovered. This agent write
 My path into AI started in a university library. From there I went to a startup where I was the first engineer, and then into production AI.
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/route-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="assets/route-light.svg"/>
+  <img src="assets/route-dark.svg" width="100%" alt="The route so far, from a library to production AI. 2023 to 2025: University of North Texas, Outreach and Research Assistant, Scrappy AI and 20+ workshops. 2025: Krowd Guide, Founding Software Engineer, live crowd intelligence at real venues. 2026 to now: 100 Miles of Summer, Software Engineer, Full Stack AI, the apps and the QUANTUM coach."/>
+</picture>
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/unt-banner-dark.svg"/>
   <source media="(prefers-color-scheme: light)" srcset="assets/unt-banner-light.svg"/>
   <img src="assets/unt-banner-dark.svg" width="100%" alt="Where my AI engineering journey began. A photo of the Discovery Park building at the University of North Texas in Denton, where I worked from 2023 to 2025. Where I started building with AI, taught it to others and helped build Scrappy AI. Photo by the University of North Texas."/>
@@ -370,6 +388,14 @@ KrowdGuard is the agent I built for attendees. As a crowd builds, it tells peopl
 ## Industries I explore
 
 Every unfamiliar industry gives me something new to learn and something interesting to build. When a company's product catches my attention, I study how it works and who it serves, and sometimes that becomes a working prototype. Each repo says which company inspired it and that it is unofficial.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/industries-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="assets/industries-light.svg"/>
+  <img src="assets/industries-dark.svg" width="100%" alt="12 products, 12 industries I wanted to understand, every one live and checked each morning, each shown with a real screenshot. Proof Layer, subscriptions: no double charge after a crash. Threshold, commerce: guards who sees an offer. CanopyOps, utilities: proves the trimming was done. Value Shift, engineering firms: does a faster AI agent pay off. ISL Performance Compiler, insurance sales: checks coaching on real calls. Future Vision, fitness: where our app goes next. Daysheet, equine: a breeding farm's back office. Savy Live Ops, restaurants: only what the owner must decide. First Scene, dating: declines when nothing fits. FanFlow AI, live events: from ticket to arrival plan. NexusWatch, sales tax: flags states close to owing tax. Failure Theater, home services: launch the attacks yourself."/>
+</picture>
+
+Here is one of them up close.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/canopy-dark.svg"/>

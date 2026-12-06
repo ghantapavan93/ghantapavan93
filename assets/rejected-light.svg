@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="492" viewBox="0 0 960 492" role="img" aria-labelledby="t d">
+<title id="t">What I chose not to ship</title>
+<desc id="d">What I chose not to ship, four ideas that looked promising and then failed a test. Backstop, my own prompt fix: Better on the calls I tuned it on, worse on 60 calls it had never seen Not shipped. Instead: Held both prompts back, and kept the fix as a regression test. Verity, fuzzy quote matching: One quote that was almost right had a changed number in it Turned down. Instead: Every letter and digit of a quote still has to match. Verity, hybrid search: Found the right section more often, but broke an answer that worked Off by default. Instead: Kept it behind a setting, off by default. Revenue Signal, ai in the product: Every AI idea failed one test: was the product worse without it? Left out. Instead: Shipped it with no AI at all, on purpose.</desc>
+<defs>
+  <pattern id="minor" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M24 0H0V24" fill="none" stroke="#2B7A98" stroke-opacity="0.06" stroke-width="1"/>
+  </pattern>
+  <pattern id="major" width="120" height="120" patternUnits="userSpaceOnUse">
+    <rect width="120" height="120" fill="url(#minor)"/>
+    <path d="M120 0H0V120" fill="none" stroke="#2B7A98" stroke-opacity="0.108" stroke-width="1"/>
+  </pattern>
+  <radialGradient id="fade" cx="0.5" cy="0.35" r="0.75">
+    <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <mask id="gridmask"><rect width="960" height="492" fill="url(#fade)"/></mask>
+  <clipPath id="frame"><rect x="1" y="1" width="958" height="490" rx="18"/></clipPath>
+</defs>
+<style>
+  .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace; }
+  .pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .pulse { animation: none; }
+    .motion { display: none; }
+  }
+</style>
+<g clip-path="url(#frame)">
+  <rect width="960" height="492" fill="#F7F9FC"/>
+  <rect width="960" height="492" fill="url(#major)" mask="url(#gridmask)"/>
+  <text x="32.0" y="40.0" class="mono" text-anchor="start" fill="#B8662E" style="font-size:11.5px;font-weight:700;letter-spacing:2.4px;" >WHAT I CHOSE NOT TO SHIP</text>
+<text x="928.0" y="40.0" class="mono" text-anchor="end" fill="#64748B" style="font-size:11px;font-weight:400;letter-spacing:1.8px;" >IDEAS THAT LOOKED PROMISING, THEN FAILED A TEST</text>
+<text x="48.0" y="82.0" class="mono" text-anchor="start" fill="#64748B" style="font-size:10.5px;font-weight:700;letter-spacing:1.4px;" >THE IDEA</text>
+<text x="334.0" y="82.0" class="mono" text-anchor="start" fill="#64748B" style="font-size:10.5px;font-weight:700;letter-spacing:1.4px;" >THE TEST IT FAILED</text>
+<text x="674.0" y="82.0" class="mono" text-anchor="start" fill="#64748B" style="font-size:10.5px;font-weight:700;letter-spacing:1.4px;" >WHAT I DID INSTEAD</text>
+<rect x="32" y="98" width="896" height="78" rx="12" fill="#FFFFFF" stroke="#D3DCE6"/>
+<text x="48.0" y="124.0" class="mono" text-anchor="start" fill="#334155" style="font-size:10.5px;font-weight:700;letter-spacing:1.2px;" >BACKSTOP</text>
+<rect x="120.8" y="111" width="93.0" height="18" rx="4" fill="#C2413A" fill-opacity=".14" stroke="#C2413A" stroke-opacity=".55"/><text x="167.3" y="124.0" class="mono" text-anchor="middle" fill="#C2413A" style="font-size:9.5px;font-weight:700;letter-spacing:0.8px;" >NOT SHIPPED</text>
+<text x="48.0" y="154.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:18px;font-weight:700;" >My own prompt fix</text><line x1="46" x2="213.0" y1="148" y2="148" stroke="#C2413A" stroke-width="2" stroke-opacity=".75"/>
+<text x="334.0" y="133.0" class="sans" text-anchor="start" fill="#334155" style="font-size:14.5px;font-weight:400;" >Better on the calls I tuned it on,</text><text x="334.0" y="153.0" class="sans" text-anchor="start" fill="#334155" style="font-size:14.5px;font-weight:400;" >worse on 60 calls it had never seen</text>
+<path d="M620 137.0h14m-5 -5l5 5l-5 5" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="652" cy="137.0" r="9" fill="#1F8F5F" fill-opacity=".12" stroke="#1F8F5F" stroke-width="1.4"/><path d="M647.5 137.0l3 3 5.2 -5.6" fill="none" stroke="#1F8F5F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="674.0" y="133.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:600;" >Held both prompts back, and kept</text><text x="674.0" y="153.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:600;" >the fix as a regression test</text>
+<rect x="32" y="188" width="896" height="78" rx="12" fill="#FFFFFF" stroke="#D3DCE6"/>
+<text x="48.0" y="214.0" class="mono" text-anchor="start" fill="#334155" style="font-size:10.5px;font-weight:700;letter-spacing:1.2px;" >VERITY</text>
+<rect x="105.6" y="201" width="93.0" height="18" rx="4" fill="#A86B00" fill-opacity=".14" stroke="#A86B00" stroke-opacity=".55"/><text x="152.1" y="214.0" class="mono" text-anchor="middle" fill="#A86B00" style="font-size:9.5px;font-weight:700;letter-spacing:0.8px;" >TURNED DOWN</text>
+<text x="48.0" y="244.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:18px;font-weight:700;" >Fuzzy quote matching</text><line x1="46" x2="238.0" y1="238" y2="238" stroke="#C2413A" stroke-width="2" stroke-opacity=".75"/>
+<text x="334.0" y="223.0" class="sans" text-anchor="start" fill="#334155" style="font-size:14.5px;font-weight:400;" >One quote that was almost right</text><text x="334.0" y="243.0" class="sans" text-anchor="start" fill="#334155" style="font-size:14.5px;font-weight:400;" >had a changed number in it</text>
+<path d="M620 227.0h14m-5 -5l5 5l-5 5" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="652" cy="227.0" r="9" fill="#1F8F5F" fill-opacity=".12" stroke="#1F8F5F" stroke-width="1.4"/><path d="M647.5 227.0l3 3 5.2 -5.6" fill="none" stroke="#1F8F5F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="674.0" y="223.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:600;" >Every letter and digit of a quote</text><text x="674.0" y="243.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:600;" >still has to match</text>
+<rect x="32" y="278" width="896" height="78" rx="12" fill="#FFFFFF" stroke="#D3DCE6"/>
+<text x="48.0" y="304.0" class="mono" text-anchor="start" fill="#334155" style="font-size:10.5px;font-weight:700;letter-spacing:1.2px;" >VERITY</text>
+<rect x="105.6" y="291" width="114.0" height="18" rx="4" fill="#A86B00" fill-opacity=".14" stroke="#A86B00" stroke-opacity=".55"/><text x="162.6" y="304.0" class="mono" text-anchor="middle" fill="#A86B00" style="font-size:9.5px;font-weight:700;letter-spacing:0.8px;" >OFF BY DEFAULT</text>
+<text x="48.0" y="334.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:18px;font-weight:700;" >Hybrid search</text><line x1="46" x2="168.0" y1="328" y2="328" stroke="#C2413A" stroke-width="2" stroke-opacity=".75"/>
+<text x="334.0" y="313.0" class="sans" text-anchor="start" fill="#334155" style="font-size:14.5px;font-weight:400;" >Found the right section more often,</text><text x="334.0" y="333.0" class="sans" text-anchor="start" fill="#334155" style="font-size:14.5px;font-weight:400;" >but broke an answer that worked</text>
+<path d="M620 317.0h14m-5 -5l5 5l-5 5" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="652" cy="317.0" r="9" fill="#1F8F5F" fill-opacity=".12" stroke="#1F8F5F" stroke-width="1.4"/><path d="M647.5 317.0l3 3 5.2 -5.6" fill="none" stroke="#1F8F5F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="674.0" y="313.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:600;" >Kept it behind a setting,</text><text x="674.0" y="333.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:600;" >off by default</text>
+<rect x="32" y="368" width="896" height="78" rx="12" fill="#FFFFFF" stroke="#D3DCE6"/>
+<text x="48.0" y="394.0" class="mono" text-anchor="start" fill="#334155" style="font-size:10.5px;font-weight:700;letter-spacing:1.2px;" >REVENUE SIGNAL</text>
+<rect x="166.4" y="381" width="72.0" height="18" rx="4" fill="#2B7A98" fill-opacity=".14" stroke="#2B7A98" stroke-opacity=".55"/><text x="202.4" y="394.0" class="mono" text-anchor="middle" fill="#2B7A98" style="font-size:9.5px;font-weight:700;letter-spacing:0.8px;" >LEFT OUT</text>
+<text x="48.0" y="424.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:18px;font-weight:700;" >AI in the product</text><line x1="46" x2="195.0" y1="418" y2="418" stroke="#C2413A" stroke-width="2" stroke-opacity=".75"/>
+<text x="334.0" y="403.0" class="sans" text-anchor="start" fill="#334155" style="font-size:14.5px;font-weight:400;" >Every AI idea failed one test: was</text><text x="334.0" y="423.0" class="sans" text-anchor="start" fill="#334155" style="font-size:14.5px;font-weight:400;" >the product worse without it?</text>
+<path d="M620 407.0h14m-5 -5l5 5l-5 5" fill="none" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="652" cy="407.0" r="9" fill="#1F8F5F" fill-opacity=".12" stroke="#1F8F5F" stroke-width="1.4"/><path d="M647.5 407.0l3 3 5.2 -5.6" fill="none" stroke="#1F8F5F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="674.0" y="403.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:600;" >Shipped it with no AI at all,</text><text x="674.0" y="423.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:600;" >on purpose</text>
+<text x="32.0" y="476.0" class="mono" text-anchor="start" fill="#64748B" style="font-size:11px;font-weight:400;" >Each decision is written up in the project's own repo, with the evidence that settled it.</text>
+</g>
+<rect x="1" y="1" width="958" height="490" rx="18" fill="none" stroke="#D3DCE6"/>
+</svg>

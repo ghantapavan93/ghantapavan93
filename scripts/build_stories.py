@@ -16,7 +16,7 @@ The README keeps the full text in a fold under each picture.
 
 from __future__ import annotations
 
-from build_assets import (ASSETS, BACKSTOP_FINDING, EXHIBITS, THEMES, browser_frame, delay, flash,
+from build_assets import (ASSETS, BACKSTOP_FINDING, EXHIBITS, THEMES, _font, browser_frame, delay, flash, logo_tile,
                           logo_mark, playhead, shot_uri, svg_document, text)
 
 # --------------------------------------------------------------------------
@@ -292,9 +292,174 @@ def build_backstop_exhibit(theme: str) -> str:
     return svg_document(W, int(H), "Exhibit 01: Backstop", desc, theme, "\n".join(body))
 
 
+# --------------------------------------------------------------------------
+# What I chose not to ship: ideas that looked promising and failed a test
+# --------------------------------------------------------------------------
+
+# (project, verdict, verdict colour, the idea, the test it failed, what I did instead)
+REJECTED = [
+    ("BACKSTOP", "NOT SHIPPED", "red", "My own prompt fix",
+     ("Better on the calls I tuned it on,", "worse on 60 calls it had never seen"),
+     ("Held both prompts back, and kept", "the fix as a regression test")),
+    ("VERITY", "TURNED DOWN", "amber", "Fuzzy quote matching",
+     ("One quote that was almost right", "had a changed number in it"),
+     ("Every letter and digit of a quote", "still has to match")),
+    ("VERITY", "OFF BY DEFAULT", "amber", "Hybrid search",
+     ("Found the right section more often,", "but broke an answer that worked"),
+     ("Kept it behind a setting,", "off by default")),
+    ("REVENUE SIGNAL", "LEFT OUT", "ice", "AI in the product",
+     ("Every AI idea failed one test: was", "the product worse without it?"),
+     ("Shipped it with no AI at all,", "on purpose")),
+]
+
+
+def build_rejected(theme: str) -> str:
+    c = THEMES[theme]
+    W = 960
+    row_h, gap, top = 78, 12, 98
+    H = top + len(REJECTED) * (row_h + gap) + 34
+    col_test, col_instead = 334, 640
+    body = [text(32, 40, "WHAT I CHOSE NOT TO SHIP", size=11.5, fill=c['copper'], family='mono', weight=700, spacing=2.4),
+            text(W - 32, 40, "IDEAS THAT LOOKED PROMISING, THEN FAILED A TEST", size=11, fill=c['dim'], family='mono',
+                 anchor='end', spacing=1.8)]
+    for x, label in [(48, "THE IDEA"), (col_test, "THE TEST IT FAILED"), (col_instead + 34, "WHAT I DID INSTEAD")]:
+        body.append(text(x, 82, label, size=10.5, fill=c['dim'], family='mono', weight=700, spacing=1.4))
+    for i, (project, verdict, key, idea, failed, instead) in enumerate(REJECTED):
+        y = top + i * (row_h + gap)
+        color = c[key]
+        mid = y + row_h / 2
+        body.append(f'<rect x="32" y="{y}" width="{W - 64}" height="{row_h}" rx="12" fill="{c["panel"]}" stroke="{c["line"]}"/>')
+        # The idea, struck through, with its project and verdict above it.
+        body.append(text(48, y + 26, project, size=10.5, fill=c['soft'], family='mono', weight=700, spacing=1.2))
+        tag_x = 48 + len(project) * 7.6 + 12
+        tag_w = len(verdict) * 7 + 16
+        body.append(f'<rect x="{tag_x:.1f}" y="{y + 13}" width="{tag_w:.1f}" height="18" rx="4" fill="{color}" fill-opacity=".14" '
+                    f'stroke="{color}" stroke-opacity=".55"/>'
+                    + text(tag_x + tag_w / 2, y + 26, verdict, size=9.5, fill=color, family='mono', weight=700, anchor='middle', spacing=0.8))
+        idea_w = _font(18, bold=True).getlength(idea)  # measured, so the strike ends with the word
+        body.append(text(48, y + 56, idea, size=18, fill=c['text'], weight=700)
+                    + f'<line x1="46" x2="{50 + idea_w:.1f}" y1="{y + 50}" y2="{y + 50}" stroke="{c["red"]}" stroke-width="2" stroke-opacity=".75"/>')
+        # The evidence, then what replaced the idea.
+        body.append(text(col_test, mid - 4, failed[0], size=14.5, fill=c['soft'])
+                    + text(col_test, mid + 16, failed[1], size=14.5, fill=c['soft']))
+        body.append(f'<path d="M{col_instead - 20} {mid}h14m-5 -5l5 5l-5 5" fill="none" stroke="{c["dim"]}" stroke-width="1.5" '
+                    f'stroke-linecap="round" stroke-linejoin="round"/>')
+        body.append(f'<circle cx="{col_instead + 12}" cy="{mid}" r="9" fill="{c["green"]}" fill-opacity=".12" stroke="{c["green"]}" stroke-width="1.4"/>'
+                    f'<path d="M{col_instead + 7.5} {mid}l3 3 5.2 -5.6" fill="none" stroke="{c["green"]}" stroke-width="1.7" '
+                    f'stroke-linecap="round" stroke-linejoin="round"/>'
+                    + text(col_instead + 34, mid - 4, instead[0], size=14.5, fill=c['text'], weight=600)
+                    + text(col_instead + 34, mid + 16, instead[1], size=14.5, fill=c['text'], weight=600))
+    body.append(text(32, H - 16, "Each decision is written up in the project's own repo, with the evidence that settled it.",
+                     size=11, fill=c['dim'], family='mono'))
+    desc = ("What I chose not to ship, four ideas that looked promising and then failed a test. " +
+            " ".join(f"{p.title()}, {idea.lower()}: {' '.join(f)} {verdict.capitalize()}. Instead: {' '.join(s)}."
+                     for p, verdict, _, idea, f, s in REJECTED))
+    return svg_document(W, H, "What I chose not to ship", desc, theme, "\n".join(body))
+
+
+# --------------------------------------------------------------------------
+# Where it started: the route from a library to production AI
+# --------------------------------------------------------------------------
+
+# (years, logo in assets/shots, colour key, place, role, what I built there)
+ROUTE = [
+    ("2023 TO 2025", "unt-logo", "green", "University of North Texas", "Outreach and Research Assistant",
+     "Scrappy AI and 20+ workshops"),
+    ("2025", "krowd-logo", "ice", "Krowd Guide", "Founding Software Engineer",
+     "Live crowd intelligence at real venues"),
+    ("2026 TO NOW", "mos-icon", "copper", "100 Miles of Summer", "Software Engineer, Full Stack AI",
+     "The apps and the QUANTUM coach"),
+]
+
+
+def build_route(theme: str) -> str:
+    c = THEMES[theme]
+    W, H = 960, 256
+    xs = [172, 480, 788]
+    line_y = 104
+    body = [text(32, 40, "THE ROUTE SO FAR", size=11.5, fill=c['copper'], family='mono', weight=700, spacing=2.4),
+            text(W - 32, 40, "FROM A LIBRARY TO PRODUCTION AI", size=11, fill=c['dim'], family='mono', anchor='end', spacing=1.8)]
+    # The road: research to startup is dashed, startup to now is solid and keeps going.
+    body.append(f'<path d="M{xs[0]} {line_y}H{xs[1]}" stroke="{c["line"]}" stroke-width="2" stroke-dasharray="5 6"/>')
+    body.append(f'<path d="M{xs[1]} {line_y}H{xs[2]}" stroke="{c["line"]}" stroke-width="2"/>')
+    body.append(f'<path d="M{xs[2]} {line_y}H{W - 40}" stroke="{c["copper"]}" stroke-width="2" stroke-opacity=".5" stroke-dasharray="2 5"/>')
+    body.append(playhead(f"M{xs[0]} {line_y}H{xs[2]}", 0.05, 0.6, 8.0, c['copper'], r=3.4))
+    for i, (years, logo, key, place, role, built) in enumerate(ROUTE):
+        x, color = xs[i], c[key]
+        body.append(text(x, 72, years, size=12, fill=color, family='mono', weight=700, anchor='middle', spacing=1.6))
+        if i == len(ROUTE) - 1:
+            body.append(f'<circle class="pulse" cx="{x}" cy="{line_y}" r="34" fill="none" stroke="{color}" stroke-opacity=".45"/>')
+        body.append(f'<circle cx="{x}" cy="{line_y}" r="25" fill="{c["bg"]}" stroke="{color}" stroke-width="1.6"/>'
+                    + logo_tile(logo, x - 16, line_y - 16, 32, c))
+        body.append(text(x, 163, place, size=19, fill=c['text'], weight=700, anchor='middle')
+                    + text(x, 189, role, size=14, fill=c['soft'], anchor='middle')
+                    + text(x, 213, built, size=14, fill=color, weight=600, anchor='middle'))
+    desc = ("The route so far, from a library to production AI. " +
+            " ".join(f"{years.capitalize()}: {place}, {role}. {built}." for years, _, _, place, role, built in ROUTE))
+    return svg_document(W, H, "The route so far", desc, theme, "\n".join(body))
+
+
+# --------------------------------------------------------------------------
+# Industries I explore: all twelve products on one contact sheet
+# --------------------------------------------------------------------------
+
+# (screenshot in assets/shots, name, industry, what it does in a few words)
+INDUSTRIES = [
+    ("proof-layer", "Proof Layer", "SUBSCRIPTIONS", "No double charge after a crash"),
+    ("threshold", "Threshold", "COMMERCE", "Guards who sees an offer"),
+    ("canopyops", "CanopyOps", "UTILITIES", "Proves the trimming was done"),
+    ("value-shift", "Value Shift", "ENGINEERING FIRMS", "Does a faster AI agent pay off"),
+    ("isl", "ISL Performance Compiler", "INSURANCE SALES", "Checks coaching on real calls"),
+    ("future-vision", "Future Vision", "FITNESS", "Where our app goes next"),
+    ("daysheet", "Daysheet", "EQUINE", "A breeding farm's back office"),
+    ("savy", "Savy Live Ops", "RESTAURANTS", "Only what the owner must decide"),
+    ("first-scene", "First Scene", "DATING", "Declines when nothing fits"),
+    ("fanflow", "FanFlow AI", "LIVE EVENTS", "From ticket to arrival plan"),
+    ("nexuswatch", "NexusWatch", "SALES TAX", "Flags states close to owing tax"),
+    ("move-relay-theater", "Failure Theater", "HOME SERVICES", "Launch the attacks yourself"),
+]
+TILE_ACCENTS = ["copper", "ice", "green"]
+
+
+def build_industries(theme: str) -> str:
+    c = THEMES[theme]
+    W, cols, gap = 960, 4, 16
+    tile_w = (W - 64 - gap * (cols - 1)) / cols
+    shot_h = round(tile_w * 0.5625)
+    tile_h = shot_h + 74
+    top = 64
+    rows = -(-len(INDUSTRIES) // cols)
+    H = top + rows * (tile_h + gap) + 26
+    body = [text(32, 40, "12 PRODUCTS, 12 INDUSTRIES I WANTED TO UNDERSTAND", size=11.5, fill=c['copper'], family='mono',
+                 weight=700, spacing=2.2),
+            text(W - 32, 40, "EVERY ONE LIVE, CHECKED EACH MORNING", size=11, fill=c['dim'], family='mono', anchor='end', spacing=1.6)]
+    for i, (stem, name, industry, line) in enumerate(INDUSTRIES):
+        col, row = i % cols, i // cols
+        x = 32 + col * (tile_w + gap)
+        y = top + row * (tile_h + gap)
+        accent = c[TILE_ACCENTS[row % len(TILE_ACCENTS)]]
+        uri, _ = shot_uri(stem, 440, crop_height_ratio=0.5625)
+        clip = f"tile{i}"
+        body.append(f'<rect x="{x + 3:.1f}" y="{y + 6}" width="{tile_w:.1f}" height="{tile_h}" rx="12" fill="#000" opacity="{c["shadow"] * 0.6:.2f}"/>'
+                    f'<rect x="{x:.1f}" y="{y}" width="{tile_w:.1f}" height="{tile_h}" rx="12" fill="{c["panel"]}"/>'
+                    f'<clipPath id="{clip}"><rect x="{x:.1f}" y="{y}" width="{tile_w:.1f}" height="{shot_h}" rx="12"/>'
+                    f'<rect x="{x:.1f}" y="{y + 12}" width="{tile_w:.1f}" height="{shot_h - 12}"/></clipPath>'
+                    f'<image x="{x:.1f}" y="{y}" width="{tile_w:.1f}" height="{shot_h}" preserveAspectRatio="xMidYMin slice" '
+                    f'href="{uri}" xlink:href="{uri}" clip-path="url(#{clip})"/>'
+                    f'<line x1="{x:.1f}" x2="{x + tile_w:.1f}" y1="{y + shot_h}" y2="{y + shot_h}" stroke="{accent}" stroke-width="2"/>'
+                    f'<rect x="{x:.1f}" y="{y}" width="{tile_w:.1f}" height="{tile_h}" rx="12" fill="none" stroke="{c["line"]}"/>'
+                    + text(x + 14, y + shot_h + 22, industry, size=10, fill=accent, family='mono', weight=700, spacing=1.2)
+                    + text(x + 14, y + shot_h + 43, name, size=14.5 if len(name) > 18 else 15.5, fill=c['text'], weight=700)
+                    + text(x + 14, y + shot_h + 62, line, size=12, fill=c['soft']))
+    desc = ("12 products, 12 industries I wanted to understand, each one live and checked every morning. " +
+            " ".join(f"{name}, {industry.lower()}: {line.lower()}." for _, name, industry, line in INDUSTRIES))
+    return svg_document(W, H, "12 products, 12 industries I wanted to understand", desc, theme, "\n".join(body))
+
+
 def main() -> None:
     builders = {"capabilities": build_capabilities, "quantum-map": build_quantum_map,
-                "quantum-xray": build_quantum_xray, "backstop-exhibit": build_backstop_exhibit}
+                "quantum-xray": build_quantum_xray, "backstop-exhibit": build_backstop_exhibit,
+                "rejected": build_rejected, "route": build_route, "industries": build_industries}
     for name, build in builders.items():
         for theme in THEMES:
             svg = build(theme)
