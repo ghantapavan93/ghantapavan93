@@ -7,47 +7,60 @@
 
 <div align="center">
 
-<a href="https://pavankalyan-eta.vercel.app">
-  <img src="assets/hero.svg" width="100%" alt="Pavankalyan Ghanta. I ship AI products people use, and I make them check their own work. Shipping the QUANTUM Health Coach inside the 100 Miles of Summer iOS and Android apps, used by 10,000+ subscribers today and rolling out to a 270,000 person community. The model proposes, code verifies, a person decides. Building across health, legal, retail, insurance, utilities, restaurants and more."/>
-</a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg"/>
+  <img src="assets/hero-dark.svg" width="100%" alt="Pavankalyan Ghanta, Full Stack AI Engineer at 100 Miles of Summer. I build AI products people actually use, in any industry I get curious about. 10,000+ subscribers use the AI health coach I built. 270,000 people are in the community it is rolling out to. Products shipped in health, fitness, legal, retail, insurance, utilities, restaurants, events, security, manufacturing, marketing and home services."/>
+</picture>
 
 <br/>
 
-<a href="https://pavankalyan-eta.vercel.app"><img src="https://img.shields.io/badge/Portfolio-0d1117?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"/></a>
-<a href="https://www.linkedin.com/in/pavankalyan-ghanta-b20115200/"><img src="https://img.shields.io/badge/LinkedIn-0d1117?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
-<a href="mailto:gpavankalyan1102@gmail.com"><img src="https://img.shields.io/badge/Email_me-0d1117?style=for-the-badge&logo=gmail&logoColor=white" alt="Email me"/></a>
-<a href="https://apps.apple.com/us/app/100milessummer/id6762247223"><img src="https://img.shields.io/badge/The_app_I_ship-0d1117?style=for-the-badge&logo=apple&logoColor=white" alt="The app I ship, on the App Store"/></a>
+<a href="https://pavankalyan-eta.vercel.app"><img src="https://img.shields.io/badge/Portfolio-24292f?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio"/></a>
+<a href="https://www.linkedin.com/in/pavankalyan-ghanta-b20115200/"><img src="https://img.shields.io/badge/LinkedIn-24292f?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/></a>
+<a href="mailto:gpavankalyan1102@gmail.com"><img src="https://img.shields.io/badge/Email_me-24292f?style=for-the-badge&logo=gmail&logoColor=white" alt="Email me"/></a>
+<a href="https://apps.apple.com/us/app/100milessummer/id6762247223"><img src="https://img.shields.io/badge/100_Miles_of_Summer_app-f15a24?style=for-the-badge&logo=apple&logoColor=white" alt="The 100 Miles of Summer app on the App Store"/></a>
 
 </div>
 
 <br/>
 
-## What I am shipping right now
+## Building the coach at 100 Miles of Summer
 
-I joined **100 Miles of Summer** to build the app. Then I pitched something nobody had asked for, an AI coach.
+100 Miles of Summer is a summer challenge where members walk, run or hike 100 miles and cheer each other on along the way. I joined the team to build the app, then pitched the founders on putting an AI coach inside it. They said yes, and I built it from the first line of code to the release.
 
-Today the **QUANTUM Health Coach** lives inside our iOS and Android apps. It is used by **10,000+ subscribers** and is rolling out in stages to the whole **270,000 person** community. I was the first person to bring AI into the company, and I built the coach end to end.
+It is called the **QUANTUM Health Coach**. Today it is live in our iOS and Android apps for more than **10,000 subscribers**, and we are rolling it out in stages to the whole community of **270,000 people**. It is the first AI the company has ever shipped.
 
-The part I am proudest of is underneath it.
+<p align="center">
+  <a href="https://apps.apple.com/us/app/100milessummer/id6762247223"><img src="assets/app-showcase.png" width="88%" alt="Three screens from the 100 Miles of Summer app: the leaderboard, the home dashboard with miles walked this summer, and community events."/></a>
+  <br/>
+  <sub>Screens from our App Store listing</sub>
+</p>
 
-- A sync pipeline that pulls activity from Apple Health, Garmin and other wearables and never loses a mile, even when the same walk arrives twice.
-- A layer that checks every answer the coach writes before a member sees it. If an answer fails a check, a safe answer written in advance goes out instead.
-- Onboarding and account linking that recover on their own when a wearable connection breaks.
-- An ops console so the team spots a sync problem before a member does.
-- An evaluation gate in CI that blocks a release if the coach gets worse.
+| What a member gets | What I built under it |
+|:---|:---|
+| Miles that show up without logging anything | A sync pipeline for Apple Health, Garmin and other wearables that never counts the same walk twice |
+| Coaching they can trust | A check on every answer before a member sees it, with a safe reply ready if one fails |
+| A wearable that stays connected | Account linking that repairs itself when a wearable connection drops |
+| Problems fixed before anyone notices | An ops console that shows the team a sync problem before a member does |
+| A coach that only gets better | A test gate in our release pipeline that blocks any update that answers worse |
+
+<details>
+<summary><b>See how it fits together</b></summary>
+<br/>
 
 ```mermaid
 flowchart LR
-    W["Wearables"] --> S["Sync pipeline<br/>no lost miles"]
-    S --> C["QUANTUM coach<br/>grounded in approved health content"]
-    C --> V{"Checks every answer"}
-    V -- "passes" --> M["Member"]
-    V -- "fails" --> F["Safe answer<br/>written in advance"]
-    F --> M
-    E["Evaluation gate in CI"] -.-> C
+    A["Apple Health, Garmin<br/>and other wearables"] --> B["Sync pipeline"]
+    B --> C["QUANTUM coach"]
+    C --> D{"Answer check"}
+    D -->|passes| E["Member"]
+    D -->|fails| F["Safe reply"]
+    F --> E
 ```
 
-<sub><a href="https://apps.apple.com/us/app/100milessummer/id6762247223">Get the app</a> · <a href="https://www.100milesofsummer.com">100milesofsummer.com</a> · <a href="https://100-mos-future-vision.vercel.app">My concept for where it goes next</a></sub>
+</details>
+
+Get the app on the [App Store](https://apps.apple.com/us/app/100milessummer/id6762247223), visit [100milesofsummer.com](https://www.100milesofsummer.com), or see [my concept for where the app goes next](https://100-mos-future-vision.vercel.app).
 
 <br/>
 

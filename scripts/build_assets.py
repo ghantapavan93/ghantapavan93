@@ -36,40 +36,41 @@ PINK = "#f778ba"
 ORANGE = "#ffa657"
 
 # --------------------------------------------------------------------------
-# Hero: a terminal that prints who I am, line by line.
+# Hero: name, one plain line, the two reach numbers and the industries.
+# Built twice, for GitHub's dark and light themes, and swapped with <picture>.
 # --------------------------------------------------------------------------
 
 HERO_NAME = "Pavankalyan Ghanta"
-HERO_TAGLINE = "I ship AI products people use, and I make them check their own work."
-HERO_SUBLINE = "Full Stack AI Engineer at 100 Miles of Summer. Product explorer everywhere else."
-HERO_COMMAND = "pavan --whoami"
+HERO_KICKER = "FULL STACK AI ENGINEER AT 100 MILES OF SUMMER"
+HERO_LINE = "I build AI products people actually use, in any industry I get curious about."
 
-# (headline, tag on the right, evidence)
-HERO_LINES = [
-    (
-        "shipping an AI coach to real members",
-        "100 Miles of Summer",
-        "QUANTUM Health Coach, live inside our iOS and Android apps",
-    ),
-    (
-        "people actually use it",
-        "reach",
-        "10,000+ subscribers today, rolling out to a 270,000 person community",
-    ),
-    (
-        "the model never gets the last word",
-        "every product",
-        "the model proposes, code verifies, a person decides",
-    ),
-    (
-        "builds wherever the problem lives",
-        "range",
-        "health, legal, retail, insurance, utilities, restaurants and more",
-    ),
+# (number, label) shown as the two big stats.
+HERO_STATS = [
+    ("10,000+", "subscribers use the AI health coach I built"),
+    ("270,000", "people in the community it is rolling out to"),
 ]
 
-HERO_STATUS = "SHIPPING"
-HERO_STATUS_NOTE = "every claim below links to something you can run ↓"
+HERO_INDUSTRIES = [
+    "Health", "Fitness", "Legal", "Retail", "Insurance", "Utilities",
+    "Restaurants", "Events", "Security", "Manufacturing", "Marketing", "Home services",
+]
+
+# 100 Miles of Summer brand orange, used as the one accent colour.
+BRAND_FROM = "#f15a24"
+BRAND_TO = "#f7931e"
+
+HERO_THEMES = {
+    "dark": {
+        "bg": "#0d1117", "card": "#161b22", "border": "#30363d",
+        "text": "#f0f6fc", "soft": "#c9d1d9", "dim": "#9198a1",
+        "kicker": "#ff8a4c", "chip": "#1c2128", "glow": 0.20,
+    },
+    "light": {
+        "bg": "#ffffff", "card": "#f6f8fa", "border": "#d1d9e0",
+        "text": "#1f2328", "soft": "#3d444d", "dim": "#59636e",
+        "kicker": "#c2410c", "chip": "#f6f8fa", "glow": 0.12,
+    },
+}
 
 
 def _fade(delay: float) -> str:
@@ -77,111 +78,97 @@ def _fade(delay: float) -> str:
     return f'class="in" style="animation-delay:{delay:.2f}s"'
 
 
-def build_hero() -> str:
-    width, height = 960, 580
+def _chip_rows(labels: list[str], x0: float, max_x: float, char_w: float, pad: float, gap: float):
+    """Lay chips out left to right, wrapping when a row would pass max_x."""
+    rows: list[list[tuple[str, float, float]]] = [[]]
+    x = x0
+    for label in labels:
+        w = len(label) * char_w + pad * 2
+        if rows[-1] and x + w > max_x:
+            rows.append([])
+            x = x0
+        rows[-1].append((label, x, w))
+        x += w + gap
+    return rows
+
+
+def build_hero(theme: str) -> str:
+    c = HERO_THEMES[theme]
+    width, height = 960, 462
     x = 48
-    tag_x = width - 48
 
-    # Typing animation for the command: reveal one character per step.
-    char_w = 8.6  # generous monospace estimate at 15px, so the clip never cuts early
-    cmd_chars = len(HERO_COMMAND) + 2  # "$ " prefix
-    steps = ";".join(f"{i * char_w:.1f}" for i in range(cmd_chars + 1))
-    type_start, type_dur = 0.4, cmd_chars * 0.06
-
-    rows: list[str] = []
-    y = 268
-    t = type_start + type_dur + 0.35
-    for headline, tag, evidence in HERO_LINES:
-        rows.append(
-            f"<g {_fade(t)}>"
-            f'<text x="{x}" y="{y}" class="mono" fill="{CYAN}">▸</text>'
-            f'<text x="{x + 24}" y="{y}" class="mono" fill="{TEXT}">{escape(headline)}</text>'
-            f'<text x="{tag_x}" y="{y}" class="mono tag" text-anchor="end">{escape(tag)}</text>'
+    stat_w = (width - 2 * x - 24) / 2
+    stats = []
+    for i, (number, label) in enumerate(HERO_STATS):
+        sx = x + i * (stat_w + 24)
+        stats.append(
+            f"<g {_fade(0.55 + i * 0.2)}>"
+            f'<rect x="{sx:.0f}" y="196" width="{stat_w:.0f}" height="118" rx="14" fill="{c["card"]}" stroke="{c["border"]}"/>'
+            f'<text x="{sx + 28:.0f}" y="262" fill="url(#brand)" class="sans" '
+            f'style="font-size:50px;font-weight:800;letter-spacing:-1px">{escape(number)}</text>'
+            f'<text x="{sx + 28:.0f}" y="292" fill="{c["soft"]}" class="sans" style="font-size:16px">{escape(label)}</text>'
             f"</g>"
         )
-        t += 0.45
-        rows.append(
-            f"<g {_fade(t)}>"
-            f'<text x="{x + 24}" y="{y + 26}" class="mono" fill="{GREEN}">✓</text>'
-            f'<text x="{x + 46}" y="{y + 26}" class="mono" fill="{SOFT}">{escape(evidence)}</text>'
-            f"</g>"
-        )
-        t += 0.55
-        y += 62
 
-    status_y = y + 8
-    pill_w = len(HERO_STATUS) * 9.4 + 28
-    status = (
-        f"<g {_fade(t + 0.2)}>"
-        f'<text x="{x}" y="{status_y}" class="mono" fill="{DIM}">STATUS</text>'
-        f'<rect x="{x + 72}" y="{status_y - 19}" width="{pill_w:.0f}" height="28" rx="6" '
-        f'fill="{GREEN}" fill-opacity="0.16" stroke="{GREEN}" stroke-opacity="0.6"/>'
-        f'<text x="{x + 72 + pill_w / 2:.0f}" y="{status_y}" class="mono bold" fill="{GREEN}" '
-        f'text-anchor="middle">{escape(HERO_STATUS)}</text>'
-        f'<text x="{x + 72 + pill_w + 16:.0f}" y="{status_y}" class="mono" fill="{DIM}">'
-        f"{escape(HERO_STATUS_NOTE)}</text>"
-        f"</g>"
-    )
-    prompt_y = status_y + 40
-    prompt = (
-        f"<g {_fade(t + 0.7)}>"
-        f'<text x="{x}" y="{prompt_y}" class="mono" fill="{GREEN}">$</text>'
-        f'<rect class="cursor" x="{x + 18}" y="{prompt_y - 14}" width="9" height="18" fill="{SOFT}"/>'
-        f"</g>"
-    )
+    chips = []
+    half = (len(HERO_INDUSTRIES) + 1) // 2
+    rows = [
+        _chip_rows(HERO_INDUSTRIES[:half], x, width - x, char_w=7.6, pad=13, gap=8)[0],
+        _chip_rows(HERO_INDUSTRIES[half:], x, width - x, char_w=7.6, pad=13, gap=8)[0],
+    ]
+    for r, row in enumerate(rows):
+        cy = 384 + r * 40
+        for j, (label, cx, w) in enumerate(row):
+            chips.append(
+                f"<g {_fade(1.0 + (r * len(rows[0]) + j) * 0.04)}>"
+                f'<rect x="{cx:.0f}" y="{cy - 20}" width="{w:.0f}" height="30" rx="15" fill="{c["chip"]}" stroke="{c["border"]}"/>'
+                f'<text x="{cx + w / 2:.0f}" y="{cy}" text-anchor="middle" fill="{c["soft"]}" class="sans" '
+                f'style="font-size:13px;font-weight:600">{escape(label)}</text>'
+                f"</g>"
+            )
+    for half_list, row in zip((HERO_INDUSTRIES[:half], HERO_INDUSTRIES[half:]), rows):
+        if len(row) != len(half_list):
+            raise ValueError("An industry chip row is wider than the hero. Trim HERO_INDUSTRIES.")
 
-    description = " ".join(f"{h}: {e}." for h, _, e in HERO_LINES)
+    description = (
+        f"{HERO_LINE} "
+        + " ".join(f"{n} {l}." for n, l in HERO_STATS)
+        + " Industries: " + ", ".join(HERO_INDUSTRIES) + "."
+    )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="t d">
-<title id="t">{escape(HERO_NAME)}. {escape(HERO_TAGLINE)}</title>
+<title id="t">{escape(HERO_NAME)}, Full Stack AI Engineer at 100 Miles of Summer</title>
 <desc id="d">{escape(description)}</desc>
 <defs>
-  <linearGradient id="name" x1="0" x2="1" y1="0" y2="0">
-    <stop offset="0" stop-color="#a78bfa"/>
-    <stop offset="0.55" stop-color="#60a5fa"/>
-    <stop offset="1" stop-color="#34d399"/>
+  <linearGradient id="brand" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="{BRAND_FROM}"/>
+    <stop offset="1" stop-color="{BRAND_TO}"/>
   </linearGradient>
-  <radialGradient id="glow" cx="0.15" cy="0" r="0.9">
-    <stop offset="0" stop-color="#7c3aed" stop-opacity="0.22"/>
-    <stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+  <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="{BRAND_TO}" stop-opacity="{c["glow"]}"/>
+    <stop offset="1" stop-color="{BRAND_TO}" stop-opacity="0"/>
   </radialGradient>
-  <clipPath id="typing">
-    <rect x="{x}" y="196" height="30" width="0">
-      <animate attributeName="width" values="{steps}" calcMode="discrete" begin="{type_start}s" dur="{type_dur:.2f}s" fill="freeze"/>
-    </rect>
-  </clipPath>
+  <clipPath id="frame"><rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="20"/></clipPath>
 </defs>
 <style>
-  .mono {{ font-family: {MONO}; font-size: 15px; }}
-  .bold {{ font-weight: 700; }}
-  .tag {{ fill: {DIM}; font-size: 13px; }}
-  .in {{ opacity: 0; animation: in .4s ease-out forwards; }}
-  .cursor {{ animation: blink 1.05s steps(1) infinite; }}
-  @keyframes in {{ from {{ opacity: 0; transform: translateY(4px); }} to {{ opacity: 1; transform: none; }} }}
-  @keyframes blink {{ 50% {{ opacity: 0; }} }}
+  .sans {{ font-family: {SANS}; }}
+  .in {{ animation: in .6s cubic-bezier(.2,.7,.2,1) both; }}
+  .drift {{ animation: drift 14s ease-in-out infinite alternate; }}
+  @keyframes in {{ from {{ opacity: 0; transform: translateY(8px); }} to {{ opacity: 1; transform: none; }} }}
+  @keyframes drift {{ from {{ transform: translate(0, 0); }} to {{ transform: translate(-120px, 40px); }} }}
   @media (prefers-reduced-motion: reduce) {{
-    .in {{ animation: none; opacity: 1; }}
-    .cursor {{ animation: none; }}
+    .in {{ animation: none; }}
+    .drift {{ animation: none; }}
   }}
 </style>
-<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="16" fill="{BG}" stroke="{BORDER}"/>
-<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="16" fill="url(#glow)"/>
-<circle cx="26" cy="22" r="6" fill="#ff5f57"/>
-<circle cx="46" cy="22" r="6" fill="#febc2e"/>
-<circle cx="66" cy="22" r="6" fill="#28c840"/>
-<text x="{width / 2:.0f}" y="27" text-anchor="middle" class="mono" style="font-size:12px" fill="{DIM}">pavan@ghanta: ~</text>
-<line x1="1" x2="{width - 1}" y1="43" y2="43" stroke="{BORDER}"/>
+<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="20" fill="{c["bg"]}" stroke="{c["border"]}"/>
+<g clip-path="url(#frame)"><circle class="drift" cx="820" cy="40" r="300" fill="url(#glow)"/></g>
 
-<text x="{x}" y="104" fill="url(#name)" style="font-family:{SANS}; font-size:46px; font-weight:800; letter-spacing:-0.5px">{escape(HERO_NAME)}</text>
-<text x="{x}" y="142" fill="{TEXT}" style="font-family:{SANS}; font-size:21px; font-weight:600">{escape(HERO_TAGLINE)}</text>
-<text x="{x}" y="170" fill="{DIM}" style="font-family:{SANS}; font-size:14px">{escape(HERO_SUBLINE)}</text>
-<line x1="{x}" x2="{width - x}" y1="190" y2="190" stroke="{BORDER}" stroke-dasharray="3 5"/>
-
-<g clip-path="url(#typing)">
-  <text x="{x}" y="218" class="mono"><tspan fill="{GREEN}">$ </tspan><tspan fill="{TEXT}">{escape(HERO_COMMAND)}</tspan></text>
-</g>
-{chr(10).join(rows)}
-{status}
-{prompt}
+<g {_fade(0.05)}><text x="{x}" y="66" fill="{c["kicker"]}" class="sans" style="font-size:13px;font-weight:700;letter-spacing:2px">{escape(HERO_KICKER)}</text></g>
+<g {_fade(0.15)}><text x="{x}" y="122" fill="{c["text"]}" class="sans" style="font-size:52px;font-weight:800;letter-spacing:-1.5px">{escape(HERO_NAME)}</text></g>
+<g {_fade(0.3)}><text x="{x}" y="162" fill="{c["soft"]}" class="sans" style="font-size:21px">{escape(HERO_LINE)}</text></g>
+{chr(10).join(stats)}
+<g {_fade(0.95)}><text x="{x}" y="346" fill="{c["dim"]}" class="sans" style="font-size:12px;font-weight:700;letter-spacing:1.5px">PRODUCTS I HAVE SHIPPED, BY INDUSTRY</text></g>
+{chr(10).join(chips)}
 </svg>
 """
 
@@ -371,12 +358,13 @@ def build_shelf_tile(industry: str, name: str, accent: str, blurb: str, index: i
 
 def main() -> None:
     ASSETS.mkdir(exist_ok=True)
-    (ASSETS / "hero.svg").write_text(build_hero(), encoding="utf-8")
+    for theme in HERO_THEMES:
+        (ASSETS / f"hero-{theme}.svg").write_text(build_hero(theme), encoding="utf-8")
     for card in CASE_FILES:
         (ASSETS / card["file"]).write_text(build_case_file(card), encoding="utf-8")
     for i, (file, industry, name, accent, blurb) in enumerate(SHELF):
         (ASSETS / file).write_text(build_shelf_tile(industry, name, accent, blurb, i), encoding="utf-8")
-    print(f"Wrote hero.svg, {len(CASE_FILES)} case files and {len(SHELF)} shelf tiles to {ASSETS}")
+    print(f"Wrote hero-dark.svg, hero-light.svg, {len(CASE_FILES)} case files and {len(SHELF)} shelf tiles to {ASSETS}")
 
 
 if __name__ == "__main__":
