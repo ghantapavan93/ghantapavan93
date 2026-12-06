@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="330" viewBox="0 0 960 330" role="img" aria-labelledby="t d">
 <title id="t">A year of building</title>
-<desc id="d">A year of building. 2,062 contributions in the last year, 76 public repositories, 16 live products checked daily. The contribution calendar for the last twelve months, one square per day. Most repositories are written in TypeScript (15 repos), Python (9 repos), JavaScript (7 repos).</desc>
+<desc id="d">A year of building. 2,072 contributions in the last year, 76 public repositories, 16 live products checked daily. The contribution calendar for the last twelve months, one square per day. Most repositories are written in TypeScript (15 repos), Python (10 repos), JavaScript (7 repos).</desc>
 <defs>
   <pattern id="minor" width="24" height="24" patternUnits="userSpaceOnUse">
     <path d="M24 0H0V24" fill="none" stroke="#2B7A98" stroke-opacity="0.06" stroke-width="1"/>
@@ -32,7 +32,7 @@
   <rect width="960" height="330" fill="url(#major)" mask="url(#gridmask)"/>
   <text x="32.0" y="44.0" class="mono" text-anchor="start" fill="#B8662E" style="font-size:11.5px;font-weight:700;letter-spacing:2.4px;" >A YEAR OF BUILDING</text>
 <text x="928.0" y="44.0" class="mono" text-anchor="end" fill="#64748B" style="font-size:10.5px;font-weight:400;letter-spacing:1.8px;" >DRAWN FROM THE GITHUB API EVERY MORNING</text>
-<rect x="32" y="72" width="3" height="54" rx="1.5" fill="#B8662E"/><text x="48.0" y="100.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:30px;font-weight:800;letter-spacing:-0.8px;" >2,062</text><text x="48.0" y="118.0" class="sans" text-anchor="start" fill="#334155" style="font-size:12.5px;font-weight:400;" >contributions in the last year</text>
+<rect x="32" y="72" width="3" height="54" rx="1.5" fill="#B8662E"/><text x="48.0" y="100.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:30px;font-weight:800;letter-spacing:-0.8px;" >2,072</text><text x="48.0" y="118.0" class="sans" text-anchor="start" fill="#334155" style="font-size:12.5px;font-weight:400;" >contributions in the last year</text>
 <rect x="32" y="144" width="3" height="54" rx="1.5" fill="#2B7A98"/><text x="48.0" y="172.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:30px;font-weight:800;letter-spacing:-0.8px;" >76</text><text x="48.0" y="190.0" class="sans" text-anchor="start" fill="#334155" style="font-size:12.5px;font-weight:400;" >public repositories</text>
 <rect x="32" y="216" width="3" height="54" rx="1.5" fill="#2B7A98"/><text x="48.0" y="244.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:30px;font-weight:800;letter-spacing:-0.8px;" >16</text><text x="48.0" y="262.0" class="sans" text-anchor="start" fill="#334155" style="font-size:12.5px;font-weight:400;" >live products checked daily</text>
 <text x="236.3" y="76.0" class="mono" text-anchor="start" fill="#64748B" style="font-size:9.5px;font-weight:400;letter-spacing:1px;" >DEC</text>
@@ -51,8 +51,8 @@
 <rect x="249.4" y="151.5" width="10.5" height="10.5" rx="2.2" fill="#2B7A98" opacity="0.35"/>
 <rect x="249.4" y="164.6" width="10.5" height="10.5" rx="2.2" fill="#D3DCE6" opacity="0.55"/>
 <rect x="262.5" y="86.0" width="10.5" height="10.5" rx="2.2" fill="#D3DCE6" opacity="0.55"/>
-<rect x="262.5" y="99.1" width="10.5" height="10.5" rx="2.2" fill="#2B7A98" opacity="0.85"/>
-<rect x="262.5" y="112.2" width="10.5" height="10.5" rx="2.2" fill="#D3DCE6" opacity="0.55"/>
+<rect x="262.5" y="99.1" width="10.5" height="10.5" rx="2.2" fill="#2B7A98" opacity="0.6"/>
+<rect x="262.5" y="112.2" width="10.5" height="10.5" rx="2.2" fill="#2B7A98" opacity="0.35"/>
 <rect x="262.5" y="125.3" width="10.5" height="10.5" rx="2.2" fill="#D3DCE6" opacity="0.55"/>
 <rect x="262.5" y="138.4" width="10.5" height="10.5" rx="2.2" fill="#D3DCE6" opacity="0.55"/>
 <rect x="262.5" y="151.5" width="10.5" height="10.5" rx="2.2" fill="#D3DCE6" opacity="0.55"/>
@@ -66,8 +66,8 @@
 <rect x="275.6" y="164.6" width="10.5" height="10.5" rx="2.2" fill="#2B7A98" opacity="0.35"/>
 <text x="288.7" y="76.0" class="mono" text-anchor="start" fill="#64748B" style="font-size:9.5px;font-weight:400;letter-spacing:1px;" >JAN</text>
 <rect x="288.7" y="86.0" width="10.5" height="10.5" rx="2.2" fill="#2B7A98" opacity="0.35"/>
-<rect x="288.7" y="99.1" width="10.5" height="10.5" rx="2.2" fill="#2B7A98" opacity="0.85"/>
-<rect x="288.7" y="112.2" width="10.5" height="10.5" rx="2.2" fill="#2B7A98" opacity="0.35"/>
+<rect x="288.7" y="99.1" width="10.5" height="10.5" rx="2.2" fill="#2B7A98" opacity="0.6"/>
+<rect x="288.7" y="112.2" width="10.5" height="10.5" rx="2.2" fill="#2B7A98" opacity="0.6"/>
 <rect x="288.7" y="125.3" width="10.5" height="10.5" rx="2.2" fill="#D3DCE6" opacity="0.55"/>
 <rect x="288.7" y="138.4" width="10.5" height="10.5" rx="2.2" fill="#2B7A98" opacity="0.35"/>
 <rect x="288.7" y="151.5" width="10.5" height="10.5" rx="2.2" fill="#D3DCE6" opacity="0.55"/>
@@ -412,7 +412,7 @@
 <rect x="904.4" y="151.5" width="10.5" height="10.5" rx="2.2" fill="#2B7A98" opacity="0.35"/>
 <rect x="904.4" y="164.6" width="10.5" height="10.5" rx="2.2" fill="#D3DCE6" opacity="0.55"/>
 <text x="917.5" y="76.0" class="mono" text-anchor="start" fill="#64748B" style="font-size:9.5px;font-weight:400;letter-spacing:1px;" >DEC</text>
-<rect x="917.5" y="86.0" width="10.5" height="10.5" rx="2.2" fill="#2B7A98" opacity="0.35"/>
+<rect x="917.5" y="86.0" width="10.5" height="10.5" rx="2.2" fill="#2B7A98" opacity="0.85"/>
 <g class="motion"><rect x="236.30000000000004" y="82" width="14.5" height="97.1" rx="3" fill="#B8662E" opacity="0"><animate attributeName="x" values="234.30000000000004;915.5" dur="7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.16;.16;0" keyTimes="0;.08;.92;1" dur="7s" repeatCount="indefinite"/></rect></g>
 <text x="236.3" y="201.1" class="mono" text-anchor="start" fill="#64748B" style="font-size:10px;font-weight:400;" >less</text>
 <rect x="270.3" y="192.10000000000002" width="10.5" height="10.5" rx="2.2" fill="#D3DCE6" opacity="0.55"/>
@@ -424,8 +424,8 @@
 <line x1="32" x2="928" y1="274" y2="274" stroke="#D3DCE6"/>
 <text x="32.0" y="300.0" class="mono" text-anchor="start" fill="#64748B" style="font-size:10.5px;font-weight:400;letter-spacing:1.6px;" >MOST OF MY REPOSITORIES ARE WRITTEN IN</text>
 <circle cx="357.0" cy="296" r="4.5" fill="#B8662E"/><text x="368.0" y="300.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:13px;font-weight:600;" >TypeScript</text><text x="452.0" y="300.0" class="sans" text-anchor="start" fill="#64748B" style="font-size:12px;font-weight:400;" >15 repos</text>
-<circle cx="539.8" cy="296" r="4.5" fill="#2B7A98"/><text x="550.8" y="300.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:13px;font-weight:600;" >Python</text><text x="603.6" y="300.0" class="sans" text-anchor="start" fill="#64748B" style="font-size:12px;font-weight:400;" >9 repos</text>
-<circle cx="684.8" cy="296" r="4.5" fill="#1F8F5F"/><text x="695.8" y="300.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:13px;font-weight:600;" >JavaScript</text><text x="779.8" y="300.0" class="sans" text-anchor="start" fill="#64748B" style="font-size:12px;font-weight:400;" >7 repos</text>
+<circle cx="539.8" cy="296" r="4.5" fill="#2B7A98"/><text x="550.8" y="300.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:13px;font-weight:600;" >Python</text><text x="603.6" y="300.0" class="sans" text-anchor="start" fill="#64748B" style="font-size:12px;font-weight:400;" >10 repos</text>
+<circle cx="691.4" cy="296" r="4.5" fill="#1F8F5F"/><text x="702.4" y="300.0" class="sans" text-anchor="start" fill="#0C1119" style="font-size:13px;font-weight:600;" >JavaScript</text><text x="786.4" y="300.0" class="sans" text-anchor="start" fill="#64748B" style="font-size:12px;font-weight:400;" >7 repos</text>
 </g>
 <rect x="1" y="1" width="958" height="328" rx="18" fill="none" stroke="#D3DCE6"/>
 </svg>
