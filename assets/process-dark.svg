@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="220" viewBox="0 0 960 220" role="img" aria-labelledby="t d">
+<title id="t">How I build a product, end to end</title>
+<desc id="d">Six stages: Understand the business (how it runs and earns), Find the opportunity (the problem worth fixing), Prototype the experience (fast, with AI beside me), Engineer the system (AI, APIs, data and UI), Break it on purpose (failure cases first), Ship and improve (watch it used, iterate).</desc>
+<defs>
+  <pattern id="minor" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M24 0H0V24" fill="none" stroke="#83C5DC" stroke-opacity="0.07" stroke-width="1"/>
+  </pattern>
+  <pattern id="major" width="120" height="120" patternUnits="userSpaceOnUse">
+    <rect width="120" height="120" fill="url(#minor)"/>
+    <path d="M120 0H0V120" fill="none" stroke="#83C5DC" stroke-opacity="0.126" stroke-width="1"/>
+  </pattern>
+  <radialGradient id="fade" cx="0.5" cy="0.35" r="0.75">
+    <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <mask id="gridmask"><rect width="960" height="220" fill="url(#fade)"/></mask>
+  <clipPath id="frame"><rect x="1" y="1" width="958" height="218" rx="18"/></clipPath>
+</defs>
+<style>
+  .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace; }
+  .pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .pulse { animation: none; }
+    .motion { display: none; }
+  }
+</style>
+<g clip-path="url(#frame)">
+  <rect width="960" height="220" fill="#0C1119"/>
+  <rect width="960" height="220" fill="url(#major)" mask="url(#gridmask)"/>
+  <text x="32.0" y="38.0" class="mono" text-anchor="start" fill="#7C8CA1" style="font-size:11px;font-weight:400;letter-spacing:2.2px;" >HOW A PRODUCT GETS BUILT, END TO END</text>
+<line x1="92" x2="868" y1="86" y2="86" stroke="#24364D" stroke-width="2"/>
+<line x1="92" x2="868" y1="86" y2="86" stroke="#E9A16D" stroke-opacity=".55" stroke-width="2"/>
+<g class="motion"><circle r="5" fill="#E9A16D" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.050;0.060;0.600;0.630;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M92,86 H868" keyPoints="0;0;1;1" keyTimes="0;0.050;0.600;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle><circle r="12.0" fill="#E9A16D" opacity="0"><animate attributeName="opacity" values="0;0;.18;.18;0;0" keyTimes="0;0.050;0.060;0.600;0.630;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M92,86 H868" keyPoints="0;0;1;1" keyTimes="0;0.050;0.600;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle></g>
+<g class="motion"><rect x="22.0" y="56" width="140" height="146" rx="14" fill="#E9A16D" opacity="0"><animate attributeName="opacity" values="0;0;0.1;0;0" keyTimes="0;0.050;0.110;0.170;1" dur="9.00s" repeatCount="indefinite"/></rect></g>
+<g class="motion"><rect x="177.2" y="56" width="140" height="146" rx="14" fill="#E9A16D" opacity="0"><animate attributeName="opacity" values="0;0;0.1;0;0" keyTimes="0;0.160;0.220;0.280;1" dur="9.00s" repeatCount="indefinite"/></rect></g>
+<g class="motion"><rect x="332.4" y="56" width="140" height="146" rx="14" fill="#E9A16D" opacity="0"><animate attributeName="opacity" values="0;0;0.1;0;0" keyTimes="0;0.270;0.330;0.390;1" dur="9.00s" repeatCount="indefinite"/></rect></g>
+<g class="motion"><rect x="487.6" y="56" width="140" height="146" rx="14" fill="#E9A16D" opacity="0"><animate attributeName="opacity" values="0;0;0.1;0;0" keyTimes="0;0.380;0.440;0.500;1" dur="9.00s" repeatCount="indefinite"/></rect></g>
+<g class="motion"><rect x="642.8" y="56" width="140" height="146" rx="14" fill="#E9A16D" opacity="0"><animate attributeName="opacity" values="0;0;0.1;0;0" keyTimes="0;0.490;0.550;0.610;1" dur="9.00s" repeatCount="indefinite"/></rect></g>
+<g class="motion"><rect x="798.0" y="56" width="140" height="146" rx="14" fill="#E9A16D" opacity="0"><animate attributeName="opacity" values="0;0;0.1;0;0" keyTimes="0;0.600;0.660;0.720;1" dur="9.00s" repeatCount="indefinite"/></rect></g>
+<g class="rise" style="animation-delay:0.30s"><circle cx="92.0" cy="86" r="22" fill="#111A26" stroke="#E9A16D" stroke-width="1.6"/><text x="92.0" y="91.0" class="mono" text-anchor="middle" fill="#E8EEF5" style="font-size:13px;font-weight:700;" >01</text><text x="92.0" y="142.0" class="sans" text-anchor="middle" fill="#E8EEF5" style="font-size:16px;font-weight:700;" >Understand</text><text x="92.0" y="162.0" class="sans" text-anchor="middle" fill="#B4C1CF" style="font-size:13.5px;font-weight:400;" >the business</text><text x="92.0" y="186.0" class="sans" text-anchor="middle" fill="#7C8CA1" style="font-size:12px;font-weight:400;" >how it runs and earns</text></g>
+<g class="rise" style="animation-delay:0.75s"><circle cx="247.2" cy="86" r="22" fill="#111A26" stroke="#83C5DC" stroke-width="1.6"/><text x="247.2" y="91.0" class="mono" text-anchor="middle" fill="#E8EEF5" style="font-size:13px;font-weight:700;" >02</text><text x="247.2" y="142.0" class="sans" text-anchor="middle" fill="#E8EEF5" style="font-size:16px;font-weight:700;" >Find</text><text x="247.2" y="162.0" class="sans" text-anchor="middle" fill="#B4C1CF" style="font-size:13.5px;font-weight:400;" >the opportunity</text><text x="247.2" y="186.0" class="sans" text-anchor="middle" fill="#7C8CA1" style="font-size:12px;font-weight:400;" >the problem worth fixing</text></g>
+<g class="rise" style="animation-delay:1.20s"><circle cx="402.4" cy="86" r="22" fill="#111A26" stroke="#83C5DC" stroke-width="1.6"/><text x="402.4" y="91.0" class="mono" text-anchor="middle" fill="#E8EEF5" style="font-size:13px;font-weight:700;" >03</text><text x="402.4" y="142.0" class="sans" text-anchor="middle" fill="#E8EEF5" style="font-size:16px;font-weight:700;" >Prototype</text><text x="402.4" y="162.0" class="sans" text-anchor="middle" fill="#B4C1CF" style="font-size:13.5px;font-weight:400;" >the experience</text><text x="402.4" y="186.0" class="sans" text-anchor="middle" fill="#7C8CA1" style="font-size:12px;font-weight:400;" >fast, with AI beside me</text></g>
+<g class="rise" style="animation-delay:1.65s"><circle cx="557.6" cy="86" r="22" fill="#111A26" stroke="#83C5DC" stroke-width="1.6"/><text x="557.6" y="91.0" class="mono" text-anchor="middle" fill="#E8EEF5" style="font-size:13px;font-weight:700;" >04</text><text x="557.6" y="142.0" class="sans" text-anchor="middle" fill="#E8EEF5" style="font-size:16px;font-weight:700;" >Engineer</text><text x="557.6" y="162.0" class="sans" text-anchor="middle" fill="#B4C1CF" style="font-size:13.5px;font-weight:400;" >the system</text><text x="557.6" y="186.0" class="sans" text-anchor="middle" fill="#7C8CA1" style="font-size:12px;font-weight:400;" >AI, APIs, data and UI</text></g>
+<g class="rise" style="animation-delay:2.10s"><circle cx="712.8" cy="86" r="22" fill="#111A26" stroke="#83C5DC" stroke-width="1.6"/><text x="712.8" y="91.0" class="mono" text-anchor="middle" fill="#E8EEF5" style="font-size:13px;font-weight:700;" >05</text><text x="712.8" y="142.0" class="sans" text-anchor="middle" fill="#E8EEF5" style="font-size:16px;font-weight:700;" >Break it</text><text x="712.8" y="162.0" class="sans" text-anchor="middle" fill="#B4C1CF" style="font-size:13.5px;font-weight:400;" >on purpose</text><text x="712.8" y="186.0" class="sans" text-anchor="middle" fill="#7C8CA1" style="font-size:12px;font-weight:400;" >failure cases first</text></g>
+<g class="rise" style="animation-delay:2.55s"><circle cx="868.0" cy="86" r="22" fill="#111A26" stroke="#E9A16D" stroke-width="1.6"/><text x="868.0" y="91.0" class="mono" text-anchor="middle" fill="#E8EEF5" style="font-size:13px;font-weight:700;" >06</text><text x="868.0" y="142.0" class="sans" text-anchor="middle" fill="#E8EEF5" style="font-size:16px;font-weight:700;" >Ship</text><text x="868.0" y="162.0" class="sans" text-anchor="middle" fill="#B4C1CF" style="font-size:13.5px;font-weight:400;" >and improve</text><text x="868.0" y="186.0" class="sans" text-anchor="middle" fill="#7C8CA1" style="font-size:12px;font-weight:400;" >watch it used, iterate</text></g>
+</g>
+<rect x="1" y="1" width="958" height="218" rx="18" fill="none" stroke="#24364D"/>
+</svg>

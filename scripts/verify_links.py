@@ -5,8 +5,9 @@ markers below; everything else in the README is left alone.
 
     python scripts/verify_links.py README.md
 
-Status is bucketed (up / slow / down) rather than showing raw latency, so the
-README only changes, and only gets a commit, when a demo's state changes.
+Status is bucketed (up or down) rather than showing raw latency, so the README
+only changes, and only gets a commit, when a product's state changes. A slow
+cold start on a free host still counts as up.
 
 When run inside GitHub Actions, writes `down` (count) and `down_names` to
 $GITHUB_OUTPUT so the workflow can fail loudly after committing the table.
@@ -26,7 +27,6 @@ START = "<!-- verify:start -->"
 END = "<!-- verify:end -->"
 
 TIMEOUT_S = 25          # free-tier hosts can take a while to wake
-SLOW_S = 6.0            # above this, report "slow" rather than "up"
 RETRIES = 2             # one cold start shouldn't turn the badge red
 USER_AGENT = "readme-verifier/1.0 (+https://github.com/ghantapavan93)"
 
@@ -44,17 +44,19 @@ TARGETS = [
     Target("Move Relay", "https://utility-connect-move-relay.vercel.app/"),
     Target("Verity", "https://ivo.pavankg.dev/", on_demand=True),
     Target("ShelfTrace", "https://shelf-trace.vercel.app/"),
-    Target("Proof Layer", "https://lullaby-rho.vercel.app/"),
     Target("Future Vision", "https://100-mos-future-vision.vercel.app/"),
     Target("Threshold", "https://threshold-bice.vercel.app/"),
     Target("Revenue Signal", "https://revenue-signal-os-green.vercel.app/"),
-    Target("EfficastVRA", "https://efficast-vra.vercel.app/"),
+    Target("Verified Recovery Agent", "https://efficast-vra.vercel.app/"),
     Target("CanopyOps", "https://canopyops-uvm.vercel.app/"),
     Target("Daysheet", "https://onemare.vercel.app/"),
     Target("Savy Live Ops", "https://sicily-mu.vercel.app/"),
     Target("First Scene", "https://first-scene.vercel.app/"),
     Target("Value Shift", "https://value-shift.vercel.app/"),
     Target("FanFlow AI", "https://fan-flow-ai.vercel.app/"),
+    Target("ISL Performance Compiler", "https://isl-performance-compiler.vercel.app/"),
+    Target("NexusWatch", "https://nexus-watch-xem.vercel.app/"),
+    Target("Proof Layer", "https://lullaby-rho.vercel.app/"),
     Target("Portfolio", "https://pavankalyan-eta.vercel.app/"),
 ]
 
@@ -92,9 +94,9 @@ def check(target: Target) -> Result:
 
 def status_cell(result: Result) -> str:
     if result.ok:
-        return "🟡 slow to wake" if result.seconds > SLOW_S else "🟢 up"
+        return "🟢 up"
     if result.target.on_demand:
-        return "⚪ on demand"
+        return "⚪ live demo on request"
     return "🔴 down"
 
 
@@ -104,8 +106,6 @@ def summary_line(results: list[Result]) -> str:
     if down:
         names = ", ".join(r.target.name for r in down)
         return f"🔴 Down on the last check: {names}. I'm on it."
-    if any(status_cell(r).startswith("🟡") for r in results):
-        return "🟡 Everything answered on the last check. A free tier host or two was slow to wake."
     return "🟢 Every live product answered on the last check."
 
 
