@@ -781,6 +781,108 @@ def build_scrappy(theme: str) -> str:
     return svg_document(W, H, "Scrappy AI at the University of North Texas", desc, theme, "\n".join(body))
 
 
+def logo_uri(name: str, size: int) -> str:
+    """A small logo from assets/shots as a PNG data URI, at 2x for sharp edges."""
+    image = Image.open(SHOTS / f"{name}.png").convert("RGBA").resize((size * 2, size * 2), Image.LANCZOS)
+    buffer = io.BytesIO()
+    image.save(buffer, "PNG", optimize=True)
+    return "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode()
+
+
+def logo_tile(name: str, x: float, y: float, size: int, c: dict) -> str:
+    """A logo in a rounded square with a hairline border."""
+    uri = logo_uri(name, size)
+    clip = f"logo-{name}"
+    return (f'<clipPath id="{clip}"><rect x="{x}" y="{y}" width="{size}" height="{size}" rx="{size / 4}"/></clipPath>'
+            f'<image x="{x}" y="{y}" width="{size}" height="{size}" href="{uri}" xlink:href="{uri}" clip-path="url(#{clip})"/>'
+            f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="{size / 4}" fill="none" stroke="{c["line"]}"/>')
+
+
+def build_unt_banner(theme: str) -> str:
+    """Chapter opener for UNT: the Discovery Park campus photo, with the story set low so the building sign shows."""
+    c = THEMES[theme]
+    W, H = 960, 420
+    photo = photo_uri("unt-campus", W, H, focus_y=0.5)
+    logo = logo_uri("unt-logo", 56)
+    on_photo, soft, accent = "#E8EEF5", "#D5DEE8", "#6FD3A5"
+    body = [f"""<defs>
+  <linearGradient id="untfloor" x1="0" x2="0" y1="0" y2="1">
+    <stop offset=".28" stop-color="#0C1119" stop-opacity="0"/>
+    <stop offset=".72" stop-color="#0C1119" stop-opacity=".82"/>
+    <stop offset="1" stop-color="#0C1119" stop-opacity=".94"/>
+  </linearGradient>
+  <linearGradient id="untside" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#0C1119" stop-opacity=".55"/>
+    <stop offset=".62" stop-color="#0C1119" stop-opacity="0"/>
+  </linearGradient>
+  <clipPath id="untlogo"><circle cx="70" cy="200" r="28"/></clipPath>
+</defs>
+<image x="0" y="0" width="{W}" height="{H}" preserveAspectRatio="xMidYMid slice" href="{photo}" xlink:href="{photo}"/>
+<rect width="{W}" height="{H}" fill="url(#untfloor)"/>
+<rect width="{W}" height="{H}" fill="url(#untside)"/>
+<image x="42" y="172" width="56" height="56" href="{logo}" xlink:href="{logo}" clip-path="url(#untlogo)"/>"""]
+    body.append(text(114, 196, "WHERE MY AI ENGINEERING JOURNEY BEGAN", size=11.5, fill=accent, family='mono', weight=700, spacing=2.2))
+    body.append(text(114, 218, "DISCOVERY PARK, DENTON  /  2023 TO 2025", size=11, fill="#C9D3DE", family='mono', spacing=1.8))
+    body.append(text(40, 282, "University of North Texas", size=40, fill=on_photo, weight=800, spacing=-1.2))
+    body.append(text(42, 314, "Where I started building with AI, taught it to others", size=17, fill=soft))
+    body.append(text(42, 338, "and helped build the campus assistant below.", size=17, fill=soft))
+    chips = ["Scrappy AI", "AI First Discovery Initiative", "20+ workshops", "Published research"]
+    x = 42.0
+    for label in chips:
+        w = len(label) * 7.4 + 28
+        body.append(f'<rect x="{x:.1f}" y="362" width="{w:.1f}" height="28" rx="14" fill="#0C1119" fill-opacity=".6" stroke="{accent}" stroke-opacity=".6"/>'
+                    + text(x + w / 2, 380.5, label, size=12.5, fill=on_photo, weight=600, anchor='middle'))
+        x += w + 10
+    body.append(text(W - 18, H - 14, "Photo: University of North Texas", size=10, fill=on_photo, anchor='end',
+                     extra='opacity=".75"'))
+    desc = ("Where my AI engineering journey began. University of North Texas, Discovery Park in Denton, 2023 to 2025. "
+            "Where I started building with AI, taught it to others and helped build the campus assistant below. "
+            "Scrappy AI, AI First Discovery Initiative, 20+ workshops, published research. "
+            "Photo of the Discovery Park building by the University of North Texas.")
+    return svg_document(W, H, "University of North Texas, where my AI engineering began", desc, theme, "\n".join(body))
+
+
+SCRAPPY_SOURCES = ["Course information", "Academic resources", "Campus services"]
+SCRAPPY_AUDIENCE = ["Students", "Faculty", "Researchers"]
+
+
+def build_scrappy_flow(theme: str) -> str:
+    """A simplified, clearly labelled view of how Scrappy answers a question."""
+    c = THEMES[theme]
+    W, H = 960, 274
+    g = c['green']
+    body = [text(32, 40, "HOW SCRAPPY ANSWERS", size=11.5, fill=g, family='mono', weight=700, spacing=2.4),
+            text(W - 32, 40, "SIMPLIFIED VIEW", size=11, fill=c['dim'], family='mono', anchor='end', spacing=2)]
+    bw, bh = 196, 40
+    cx, cy, cw, ch = W / 2, 148, 252, 92
+    cycle = 8.0
+    for side, labels, x in (("in", SCRAPPY_SOURCES, 32), ("out", SCRAPPY_AUDIENCE, W - 32 - bw)):
+        for i, label in enumerate(labels):
+            y = 76 + i * 56
+            body.append(f'<rect x="{x}" y="{y}" width="{bw}" height="{bh}" rx="10" fill="{c["panel"]}" stroke="{c["line"]}"/>'
+                        + text(x + bw / 2, y + 25, label, size=14, fill=c['text'], weight=600, anchor='middle'))
+            if side == "in":
+                ax, ay, bx = x + bw, y + bh / 2, cx - cw / 2
+                path = f"M{ax},{ay} C{(ax + bx) / 2},{ay} {(ax + bx) / 2},{cy} {bx},{cy}"
+                start = 0.04 + i * 0.05
+            else:
+                ax, ay, bx = cx + cw / 2, cy, x
+                path = f"M{ax},{ay} C{(ax + bx) / 2},{ay} {(ax + bx) / 2},{y + bh / 2} {bx},{y + bh / 2}"
+                start = 0.5 + i * 0.05
+            body.insert(2, f'<path d="{path}" fill="none" stroke="{g if side == "in" else c["ice"]}" stroke-opacity=".55" stroke-width="1.4"/>')
+            body.append(playhead(path, start, start + 0.22, cycle, g if side == "in" else c['ice'], r=3.2))
+    body.append(f'<rect x="{cx - cw / 2}" y="{cy - ch / 2}" width="{cw}" height="{ch}" rx="14" fill="{c["panel"]}" stroke="{g}" stroke-width="1.6"/>'
+                + text(cx, cy - 10, "Scrappy AI", size=20, fill=c['text'], weight=800, anchor='middle')
+                + text(cx, cy + 12, "finds the passage and answers", size=13, fill=c['soft'], anchor='middle')
+                + text(cx, cy + 32, "every answer shows its source", size=12, fill=g, family='mono', anchor='middle'))
+    body.append(flash(f'<rect x="{cx - cw / 2}" y="{cy - ch / 2}" width="{cw}" height="{ch}" rx="14" fill="{g}"', 0.36, cycle, peak=0.14, width=0.14))
+    body.append(text(32, H - 18, "Conceptual. The source groups mirror the assistant's own quick actions.", size=10.5, fill=c['dim'], family='mono'))
+    desc = ("A simplified, conceptual view of how Scrappy answers. Questions draw on "
+            + ", ".join(s.lower() for s in SCRAPPY_SOURCES) + ". Scrappy finds the passage, answers and shows the source. "
+            "It serves " + ", ".join(a.lower() for a in SCRAPPY_AUDIENCE) + ".")
+    return svg_document(W, H, "How Scrappy answers, a simplified view", desc, theme, "\n".join(body))
+
+
 KROWD_POINTS = [
     "Took it from a founder's idea to live venues",
     "Built KrowdGuard, an agent that tells attendees where not to go",
@@ -793,12 +895,13 @@ def build_krowd(theme: str) -> str:
     W, H = 960, 380
     ice = c['ice']
     body = [text(32, 44, "FOUNDING SOFTWARE ENGINEER", size=11.5, fill=ice, family='mono', weight=700, spacing=2.4),
-            text(30, 92, "Krowd Guide", size=36, fill=c['text'], weight=800, spacing=-1),
-            text(32, 120, "Live crowd intelligence for venues and events.", size=16, fill=c['soft']),
-            text(32, 196, "12,000+", size=62, fill=c['copper'], weight=800, spacing=-2),
-            text(34, 222, "people reached, field tested at AfroTech Houston", size=14, fill=c['soft'])]
+            logo_tile("krowd-logo", 32, 62, 40, c),
+            text(84, 94, "Krowd Guide", size=36, fill=c['text'], weight=800, spacing=-1),
+            text(32, 132, "Live crowd intelligence for venues and events.", size=16, fill=c['soft']),
+            text(32, 206, "12,000+", size=62, fill=c['copper'], weight=800, spacing=-2),
+            text(34, 232, "people reached, field tested at AfroTech Houston", size=14, fill=c['soft'])]
     for i, point in enumerate(KROWD_POINTS):
-        y = 266 + i * 30
+        y = 274 + i * 30
         body.append(f'<circle cx="38" cy="{y - 4.5}" r="3.5" fill="{ice}"/>' + text(52, y, point, size=13.5, fill=c['text']))
 
     uri, ratio = shot_uri("krowd", 900)
@@ -885,6 +988,8 @@ def main() -> None:
             (f"journey-{theme}.svg", build_journey(theme)),
             (f"scrappy-{theme}.svg", build_scrappy(theme)),
             (f"krowd-{theme}.svg", build_krowd(theme)),
+            (f"unt-banner-{theme}.svg", build_unt_banner(theme)),
+            (f"scrappy-flow-{theme}.svg", build_scrappy_flow(theme)),
             *[(f"exhibit-{ex.slug}-{theme}.svg", build_exhibit(ex, theme)) for ex in EXHIBITS],
         ]:
             if ";" in svg.split("<style>")[0].split("<desc")[1].split("</desc>")[0]:

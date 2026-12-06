@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="46" viewBox="0 0 184 46" role="img" aria-label="Portfolio">
+<title>Portfolio</title>
+<rect x="0.5" y="0.5" width="183" height="45" rx="12" fill="#182635" stroke="#2E4259"/>
+<g transform="translate(24 15)"><circle cx="8" cy="8" r="6.6" fill="none" stroke="#E9A16D" stroke-width="1.4"/><ellipse cx="8" cy="8" rx="2.9" ry="6.6" fill="none" stroke="#E9A16D" stroke-width="1.2"/><path d="M1.6 8H14.4M2.6 4.6H13.4M2.6 11.4H13.4" stroke="#E9A16D" stroke-width="1.1"/></g>
+<text x="52" y="28.5" fill="#E8EEF5" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif;font-size:15px;font-weight:600">Portfolio</text>
+<path d="M154 18L160 23L154 28" fill="none" stroke="#7C8CA1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

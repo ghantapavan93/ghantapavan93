@@ -267,14 +267,26 @@ My path into AI started in a university library. From there I went to a startup 
 <br/>
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/unt-banner-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="assets/unt-banner-light.svg"/>
+  <img src="assets/unt-banner-dark.svg" width="100%" alt="Where my AI engineering journey began. A photo of the Discovery Park building at the University of North Texas in Denton, where I worked from 2023 to 2025. Where I started building with AI, taught it to others and helped build Scrappy AI. Photo by the University of North Texas."/>
+</picture>
+
+At the University of North Texas I helped start the AI First Discovery Initiative at Discovery Park Library. It was a small studio that built AI tools with faculty and taught students to build their own.
+
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/scrappy-dark.svg"/>
   <source media="(prefers-color-scheme: light)" srcset="assets/scrappy-light.svg"/>
   <img src="assets/scrappy-dark.svg" width="100%" alt="Scrappy AI at the University of North Texas, part of the AI First Discovery Initiative. A real screenshot of the Scrappy assistant beside a photo of me teaching a JavaScript workshop at Discovery Park. Built for a campus community of 10,000, by a five person core team with faculty support. I designed and ran 20+ workshops for 200+ learners. Published in the UNT Digital Library in 2025."/>
 </picture>
 
-At the University of North Texas I helped start the AI First Discovery Initiative at Discovery Park Library. It was a small studio that built AI tools with faculty and taught students to build their own.
-
 On a five person core team, I helped build **Scrappy AI**, a campus assistant for a community of about 10,000 students, faculty and researchers. It answers from UNT sources and shows where each answer came from, so people can check it for themselves. The part I am proudest of is that people kept using it after I graduated.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/scrappy-flow-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="assets/scrappy-flow-light.svg"/>
+  <img src="assets/scrappy-flow-dark.svg" width="100%" alt="How Scrappy answers, a simplified and conceptual view. Questions draw on course information, academic resources and campus services. Scrappy finds the passage, answers and shows the source, for students, faculty and researchers."/>
+</picture>
 
 I also designed and ran more than 20 workshops for over 200 learners, from first lines of Python and JavaScript to building their own AI projects. Teaching is where I learned to explain a system simply, and I still use that every day. We wrote up the initiative in a poster published in the UNT Digital Library.
 
@@ -395,16 +407,17 @@ I also design and build marketing sites for local businesses, from the first ske
 
 <sub><b>09</b>&nbsp;&nbsp;&nbsp;CONNECTION</sub>
 
-## Let's build something interesting
+## Let's talk
 
 I enjoy meeting people who are building something ambitious, especially when there is a hard engineering or product problem to figure out. I would love to hear about it if AI has to be trusted with real decisions in your product.
 
 I'm looking for AI engineering, full stack and early stage product roles where I can take ownership and help shape what gets built.
 
 <p>
-  <a href="mailto:gpavankalyan1102@gmail.com"><b>Email me</b></a>&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://www.linkedin.com/in/pavankalyan-ghanta-b20115200/"><b>LinkedIn</b></a>&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://pavankalyan-eta.vercel.app"><b>Portfolio</b></a>
+  <a href="https://pavankalyan-eta.vercel.app"><img src="assets/contact/portfolio.svg" height="46" alt="Portfolio"/></a>&nbsp;
+  <a href="https://www.linkedin.com/in/pavankalyan-ghanta-b20115200/"><img src="assets/contact/linkedin.svg" height="46" alt="LinkedIn"/></a>&nbsp;
+  <a href="mailto:gpavankalyan1102@gmail.com"><img src="assets/contact/email.svg" height="46" alt="Email"/></a>&nbsp;
+  <a href="https://github.com/ghantapavan93?tab=repositories"><img src="assets/contact/github.svg" height="46" alt="GitHub repositories"/></a>
 </p>
 
 <sub>Everything above links to something you can open and try. If something doesn't work, <a href="https://github.com/ghantapavan93/ghantapavan93/issues/new">open an issue</a> and I'll fix it.</sub>

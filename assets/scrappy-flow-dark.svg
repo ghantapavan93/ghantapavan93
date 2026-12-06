@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="274" viewBox="0 0 960 274" role="img" aria-labelledby="t d">
+<title id="t">How Scrappy answers, a simplified view</title>
+<desc id="d">A simplified, conceptual view of how Scrappy answers. Questions draw on course information, academic resources, campus services. Scrappy finds the passage, answers and shows the source. It serves students, faculty, researchers.</desc>
+<defs>
+  <pattern id="minor" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M24 0H0V24" fill="none" stroke="#83C5DC" stroke-opacity="0.07" stroke-width="1"/>
+  </pattern>
+  <pattern id="major" width="120" height="120" patternUnits="userSpaceOnUse">
+    <rect width="120" height="120" fill="url(#minor)"/>
+    <path d="M120 0H0V120" fill="none" stroke="#83C5DC" stroke-opacity="0.126" stroke-width="1"/>
+  </pattern>
+  <radialGradient id="fade" cx="0.5" cy="0.35" r="0.75">
+    <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <mask id="gridmask"><rect width="960" height="274" fill="url(#fade)"/></mask>
+  <clipPath id="frame"><rect x="1" y="1" width="958" height="272" rx="18"/></clipPath>
+</defs>
+<style>
+  .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace; }
+  .pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .pulse { animation: none; }
+    .motion { display: none; }
+  }
+</style>
+<g clip-path="url(#frame)">
+  <rect width="960" height="274" fill="#0C1119"/>
+  <rect width="960" height="274" fill="url(#major)" mask="url(#gridmask)"/>
+  <text x="32.0" y="40.0" class="mono" text-anchor="start" fill="#6FD3A5" style="font-size:11.5px;font-weight:700;letter-spacing:2.4px;" >HOW SCRAPPY ANSWERS</text>
+<text x="928.0" y="40.0" class="mono" text-anchor="end" fill="#7C8CA1" style="font-size:11px;font-weight:400;letter-spacing:2px;" >SIMPLIFIED VIEW</text>
+<path d="M606.0,148 C669.0,148 669.0,208.0 732,208.0" fill="none" stroke="#83C5DC" stroke-opacity=".55" stroke-width="1.4"/>
+<path d="M606.0,148 C669.0,148 669.0,152.0 732,152.0" fill="none" stroke="#83C5DC" stroke-opacity=".55" stroke-width="1.4"/>
+<path d="M606.0,148 C669.0,148 669.0,96.0 732,96.0" fill="none" stroke="#83C5DC" stroke-opacity=".55" stroke-width="1.4"/>
+<path d="M228,208.0 C291.0,208.0 291.0,148 354.0,148" fill="none" stroke="#6FD3A5" stroke-opacity=".55" stroke-width="1.4"/>
+<path d="M228,152.0 C291.0,152.0 291.0,148 354.0,148" fill="none" stroke="#6FD3A5" stroke-opacity=".55" stroke-width="1.4"/>
+<path d="M228,96.0 C291.0,96.0 291.0,148 354.0,148" fill="none" stroke="#6FD3A5" stroke-opacity=".55" stroke-width="1.4"/>
+<rect x="32" y="76" width="196" height="40" rx="10" fill="#111A26" stroke="#24364D"/><text x="130.0" y="101.0" class="sans" text-anchor="middle" fill="#E8EEF5" style="font-size:14px;font-weight:600;" >Course information</text>
+<g class="motion"><circle r="3.2" fill="#6FD3A5" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.040;0.050;0.260;0.290;1" dur="8.00s" repeatCount="indefinite"/><animateMotion path="M228,96.0 C291.0,96.0 291.0,148 354.0,148" keyPoints="0;0;1;1" keyTimes="0;0.040;0.260;1" calcMode="linear" dur="8.00s" repeatCount="indefinite"/></circle><circle r="7.7" fill="#6FD3A5" opacity="0"><animate attributeName="opacity" values="0;0;.18;.18;0;0" keyTimes="0;0.040;0.050;0.260;0.290;1" dur="8.00s" repeatCount="indefinite"/><animateMotion path="M228,96.0 C291.0,96.0 291.0,148 354.0,148" keyPoints="0;0;1;1" keyTimes="0;0.040;0.260;1" calcMode="linear" dur="8.00s" repeatCount="indefinite"/></circle></g>
+<rect x="32" y="132" width="196" height="40" rx="10" fill="#111A26" stroke="#24364D"/><text x="130.0" y="157.0" class="sans" text-anchor="middle" fill="#E8EEF5" style="font-size:14px;font-weight:600;" >Academic resources</text>
+<g class="motion"><circle r="3.2" fill="#6FD3A5" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.090;0.100;0.310;0.340;1" dur="8.00s" repeatCount="indefinite"/><animateMotion path="M228,152.0 C291.0,152.0 291.0,148 354.0,148" keyPoints="0;0;1;1" keyTimes="0;0.090;0.310;1" calcMode="linear" dur="8.00s" repeatCount="indefinite"/></circle><circle r="7.7" fill="#6FD3A5" opacity="0"><animate attributeName="opacity" values="0;0;.18;.18;0;0" keyTimes="0;0.090;0.100;0.310;0.340;1" dur="8.00s" repeatCount="indefinite"/><animateMotion path="M228,152.0 C291.0,152.0 291.0,148 354.0,148" keyPoints="0;0;1;1" keyTimes="0;0.090;0.310;1" calcMode="linear" dur="8.00s" repeatCount="indefinite"/></circle></g>
+<rect x="32" y="188" width="196" height="40" rx="10" fill="#111A26" stroke="#24364D"/><text x="130.0" y="213.0" class="sans" text-anchor="middle" fill="#E8EEF5" style="font-size:14px;font-weight:600;" >Campus services</text>
+<g class="motion"><circle r="3.2" fill="#6FD3A5" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.140;0.150;0.360;0.390;1" dur="8.00s" repeatCount="indefinite"/><animateMotion path="M228,208.0 C291.0,208.0 291.0,148 354.0,148" keyPoints="0;0;1;1" keyTimes="0;0.140;0.360;1" calcMode="linear" dur="8.00s" repeatCount="indefinite"/></circle><circle r="7.7" fill="#6FD3A5" opacity="0"><animate attributeName="opacity" values="0;0;.18;.18;0;0" keyTimes="0;0.140;0.150;0.360;0.390;1" dur="8.00s" repeatCount="indefinite"/><animateMotion path="M228,208.0 C291.0,208.0 291.0,148 354.0,148" keyPoints="0;0;1;1" keyTimes="0;0.140;0.360;1" calcMode="linear" dur="8.00s" repeatCount="indefinite"/></circle></g>
+<rect x="732" y="76" width="196" height="40" rx="10" fill="#111A26" stroke="#24364D"/><text x="830.0" y="101.0" class="sans" text-anchor="middle" fill="#E8EEF5" style="font-size:14px;font-weight:600;" >Students</text>
+<g class="motion"><circle r="3.2" fill="#83C5DC" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.500;0.510;0.720;0.750;1" dur="8.00s" repeatCount="indefinite"/><animateMotion path="M606.0,148 C669.0,148 669.0,96.0 732,96.0" keyPoints="0;0;1;1" keyTimes="0;0.500;0.720;1" calcMode="linear" dur="8.00s" repeatCount="indefinite"/></circle><circle r="7.7" fill="#83C5DC" opacity="0"><animate attributeName="opacity" values="0;0;.18;.18;0;0" keyTimes="0;0.500;0.510;0.720;0.750;1" dur="8.00s" repeatCount="indefinite"/><animateMotion path="M606.0,148 C669.0,148 669.0,96.0 732,96.0" keyPoints="0;0;1;1" keyTimes="0;0.500;0.720;1" calcMode="linear" dur="8.00s" repeatCount="indefinite"/></circle></g>
+<rect x="732" y="132" width="196" height="40" rx="10" fill="#111A26" stroke="#24364D"/><text x="830.0" y="157.0" class="sans" text-anchor="middle" fill="#E8EEF5" style="font-size:14px;font-weight:600;" >Faculty</text>
+<g class="motion"><circle r="3.2" fill="#83C5DC" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.550;0.560;0.770;0.800;1" dur="8.00s" repeatCount="indefinite"/><animateMotion path="M606.0,148 C669.0,148 669.0,152.0 732,152.0" keyPoints="0;0;1;1" keyTimes="0;0.550;0.770;1" calcMode="linear" dur="8.00s" repeatCount="indefinite"/></circle><circle r="7.7" fill="#83C5DC" opacity="0"><animate attributeName="opacity" values="0;0;.18;.18;0;0" keyTimes="0;0.550;0.560;0.770;0.800;1" dur="8.00s" repeatCount="indefinite"/><animateMotion path="M606.0,148 C669.0,148 669.0,152.0 732,152.0" keyPoints="0;0;1;1" keyTimes="0;0.550;0.770;1" calcMode="linear" dur="8.00s" repeatCount="indefinite"/></circle></g>
+<rect x="732" y="188" width="196" height="40" rx="10" fill="#111A26" stroke="#24364D"/><text x="830.0" y="213.0" class="sans" text-anchor="middle" fill="#E8EEF5" style="font-size:14px;font-weight:600;" >Researchers</text>
+<g class="motion"><circle r="3.2" fill="#83C5DC" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.600;0.610;0.820;0.850;1" dur="8.00s" repeatCount="indefinite"/><animateMotion path="M606.0,148 C669.0,148 669.0,208.0 732,208.0" keyPoints="0;0;1;1" keyTimes="0;0.600;0.820;1" calcMode="linear" dur="8.00s" repeatCount="indefinite"/></circle><circle r="7.7" fill="#83C5DC" opacity="0"><animate attributeName="opacity" values="0;0;.18;.18;0;0" keyTimes="0;0.600;0.610;0.820;0.850;1" dur="8.00s" repeatCount="indefinite"/><animateMotion path="M606.0,148 C669.0,148 669.0,208.0 732,208.0" keyPoints="0;0;1;1" keyTimes="0;0.600;0.820;1" calcMode="linear" dur="8.00s" repeatCount="indefinite"/></circle></g>
+<rect x="354.0" y="102.0" width="252" height="92" rx="14" fill="#111A26" stroke="#6FD3A5" stroke-width="1.6"/><text x="480.0" y="138.0" class="sans" text-anchor="middle" fill="#E8EEF5" style="font-size:20px;font-weight:800;" >Scrappy AI</text><text x="480.0" y="160.0" class="sans" text-anchor="middle" fill="#B4C1CF" style="font-size:13px;font-weight:400;" >finds the passage and answers</text><text x="480.0" y="180.0" class="mono" text-anchor="middle" fill="#6FD3A5" style="font-size:12px;font-weight:400;" >every answer shows its source</text>
+<g class="motion"><rect x="354.0" y="102.0" width="252" height="92" rx="14" fill="#6FD3A5" opacity="0"><animate attributeName="opacity" values="0;0;0.14;0;0" keyTimes="0;0.360;0.430;0.500;1" dur="8.00s" repeatCount="indefinite"/></rect></g>
+<text x="32.0" y="256.0" class="mono" text-anchor="start" fill="#7C8CA1" style="font-size:10.5px;font-weight:400;" >Conceptual. The source groups mirror the assistant's own quick actions.</text>
+</g>
+<rect x="1" y="1" width="958" height="272" rx="18" fill="none" stroke="#24364D"/>
+</svg>
