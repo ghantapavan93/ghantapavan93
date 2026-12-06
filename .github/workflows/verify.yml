@@ -1,0 +1,55 @@
+name: verify
+
+# Every morning, check each live demo linked from the README, update the
+# status table if anything changed, and turn the badge red if a demo is down.
+on:
+  schedule:
+    - cron: "17 11 * * *"   # 11:17 UTC daily
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/verify_links.py
+      - .github/workflows/verify.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verify
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check live demos
+        id: check
+        run: python scripts/verify_links.py README.md
+
+      - name: Commit the status table if it changed
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "No status change."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh live demo status" -- README.md
+          git push
+
+      - name: Fail if a live demo is down
+        if: steps.check.outputs.down != '0'
+        env:
+          DOWN: ${{ steps.check.outputs.down }}
+          DOWN_NAMES: ${{ steps.check.outputs.down_names }}
+        run: |
+          echo "::error::$DOWN live demo(s) down: $DOWN_NAMES"
+          exit 1
