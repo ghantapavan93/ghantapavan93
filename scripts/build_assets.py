@@ -64,22 +64,18 @@ THEMES = {
 
 STATUS_COLOR = {"pass": "green", "fail": "red", "hold": "amber", "info": "ice", "done": "green"}
 
-# The personal mark, "Proof Path": one unbroken line drawn on a 64 unit grid.
-# It leaves an open ring (a question), climbs and turns into a P, then steps
-# down and runs on to a filled node (the thing that was checked). The bowl of
-# the P stays open on purpose: the line keeps going until there is proof.
-MARK_PATH = "M20 50V14H36A10 10 0 0 1 36 34H28V44H46"
+# My logo, the one I use as my GitHub avatar. scripts/build_mark.py crops the
+# original artwork into this square PNG. The pages show the same file, so the
+# avatar, the hero and the sign-off always match.
+LOGO = ASSETS / "mark" / "logo.png"
 
 
-def mark(x: float, y: float, size: float, c: dict, bg: str | None = None) -> str:
-    """Draw the mark with its top left corner at (x, y), `size` units square."""
-    s = size / 64
-    hole = bg or c['bg']
-    return (f'<g transform="translate({x:.1f} {y:.1f}) scale({s:.4f})">'
-            f'<path d="{MARK_PATH}" fill="none" stroke="{c["copper"]}" stroke-width="6" '
-            f'stroke-linejoin="round" stroke-linecap="round"/>'
-            f'<circle cx="20" cy="50" r="4.6" fill="{hole}" stroke="{c["copper"]}" stroke-width="3.4"/>'
-            f'<circle cx="46" cy="44" r="5.4" fill="{c["ice"]}"/></g>')
+def logo_mark(x: float, y: float, size: float, clip_id: str = "logo") -> str:
+    """The logo as a rounded tile with its top left corner at (x, y)."""
+    data = base64.b64encode(LOGO.read_bytes()).decode()
+    uri = f"data:image/png;base64,{data}"
+    return (f'<clipPath id="{clip_id}"><rect x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" rx="{size * 0.22:.1f}"/></clipPath>'
+            f'<image x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" href="{uri}" xlink:href="{uri}" clip-path="url(#{clip_id})"/>')
 
 
 # --------------------------------------------------------------------------
@@ -236,7 +232,7 @@ def build_hero(theme: str) -> str:
     body: list[str] = []
 
     # Top rail: name on the left, where I am right now on the right.
-    body.append(mark(x0 - 3, 29, 24, c) + text(x0 + 30, 46, "HELLO, I'M PAVAN", size=12, fill=c['soft'], family='mono', spacing=2.5))
+    body.append(logo_mark(x0 - 2, 31, 22) + text(x0 + 30, 46, "HELLO, I'M PAVAN", size=12, fill=c['soft'], family='mono', spacing=2.5))
     now_w = len(HERO["now"]) * 8.75
     body.append(f'<circle class="pulse" cx="{W - x0 - now_w - 16:.1f}" cy="42" r="4" fill="{c["copper"]}"/>'
                 f'<circle cx="{W - x0 - now_w - 16:.1f}" cy="42" r="8" fill="none" stroke="{c["copper"]}" stroke-opacity=".35"/>'
