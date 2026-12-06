@@ -641,6 +641,185 @@ def build_atlas(theme: str) -> str:
 
 
 # --------------------------------------------------------------------------
+# 06  Research and professional impact
+# --------------------------------------------------------------------------
+# Every figure below comes from Pavan's own portfolio records
+# (portfolio-main/src/data/experiences.js). Reach numbers only.
+
+def photo_uri(name: str, width: int, height: int, focus_y: float = 0.5) -> str:
+    """Crop a photo in assets/shots to fill width x height, keeping `focus_y` in view."""
+    image = Image.open(SHOTS / f"{name}.jpg").convert("RGB")
+    target = width / height
+    if image.width / image.height > target:
+        new_w = round(image.height * target)
+        left = (image.width - new_w) // 2
+        image = image.crop((left, 0, left + new_w, image.height))
+    else:
+        new_h = round(image.width / target)
+        top = max(0, min(image.height - new_h, round(image.height * focus_y - new_h / 2)))
+        image = image.crop((0, top, image.width, top + new_h))
+    return jpeg_data_uri(image.resize((width * 2, height * 2), Image.LANCZOS), width * 2, quality=80)
+
+
+def _pill(right_x: float, y: float, label: str, c: dict, color: str | None = None) -> str:
+    w = len(label) * 8 + 26
+    return (f'<rect x="{right_x - w:.1f}" y="{y}" width="{w:.1f}" height="24" rx="12" fill="none" stroke="{color or c["line"]}"/>'
+            + text(right_x - w / 2, y + 16.5, label, size=11, fill=color or c['soft'], family='mono', anchor='middle', spacing=1.4))
+
+
+@dataclass
+class Station:
+    years: str
+    org: str
+    role: str
+    big: str
+    caption: tuple[str, str]
+    color: str
+
+
+JOURNEY = [
+    Station("2023 TO 2025", "University of North Texas", "Research and outreach",
+            "10,000", ("the campus community", "Scrappy AI was built for"), "green"),
+    Station("2025", "Krowd Guide", "Founding Software Engineer",
+            "12,000+", ("people reached", "at live venues"), "ice"),
+    Station("2025 TO 2026", "Vosyn", "Machine Learning Intern",
+            "Voice + video", ("localization models,", "gated before release"), "ice"),
+    Station("2026 TO NOW", "100 Miles of Summer", "Software Engineer, Full Stack AI",
+            "10,000+", ("subscribers coaching", "with QUANTUM"), "copper"),
+]
+
+
+def build_journey(theme: str) -> str:
+    c = THEMES[theme]
+    W, H = 960, 330
+    x0, x1, ty = 120, W - 120, 112
+    step = (x1 - x0) / (len(JOURNEY) - 1)
+    body = [text(32, 44, "THE PATH SO FAR", size=11.5, fill=c['copper'], family='mono', weight=700, spacing=2.4),
+            text(176, 44, "FROM UNIVERSITY RESEARCH TO PRODUCTION AI", size=11.5, fill=c['dim'], family='mono', spacing=2)]
+    body.append(f'<line x1="{x0 - 60}" x2="{x1 + 60}" y1="{ty}" y2="{ty}" stroke="{c["line"]}" stroke-width="2"/>')
+    body.append(f'<line x1="{x0}" x2="{x1}" y1="{ty}" y2="{ty}" stroke="{c["copper"]}" stroke-opacity=".5" stroke-width="2"/>')
+    cycle = 9.0
+    body.append(playhead(f"M{x0},{ty} H{x1}", 0.05, 0.6, cycle, c["copper"], r=5))
+    for i, s in enumerate(JOURNEY):
+        x = x0 + i * step
+        color = c[s.color]
+        at = 0.05 + 0.55 * i / (len(JOURNEY) - 1)
+        body.append(flash(f'<rect x="{x - 108:.1f}" y="70" width="216" height="244" rx="14" fill="{color}"', at, cycle, peak=0.08, width=0.12))
+        current = i == len(JOURNEY) - 1
+        body.append(text(x, 84, s.years, size=11, fill=c['dim'], family='mono', anchor='middle', spacing=1.6))
+        body.append(f'<circle cx="{x:.1f}" cy="{ty}" r="11" fill="{c["panel"]}" stroke="{color}" stroke-width="2"/>')
+        pulse = 'class="pulse" ' if current else ""
+        body.append(f'<circle {pulse}cx="{x:.1f}" cy="{ty}" r="4.5" fill="{color}"/>')
+        big_size = 30 if len(s.big) < 9 else 22
+        body.append(text(x, 158, s.org, size=16.5, fill=c['text'], weight=700, anchor='middle')
+                    + text(x, 180, s.role, size=12.5, fill=c['soft'], anchor='middle')
+                    + f'<line x1="{x - 40:.1f}" x2="{x + 40:.1f}" y1="200" y2="200" stroke="{c["line"]}"/>'
+                    + text(x, 240, s.big, size=big_size, fill=color, weight=800, anchor='middle', spacing=-0.6)
+                    + text(x, 266, s.caption[0], size=12.5, fill=c['soft'], anchor='middle')
+                    + text(x, 284, s.caption[1], size=12.5, fill=c['soft'], anchor='middle'))
+    desc = "Career path. " + " ".join(
+        f"{s.years.lower()}, {s.org}, {s.role}: {s.big} {s.caption[0]} {s.caption[1]}." for s in JOURNEY)
+    return svg_document(W, H, "From university research to production AI", desc, theme, "\n".join(body))
+
+
+SCRAPPY_STATS = [
+    ("10,000", "campus community", "it was built for"),
+    ("5", "person core team", "with faculty support"),
+    ("20+", "workshops", "I designed and ran"),
+    ("200+", "learners", "building with AI"),
+]
+
+
+def build_scrappy(theme: str) -> str:
+    c = THEMES[theme]
+    W, H = 960, 648
+    g = c['green']
+    body = [text(32, 44, "UNIVERSITY OF NORTH TEXAS", size=11.5, fill=g, family='mono', weight=700, spacing=2.4),
+            text(292, 44, "AI FIRST DISCOVERY INITIATIVE", size=11.5, fill=c['dim'], family='mono', spacing=2),
+            _pill(W - 32, 27, "2023 TO 2025", c, g),
+            text(30, 92, "Scrappy AI", size=36, fill=c['text'], weight=800, spacing=-1),
+            text(32, 122, "A campus assistant that answers from UNT sources and shows where each answer came from.",
+                 size=16, fill=c['soft'])]
+
+    uri, ratio = shot_uri("scrappy", 900, crop_height_ratio=0.7)
+    frame, frame_h = browser_frame(32, 150, 548, uri, ratio, "scrappy / unt academic assistant", c)
+    body.append(frame)
+
+    # Right column: a real workshop photo, then the reach in a 2 x 2 grid.
+    rx, rw = 604, W - 604 - 32
+    ph = 168
+    photo = photo_uri("unt-workshop", rw, ph, focus_y=0.42)
+    body.append(f"""<clipPath id="workshop"><rect x="{rx}" y="150" width="{rw}" height="{ph}" rx="12"/></clipPath>
+<image x="{rx}" y="150" width="{rw}" height="{ph}" preserveAspectRatio="xMidYMid slice" href="{photo}" xlink:href="{photo}" clip-path="url(#workshop)"/>
+<rect x="{rx}" y="{150 + ph - 34}" width="{rw}" height="34" fill="#0C1119" opacity=".72" clip-path="url(#workshop)"/>
+<rect x="{rx}" y="150" width="{rw}" height="{ph}" rx="12" fill="none" stroke="{c['line']}"/>""")
+    body.append(text(rx + 14, 150 + ph - 12, "Teaching JavaScript at Discovery Park", size=12.5, fill="#E8EEF5", weight=600))
+
+    gy, gap = 150 + ph + 14, 12
+    cw = (rw - gap) / 2
+    ch = (150 + frame_h - gy - gap) / 2
+    for i, (big, l1, l2) in enumerate(SCRAPPY_STATS):
+        x = rx + (i % 2) * (cw + gap)
+        y = gy + (i // 2) * (ch + gap)
+        body.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="12" fill="{c["panel"]}" stroke="{c["line"]}"/>'
+                    f'<rect x="{x:.1f}" y="{y + 14:.1f}" width="3" height="{ch - 28:.1f}" rx="1.5" fill="{g}"/>'
+                    + text(x + 18, y + 40, big, size=28, fill=c['text'], weight=800, spacing=-0.6)
+                    + text(x + 18, y + 62, l1, size=12.5, fill=c['soft'])
+                    + text(x + 18, y + 78, l2, size=12.5, fill=c['dim']))
+        body.append(flash(f'<rect x="{x:.1f}" y="{y:.1f}" width="{cw:.1f}" height="{ch:.1f}" rx="12" fill="{g}"',
+                          0.1 + i * 0.12, 8.0, peak=0.12, width=0.14))
+
+    fy = 150 + frame_h + 34
+    body.append(f'<line x1="32" x2="{W - 32}" y1="{fy - 18}" y2="{fy - 18}" stroke="{c["line"]}"/>')
+    body.append(text(32, fy + 2, "PUBLISHED", size=10.5, fill=g, family='mono', weight=700, spacing=1.8)
+                + text(128, fy + 2, "Bridging Technology, Creativity and Outreach, UNT Digital Library, 2025",
+                       size=13, fill=c['soft']))
+    desc = ("Scrappy AI, University of North Texas, AI First Discovery Initiative. A campus assistant that answers from "
+            "UNT sources and shows where each answer came from. A real screenshot of Scrappy beside a photo of a "
+            "JavaScript workshop at Discovery Park. " + " ".join(f"{b} {l1} {l2}." for b, l1, l2 in SCRAPPY_STATS)
+            + " Published in the UNT Digital Library, 2025.")
+    return svg_document(W, H, "Scrappy AI at the University of North Texas", desc, theme, "\n".join(body))
+
+
+KROWD_POINTS = [
+    "Took it from a founder's idea to live venues",
+    "Built KrowdGuard, an agent that tells attendees where not to go",
+    "Kept it running when live traffic broke the first setup",
+]
+
+
+def build_krowd(theme: str) -> str:
+    c = THEMES[theme]
+    W, H = 960, 380
+    ice = c['ice']
+    body = [text(32, 44, "FOUNDING SOFTWARE ENGINEER", size=11.5, fill=ice, family='mono', weight=700, spacing=2.4),
+            text(30, 92, "Krowd Guide", size=36, fill=c['text'], weight=800, spacing=-1),
+            text(32, 120, "Live crowd intelligence for venues and events.", size=16, fill=c['soft']),
+            text(32, 196, "12,000+", size=62, fill=c['copper'], weight=800, spacing=-2),
+            text(34, 222, "people reached, field tested at AfroTech Houston", size=14, fill=c['soft'])]
+    for i, point in enumerate(KROWD_POINTS):
+        y = 266 + i * 30
+        body.append(f'<circle cx="38" cy="{y - 4.5}" r="3.5" fill="{ice}"/>' + text(52, y, point, size=13.5, fill=c['text']))
+
+    uri, ratio = shot_uri("krowd", 900)
+    fw = 470
+    fx = W - 32 - fw
+    fh = fw * ratio + 30
+    fy = (H - fh) / 2 + 8
+    body.append(_pill(W - 32, 27, "JUN TO DEC 2025", c))
+    frame, _ = browser_frame(fx, fy, fw, uri, ratio, "krowd guide", c)
+    body.append(frame)
+    # A soft scan line over the live map, the only motion here.
+    body.append(f'<g class="motion"><rect x="{fx}" y="{fy + 30}" width="{fw}" height="2" fill="{ice}" opacity=".0">'
+                f'<animate attributeName="y" values="{fy + 30};{fy + fh - 2}" dur="5s" repeatCount="indefinite"/>'
+                f'<animate attributeName="opacity" values="0;.5;.5;0" keyTimes="0;.1;.9;1" dur="5s" repeatCount="indefinite"/></rect></g>')
+    desc = ("Krowd Guide. Founding software engineer, June to December 2025. Live crowd intelligence for venues and events. "
+            "12,000+ people reached, field tested at AfroTech Houston. " + " ".join(p + "." for p in KROWD_POINTS)
+            + " A real screenshot of the Krowd Guide home page.")
+    return svg_document(W, H, "Krowd Guide, founding software engineer", desc, theme, "\n".join(body))
+
+
+# --------------------------------------------------------------------------
 # Product collection thumbnails (real screenshots in a quiet frame)
 # --------------------------------------------------------------------------
 
@@ -703,6 +882,9 @@ def main() -> None:
             (f"hero-{theme}.svg", build_hero(theme)),
             (f"process-{theme}.svg", build_process(theme)),
             (f"atlas-{theme}.svg", build_atlas(theme)),
+            (f"journey-{theme}.svg", build_journey(theme)),
+            (f"scrappy-{theme}.svg", build_scrappy(theme)),
+            (f"krowd-{theme}.svg", build_krowd(theme)),
             *[(f"exhibit-{ex.slug}-{theme}.svg", build_exhibit(ex, theme)) for ex in EXHIBITS],
         ]:
             if ";" in svg.split("<style>")[0].split("<desc")[1].split("</desc>")[0]:

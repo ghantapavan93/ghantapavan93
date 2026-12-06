@@ -1,7 +1,8 @@
 name: verify
 
 # Every morning, check each live demo linked from the README, update the
-# status table if anything changed, and turn the badge red if a demo is down.
+# status table if anything changed, redraw the GitHub activity card from the
+# GitHub API, and fail loudly if a demo is down.
 on:
   schedule:
     - cron: "17 11 * * *"   # 11:17 UTC daily
@@ -10,6 +11,7 @@ on:
     branches: [main]
     paths:
       - scripts/verify_links.py
+      - scripts/build_github_activity.py
       - .github/workflows/verify.yml
 
 permissions:
@@ -30,19 +32,28 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install Pillow for the image helpers
+        run: pip install --quiet pillow
+
       - name: Check live demos
         id: check
         run: python scripts/verify_links.py README.md
 
-      - name: Commit the status table if it changed
+      - name: Redraw the GitHub activity card
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/build_github_activity.py
+
+      - name: Commit the status table and activity card if they changed
         run: |
-          if git diff --quiet -- README.md; then
-            echo "No status change."
+          PATHS="README.md assets/github-activity-dark.svg assets/github-activity-light.svg"
+          if git diff --quiet -- $PATHS; then
+            echo "No change."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: refresh live demo status" -- README.md
+          git commit -m "chore: refresh live demo status and activity" -- $PATHS
           git push
 
       - name: Fail if a live demo is down
