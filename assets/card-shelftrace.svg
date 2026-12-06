@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="460" height="264" viewBox="0 0 460 264" role="img" aria-labelledby="t">
-<title id="t">Case file 04: ShelfTrace. Shelf label says $4.19. Register charges $4.49. Caught in a 2-store canary, before the zone. Verdict: ZONE BLOCKED.</title>
+<title id="t">Case file, retail: ShelfTrace. The shelf label shows the new price. The register still charges the old one. Verdict: zone blocked.</title>
 <style>
   .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 15px; }
   .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size: 13px; }
@@ -14,16 +14,16 @@
   }
 </style>
 <rect x="1" y="1" width="458" height="262" rx="14" fill="#0d1117" stroke="#30363d"/>
-<text x="28" y="40" class="mono" style="font-size:11px; letter-spacing:2.5px" fill="#7d8590">CASE FILE 04</text>
+<text x="28" y="40" class="mono" style="font-size:11px; letter-spacing:2.5px" fill="#7d8590">CASE FILE · RETAIL</text>
 <text x="28" y="78" fill="#e6edf3" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:28px; font-weight:800; letter-spacing:-0.3px">ShelfTrace</text>
-<g transform="translate(348 60) rotate(-8)">
+<g transform="translate(348 66) rotate(-8)">
   <g class="stamp">
     <rect x="-84" y="-20" width="168" height="40" rx="5" fill="none" stroke="#f85149" stroke-width="2.5"/>
     <text x="0" y="7" text-anchor="middle" fill="#f85149" style="font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size:18px; font-weight:800; letter-spacing:1.5px">ZONE BLOCKED</text>
   </g>
 </g>
-<text x="28" y="116" class="sans" fill="#c9d1d9">Shelf label says $4.19. Register charges $4.49.</text><text x="28" y="139" class="sans" fill="#c9d1d9">Caught in a 2-store canary, before the zone.</text>
+<text x="28" y="116" class="sans" fill="#c9d1d9">The shelf label shows the new price.</text><text x="28" y="139" class="sans" fill="#c9d1d9">The register still charges the old one.</text>
 <line x1="28" x2="432" y1="166" y2="166" stroke="#30363d" stroke-dasharray="3 5"/>
-<g class="in" style="animation-delay:0.90s"><text x="28" y="196" class="mono" fill="#3fb950">✓</text><text x="48" y="196" class="mono" fill="#e6edf3">POS, shelf label and online must agree</text></g><g class="in" style="animation-delay:1.25s"><text x="28" y="220" class="mono" fill="#3fb950">✓</text><text x="48" y="220" class="mono" fill="#e6edf3">canary · transactional outbox · rollback</text></g>
+<g class="in" style="animation-delay:0.90s"><text x="28" y="196" class="mono" fill="#3fb950">✓</text><text x="48" y="196" class="mono" fill="#e6edf3">rolls a price out to a few stores first</text></g><g class="in" style="animation-delay:1.25s"><text x="28" y="220" class="mono" fill="#3fb950">✓</text><text x="48" y="220" class="mono" fill="#e6edf3">stops until register, shelf and site agree</text></g>
 <text x="28" y="246" class="mono" style="font-size:11.5px" fill="#7d8590">FastAPI · PostgreSQL · Next.js</text>
 </svg>

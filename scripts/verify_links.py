@@ -42,14 +42,19 @@ class Target:
 
 TARGETS = [
     Target("Move Relay", "https://utility-connect-move-relay.vercel.app/"),
-    Target("Threshold", "https://threshold-bice.vercel.app/"),
-    Target("ShelfTrace", "https://shelf-trace.vercel.app/"),
     Target("Verity", "https://ivo.pavankg.dev/", on_demand=True),
+    Target("ShelfTrace", "https://shelf-trace.vercel.app/"),
+    Target("Proof Layer", "https://lullaby-rho.vercel.app/"),
+    Target("Future Vision", "https://100-mos-future-vision.vercel.app/"),
+    Target("Threshold", "https://threshold-bice.vercel.app/"),
+    Target("Revenue Signal", "https://revenue-signal-os-green.vercel.app/"),
     Target("EfficastVRA", "https://efficast-vra.vercel.app/"),
     Target("CanopyOps", "https://canopyops-uvm.vercel.app/"),
-    Target("ISL Performance Compiler", "https://isl-performance-compiler.vercel.app/"),
+    Target("Daysheet", "https://onemare.vercel.app/"),
+    Target("Savy Live Ops", "https://sicily-mu.vercel.app/"),
+    Target("First Scene", "https://first-scene.vercel.app/"),
+    Target("Value Shift", "https://value-shift.vercel.app/"),
     Target("FanFlow AI", "https://fan-flow-ai.vercel.app/"),
-    Target("Project-H", "https://projhealth.com/"),
     Target("Portfolio", "https://pavankalyan-eta.vercel.app/"),
 ]
 
@@ -93,16 +98,30 @@ def status_cell(result: Result) -> str:
     return "🔴 down"
 
 
+def summary_line(results: list[Result]) -> str:
+    """One sentence for the collapsed view, so a visitor sees health at a glance."""
+    down = [r for r in results if not r.ok and not r.target.on_demand]
+    if down:
+        names = ", ".join(r.target.name for r in down)
+        return f"🔴 Down on the last check: {names}. I'm on it."
+    if any(status_cell(r).startswith("🟡") for r in results):
+        return "🟡 Everything answered on the last check. A free tier host or two was slow to wake."
+    return "🟢 Every live product answered on the last check."
+
+
 def render_table(results: list[Result]) -> str:
     lines = [
         START,
-        "| Live demo | Status |",
+        "<details>",
+        f"<summary><b>{summary_line(results)}</b> Open to see each one.</summary>",
+        "",
+        "| Live product | Status |",
         "|---|---|",
     ]
     for result in results:
         host = result.target.url.split("//", 1)[1].rstrip("/")
-        lines.append(f"| [{result.target.name}]({result.target.url}) `{host}` | {status_cell(result)} |")
-    lines.append(END)
+        lines.append(f"| [{result.target.name}]({result.target.url}) <sub>`{host}`</sub> | {status_cell(result)} |")
+    lines += ["", "</details>", END]
     return "\n".join(lines)
 
 

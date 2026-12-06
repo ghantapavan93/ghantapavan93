@@ -1,6 +1,6 @@
 """Generate the animated SVGs used by the profile README.
 
-Edit the HERO_* and CARDS data below, then run:
+Edit the HERO_*, CASE_FILES and SHELF data below, then run:
 
     python scripts/build_assets.py
 
@@ -11,6 +11,7 @@ fonts and scripts.
 
 from __future__ import annotations
 
+import textwrap
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -29,46 +30,50 @@ GREEN = "#3fb950"
 RED = "#f85149"
 AMBER = "#d29922"
 CYAN = "#39c5cf"
+VIOLET = "#a78bfa"
+BLUE = "#58a6ff"
+PINK = "#f778ba"
+ORANGE = "#ffa657"
 
 # --------------------------------------------------------------------------
-# Hero: a terminal that "verifies" the profile's claims, one by one.
+# Hero: a terminal that prints who I am, line by line.
 # --------------------------------------------------------------------------
 
 HERO_NAME = "Pavankalyan Ghanta"
-HERO_TAGLINE = "I build AI that checks its own work."
-HERO_SUBLINE = "Full-Stack AI Engineer · 100 Miles of Summer · ex-Vosyn · ex-Krowd Guide"
-HERO_COMMAND = "pavan verify --claims ./README.md"
+HERO_TAGLINE = "I ship AI products people use, and I make them check their own work."
+HERO_SUBLINE = "Full Stack AI Engineer at 100 Miles of Summer. Product explorer everywhere else."
+HERO_COMMAND = "pavan --whoami"
 
-# (claim, source tag, evidence)
-HERO_CLAIMS = [
+# (headline, tag on the right, evidence)
+HERO_LINES = [
     (
-        "ships AI that real people use",
+        "shipping an AI coach to real members",
         "100 Miles of Summer",
-        "10,000+ subscribers train with the LLM coach I pitched and built",
+        "QUANTUM Health Coach, live inside our iOS and Android apps",
     ),
     (
-        "the model is never the source of truth",
-        "Move Relay",
-        "lost provider reply → UNKNOWN → reconcile. One order. Never two.",
+        "people actually use it",
+        "reach",
+        "10,000+ subscribers today, rolling out to a 270,000 person community",
     ),
     (
-        "catches what a human review misses",
-        "Threshold",
-        "a one-operator policy edit silently widened 21 sessions → BLOCKED",
+        "the model never gets the last word",
+        "every product",
+        "the model proposes, code verifies, a person decides",
     ),
     (
-        "holds up under real load",
-        "Vosyn",
-        "1,200+ concurrent requests at 274 ms p95, 5.2M-question eval gate",
+        "builds wherever the problem lives",
+        "range",
+        "health, legal, retail, insurance, utilities, restaurants and more",
     ),
 ]
 
-HERO_VERDICT = "ELIGIBLE_FOR_HIRE"
-HERO_VERDICT_NOTE = "4/4 claims verified · evidence below ↓"
+HERO_STATUS = "SHIPPING"
+HERO_STATUS_NOTE = "every claim below links to something you can run ↓"
 
 
 def _fade(delay: float) -> str:
-    """Inline style that fades an element in after `delay` seconds."""
+    """Attributes that fade an element in after `delay` seconds."""
     return f'class="in" style="animation-delay:{delay:.2f}s"'
 
 
@@ -81,53 +86,54 @@ def build_hero() -> str:
     char_w = 8.6  # generous monospace estimate at 15px, so the clip never cuts early
     cmd_chars = len(HERO_COMMAND) + 2  # "$ " prefix
     steps = ";".join(f"{i * char_w:.1f}" for i in range(cmd_chars + 1))
-    type_start, type_dur = 0.4, cmd_chars * 0.045
+    type_start, type_dur = 0.4, cmd_chars * 0.06
 
     rows: list[str] = []
     y = 268
     t = type_start + type_dur + 0.35
-    for i, (claim, tag, evidence) in enumerate(HERO_CLAIMS, start=1):
+    for headline, tag, evidence in HERO_LINES:
         rows.append(
-            f'<g {_fade(t)}>'
-            f'<text x="{x}" y="{y}" class="mono" fill="{CYAN}">[{i}/{len(HERO_CLAIMS)}]</text>'
-            f'<text x="{x + 62}" y="{y}" class="mono" fill="{TEXT}">{escape(claim)}</text>'
+            f"<g {_fade(t)}>"
+            f'<text x="{x}" y="{y}" class="mono" fill="{CYAN}">▸</text>'
+            f'<text x="{x + 24}" y="{y}" class="mono" fill="{TEXT}">{escape(headline)}</text>'
             f'<text x="{tag_x}" y="{y}" class="mono tag" text-anchor="end">{escape(tag)}</text>'
             f"</g>"
         )
         t += 0.45
         rows.append(
-            f'<g {_fade(t)}>'
-            f'<text x="{x + 62}" y="{y + 26}" class="mono" fill="{GREEN}">✓</text>'
-            f'<text x="{x + 84}" y="{y + 26}" class="mono" fill="{SOFT}">{escape(evidence)}</text>'
+            f"<g {_fade(t)}>"
+            f'<text x="{x + 24}" y="{y + 26}" class="mono" fill="{GREEN}">✓</text>'
+            f'<text x="{x + 46}" y="{y + 26}" class="mono" fill="{SOFT}">{escape(evidence)}</text>'
             f"</g>"
         )
         t += 0.55
         y += 62
 
-    verdict_y = y + 8
-    pill_w = len(HERO_VERDICT) * 9.4 + 28
-    verdict = (
-        f'<g {_fade(t + 0.2)}>'
-        f'<text x="{x}" y="{verdict_y}" class="mono" fill="{DIM}">VERDICT</text>'
-        f'<rect x="{x + 80}" y="{verdict_y - 19}" width="{pill_w:.0f}" height="28" rx="6" '
+    status_y = y + 8
+    pill_w = len(HERO_STATUS) * 9.4 + 28
+    status = (
+        f"<g {_fade(t + 0.2)}>"
+        f'<text x="{x}" y="{status_y}" class="mono" fill="{DIM}">STATUS</text>'
+        f'<rect x="{x + 72}" y="{status_y - 19}" width="{pill_w:.0f}" height="28" rx="6" '
         f'fill="{GREEN}" fill-opacity="0.16" stroke="{GREEN}" stroke-opacity="0.6"/>'
-        f'<text x="{x + 80 + pill_w / 2:.0f}" y="{verdict_y}" class="mono bold" fill="{GREEN}" '
-        f'text-anchor="middle">{escape(HERO_VERDICT)}</text>'
-        f'<text x="{x + 80 + pill_w + 16:.0f}" y="{verdict_y}" class="mono" fill="{DIM}">'
-        f"{escape(HERO_VERDICT_NOTE)}</text>"
+        f'<text x="{x + 72 + pill_w / 2:.0f}" y="{status_y}" class="mono bold" fill="{GREEN}" '
+        f'text-anchor="middle">{escape(HERO_STATUS)}</text>'
+        f'<text x="{x + 72 + pill_w + 16:.0f}" y="{status_y}" class="mono" fill="{DIM}">'
+        f"{escape(HERO_STATUS_NOTE)}</text>"
         f"</g>"
     )
-    prompt_y = verdict_y + 40
+    prompt_y = status_y + 40
     prompt = (
-        f'<g {_fade(t + 0.7)}>'
+        f"<g {_fade(t + 0.7)}>"
         f'<text x="{x}" y="{prompt_y}" class="mono" fill="{GREEN}">$</text>'
         f'<rect class="cursor" x="{x + 18}" y="{prompt_y - 14}" width="9" height="18" fill="{SOFT}"/>'
         f"</g>"
     )
 
+    description = " ".join(f"{h}: {e}." for h, _, e in HERO_LINES)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="t d">
-<title id="t">{escape(HERO_NAME)}: {escape(HERO_TAGLINE)}</title>
-<desc id="d">A terminal runs "{escape(HERO_COMMAND)}" and checks four claims, each with evidence: {escape(" ".join(c[2] for c in HERO_CLAIMS))}. Verdict: {escape(HERO_VERDICT)}.</desc>
+<title id="t">{escape(HERO_NAME)}. {escape(HERO_TAGLINE)}</title>
+<desc id="d">{escape(description)}</desc>
 <defs>
   <linearGradient id="name" x1="0" x2="1" y1="0" y2="0">
     <stop offset="0" stop-color="#a78bfa"/>
@@ -162,11 +168,11 @@ def build_hero() -> str:
 <circle cx="26" cy="22" r="6" fill="#ff5f57"/>
 <circle cx="46" cy="22" r="6" fill="#febc2e"/>
 <circle cx="66" cy="22" r="6" fill="#28c840"/>
-<text x="{width / 2:.0f}" y="27" text-anchor="middle" class="mono" style="font-size:12px" fill="{DIM}">pavan@ghanta: ~/verify</text>
+<text x="{width / 2:.0f}" y="27" text-anchor="middle" class="mono" style="font-size:12px" fill="{DIM}">pavan@ghanta: ~</text>
 <line x1="1" x2="{width - 1}" y1="43" y2="43" stroke="{BORDER}"/>
 
 <text x="{x}" y="104" fill="url(#name)" style="font-family:{SANS}; font-size:46px; font-weight:800; letter-spacing:-0.5px">{escape(HERO_NAME)}</text>
-<text x="{x}" y="142" fill="{TEXT}" style="font-family:{SANS}; font-size:23px; font-weight:600">{escape(HERO_TAGLINE)}</text>
+<text x="{x}" y="142" fill="{TEXT}" style="font-family:{SANS}; font-size:21px; font-weight:600">{escape(HERO_TAGLINE)}</text>
 <text x="{x}" y="170" fill="{DIM}" style="font-family:{SANS}; font-size:14px">{escape(HERO_SUBLINE)}</text>
 <line x1="{x}" x2="{width - x}" y1="190" y2="190" stroke="{BORDER}" stroke-dasharray="3 5"/>
 
@@ -174,50 +180,35 @@ def build_hero() -> str:
   <text x="{x}" y="218" class="mono"><tspan fill="{GREEN}">$ </tspan><tspan fill="{TEXT}">{escape(HERO_COMMAND)}</tspan></text>
 </g>
 {chr(10).join(rows)}
-{verdict}
+{status}
 {prompt}
 </svg>
 """
 
 
 # --------------------------------------------------------------------------
-# Case-file cards: one per flagship project, each with a verdict "stamp".
+# Case files: the four deepest builds, each with a verdict "stamp".
 # --------------------------------------------------------------------------
 
-CARDS = [
+CASE_FILES = [
     {
         "file": "card-move-relay.svg",
-        "no": "01",
+        "industry": "HOME SERVICES",
         "title": "Move Relay",
         "stamp": ("ONE ORDER", GREEN),
         "hook": [
             "A provider creates the order. The reply is lost.",
-            "A blind retry means two orders. It won't guess.",
+            "Retry blindly and the customer gets two.",
         ],
         "proof": [
-            "lost reply → UNKNOWN → reconcile → recover",
-            "596 tests on real Postgres, one-command verify",
+            "refuses to guess when the reply goes missing",
+            "checks with the provider, recovers the order",
         ],
         "stack": "TypeScript · Next.js · PostgreSQL · Ollama",
     },
     {
-        "file": "card-threshold.svg",
-        "no": "02",
-        "title": "Threshold",
-        "stamp": ("BLOCKED", RED),
-        "hook": [
-            "A one-operator policy edit looked cosmetic.",
-            "It silently widened 21 checkout sessions.",
-        ],
-        "proof": [
-            "200 sessions replayed, fail-closed proofs",
-            "HMAC audit trail · no LLM in the decision",
-        ],
-        "stack": "FastAPI · Next.js · Python",
-    },
-    {
         "file": "card-verity.svg",
-        "no": "03",
+        "industry": "LEGAL",
         "title": "Verity",
         "stamp": ("VERIFIED", GREEN),
         "hook": [
@@ -225,30 +216,45 @@ CARDS = [
             "and still reach the wrong conclusion.",
         ],
         "proof": [
-            "code checks every quote, word for word",
-            "local Qwen3 8B · $0 · rebuilds to same hash",
+            "code checks every quote against the contract",
+            "a local model, so nothing leaves the laptop",
         ],
-        "stack": "FastAPI · Next.js · Ollama · BM25",
+        "stack": "FastAPI · Next.js · Ollama · Python",
     },
     {
         "file": "card-shelftrace.svg",
-        "no": "04",
+        "industry": "RETAIL",
         "title": "ShelfTrace",
         "stamp": ("ZONE BLOCKED", RED),
         "hook": [
-            "Shelf label says $4.19. Register charges $4.49.",
-            "Caught in a 2-store canary, before the zone.",
+            "The shelf label shows the new price.",
+            "The register still charges the old one.",
         ],
         "proof": [
-            "POS, shelf label and online must agree",
-            "canary · transactional outbox · rollback",
+            "rolls a price out to a few stores first",
+            "stops until register, shelf and site agree",
         ],
         "stack": "FastAPI · PostgreSQL · Next.js",
+    },
+    {
+        "file": "card-proof-layer.svg",
+        "industry": "SUBSCRIPTIONS",
+        "title": "Proof Layer",
+        "stamp": ("CHARGED ONCE", AMBER),
+        "hook": [
+            "A parent paid for the plan.",
+            "The camera still says subscribe.",
+        ],
+        "proof": [
+            "finds the real reason access is missing",
+            "a crash after payment never charges twice",
+        ],
+        "stack": "FastAPI · PostgreSQL · React",
     },
 ]
 
 
-def build_card(card: dict) -> str:
+def build_case_file(card: dict) -> str:
     width, height = 460, 264
     stamp_text, stamp_color = card["stamp"]
     stamp_w = len(stamp_text) * 11.5 + 30
@@ -265,7 +271,7 @@ def build_card(card: dict) -> str:
     )
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="t">
-<title id="t">Case file {card['no']}: {escape(card['title'])}. {escape(' '.join(card['hook']))} Verdict: {escape(stamp_text)}.</title>
+<title id="t">Case file, {escape(card['industry'].lower())}: {escape(card['title'])}. {escape(' '.join(card['hook']))} Verdict: {escape(stamp_text.lower())}.</title>
 <style>
   .sans {{ font-family: {SANS}; font-size: 15px; }}
   .mono {{ font-family: {MONO}; font-size: 13px; }}
@@ -280,9 +286,9 @@ def build_card(card: dict) -> str:
   }}
 </style>
 <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="14" fill="{BG}" stroke="{BORDER}"/>
-<text x="28" y="40" class="mono" style="font-size:11px; letter-spacing:2.5px" fill="{DIM}">CASE FILE {card['no']}</text>
+<text x="28" y="40" class="mono" style="font-size:11px; letter-spacing:2.5px" fill="{DIM}">CASE FILE · {escape(card['industry'])}</text>
 <text x="28" y="78" fill="{TEXT}" style="font-family:{SANS}; font-size:28px; font-weight:800; letter-spacing:-0.3px">{escape(card['title'])}</text>
-<g transform="translate({width - 28 - stamp_w / 2:.0f} 60) rotate(-8)">
+<g transform="translate({width - 28 - stamp_w / 2:.0f} 66) rotate(-8)">
   <g class="stamp">
     <rect x="{-stamp_w / 2:.0f}" y="-20" width="{stamp_w:.0f}" height="40" rx="5" fill="none" stroke="{stamp_color}" stroke-width="2.5"/>
     <text x="0" y="7" text-anchor="middle" fill="{stamp_color}" style="font-family:{MONO}; font-size:18px; font-weight:800; letter-spacing:1.5px">{escape(stamp_text)}</text>
@@ -296,12 +302,81 @@ def build_card(card: dict) -> str:
 """
 
 
+# --------------------------------------------------------------------------
+# Product shelf: one tile per industry.
+# --------------------------------------------------------------------------
+
+SHELF = [
+    ("shelf-future-vision.svg", "FITNESS", "Future Vision", VIOLET,
+     "Where 100 Miles of Summer goes next, with live 3D and a coach that stays inside approved advice."),
+    ("shelf-threshold.svg", "COMMERCE", "Threshold", RED,
+     "Replays shopper sessions and blocks a checkout offer change before it quietly reaches the wrong people."),
+    ("shelf-revenue-signal.svg", "MARKETING", "Revenue Signal", ORANGE,
+     "Shows which ad leads became paying customers, and repairs the numbers when a tracking feed breaks."),
+    ("shelf-efficast.svg", "MANUFACTURING", "EfficastVRA", CYAN,
+     "Checks that a factory line truly recovered after a repair, and reopens the case if it slips back."),
+    ("shelf-backstop.svg", "INSURANCE", "Backstop", BLUE,
+     "When a sales rule changes, finds every script and prompt that is now wrong, and shows the evidence."),
+    ("shelf-canopyops.svg", "UTILITIES", "CanopyOps", GREEN,
+     "Proves tree trimming near power lines actually worked, even when the crew had no signal."),
+    ("shelf-daysheet.svg", "EQUINE", "Daysheet", AMBER,
+     "Runs the back office for a horse breeding business. Nothing gets billed until the rules allow it."),
+    ("shelf-savy.svg", "RESTAURANTS", "Savy Live Ops", PINK,
+     "One calm view of a busy night that surfaces only the decisions the owner actually needs to make."),
+    ("shelf-first-scene.svg", "DATING", "First Scene", PINK,
+     "Picks the right first date setting for a matched pair, and says not this week when nothing fits."),
+    ("shelf-value-shift.svg", "ENGINEERING", "Value Shift", BLUE,
+     "Shows a firm whether a faster AI agent really pays off once fees, reviews and training are counted."),
+    ("shelf-fanflow.svg", "EVENTS", "FanFlow AI", VIOLET,
+     "Turns a ticket into a personal arrival plan for the event. Rules decide and AI only explains."),
+    ("shelf-censys.svg", "SECURITY", "Censys Agent", RED,
+     "Turns huge internet scan files into a short brief on the riskiest exposed systems."),
+]
+
+
+def build_shelf_tile(industry: str, name: str, accent: str, blurb: str, index: int) -> str:
+    width, height = 380, 232
+    lines = textwrap.wrap(blurb, width=37)
+    if len(lines) > 3:
+        raise ValueError(f"{name}: blurb needs {len(lines)} lines, the tile fits 3. Shorten it.")
+    body = "".join(
+        f'<text x="24" y="{122 + i * 25}" class="sans" fill="{SOFT}">{escape(line)}</text>'
+        for i, line in enumerate(lines)
+    )
+    delay = 0.08 * (index % 3)  # a gentle left to right ripple across each row
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="t">
+<title id="t">{escape(name)}, {escape(industry.lower())}. {escape(blurb)}</title>
+<style>
+  .sans {{ font-family: {SANS}; font-size: 16.5px; }}
+  .tile {{ opacity: 0; animation: rise .5s ease-out {delay:.2f}s forwards; }}
+  .bar {{ transform-origin: left; transform: scaleX(0); animation: grow .6s ease-out {delay + 0.25:.2f}s forwards; }}
+  @keyframes rise {{ from {{ opacity: 0; transform: translateY(6px); }} to {{ opacity: 1; transform: none; }} }}
+  @keyframes grow {{ to {{ transform: scaleX(1); }} }}
+  @media (prefers-reduced-motion: reduce) {{
+    .tile {{ animation: none; opacity: 1; }}
+    .bar {{ animation: none; transform: none; }}
+  }}
+</style>
+<g class="tile">
+  <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="14" fill="{BG}" stroke="{BORDER}"/>
+  <rect class="bar" x="24" y="24" width="36" height="4" rx="2" fill="{accent}"/>
+  <text x="24" y="54" fill="{accent}" style="font-family:{MONO}; font-size:12px; letter-spacing:2.5px">{escape(industry)}</text>
+  <text x="24" y="88" fill="{TEXT}" style="font-family:{SANS}; font-size:27px; font-weight:800; letter-spacing:-0.3px">{escape(name)}</text>
+  {body}
+  <text x="{width - 24}" y="{height - 20}" text-anchor="end" fill="{DIM}" style="font-family:{MONO}; font-size:12px">open ↗</text>
+</g>
+</svg>
+"""
+
+
 def main() -> None:
     ASSETS.mkdir(exist_ok=True)
     (ASSETS / "hero.svg").write_text(build_hero(), encoding="utf-8")
-    for card in CARDS:
-        (ASSETS / card["file"]).write_text(build_card(card), encoding="utf-8")
-    print(f"Wrote hero.svg and {len(CARDS)} cards to {ASSETS}")
+    for card in CASE_FILES:
+        (ASSETS / card["file"]).write_text(build_case_file(card), encoding="utf-8")
+    for i, (file, industry, name, accent, blurb) in enumerate(SHELF):
+        (ASSETS / file).write_text(build_shelf_tile(industry, name, accent, blurb, i), encoding="utf-8")
+    print(f"Wrote hero.svg, {len(CASE_FILES)} case files and {len(SHELF)} shelf tiles to {ASSETS}")
 
 
 if __name__ == "__main__":

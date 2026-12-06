@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="232" viewBox="0 0 380 232" role="img" aria-labelledby="t">
+<title id="t">Future Vision, fitness. Where 100 Miles of Summer goes next, with live 3D and a coach that stays inside approved advice.</title>
+<style>
+  .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 16.5px; }
+  .tile { opacity: 0; animation: rise .5s ease-out 0.00s forwards; }
+  .bar { transform-origin: left; transform: scaleX(0); animation: grow .6s ease-out 0.25s forwards; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes grow { to { transform: scaleX(1); } }
+  @media (prefers-reduced-motion: reduce) {
+    .tile { animation: none; opacity: 1; }
+    .bar { animation: none; transform: none; }
+  }
+</style>
+<g class="tile">
+  <rect x="1" y="1" width="378" height="230" rx="14" fill="#0d1117" stroke="#30363d"/>
+  <rect class="bar" x="24" y="24" width="36" height="4" rx="2" fill="#a78bfa"/>
+  <text x="24" y="54" fill="#a78bfa" style="font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size:12px; letter-spacing:2.5px">FITNESS</text>
+  <text x="24" y="88" fill="#e6edf3" style="font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; font-size:27px; font-weight:800; letter-spacing:-0.3px">Future Vision</text>
+  <text x="24" y="122" class="sans" fill="#c9d1d9">Where 100 Miles of Summer goes next,</text><text x="24" y="147" class="sans" fill="#c9d1d9">with live 3D and a coach that stays</text><text x="24" y="172" class="sans" fill="#c9d1d9">inside approved advice.</text>
+  <text x="356" y="212" text-anchor="end" fill="#7d8590" style="font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; font-size:12px">open ↗</text>
+</g>
+</svg>
