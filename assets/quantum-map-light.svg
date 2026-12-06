@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="410" viewBox="0 0 960 410" role="img" aria-labelledby="t d">
+<title id="t">What a member feels, and what I built under it</title>
+<desc id="d">What a member feels, and what I built under it. Miles that show up with no logging: Wearable sync that never counts a walk twice. Coaching they can trust: A check on every answer, with a safe reply ready. A wearable that stays connected: Account linking that repairs a dropped connection. Problems fixed before anyone notices: An ops console that shows sync problems first. A coach that only gets better: A gate that blocks any update that answers worse.</desc>
+<defs>
+  <pattern id="minor" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M24 0H0V24" fill="none" stroke="#2B7A98" stroke-opacity="0.06" stroke-width="1"/>
+  </pattern>
+  <pattern id="major" width="120" height="120" patternUnits="userSpaceOnUse">
+    <rect width="120" height="120" fill="url(#minor)"/>
+    <path d="M120 0H0V120" fill="none" stroke="#2B7A98" stroke-opacity="0.108" stroke-width="1"/>
+  </pattern>
+  <radialGradient id="fade" cx="0.5" cy="0.35" r="0.75">
+    <stop offset="0" stop-color="#fff" stop-opacity="1"/>
+    <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+  </radialGradient>
+  <mask id="gridmask"><rect width="960" height="410" fill="url(#fade)"/></mask>
+  <clipPath id="frame"><rect x="1" y="1" width="958" height="408" rx="18"/></clipPath>
+</defs>
+<style>
+  .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace; }
+  .pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .pulse { animation: none; }
+    .motion { display: none; }
+  }
+</style>
+<g clip-path="url(#frame)">
+  <rect width="960" height="410" fill="#F7F9FC"/>
+  <rect width="960" height="410" fill="url(#major)" mask="url(#gridmask)"/>
+  <text x="32.0" y="40.0" class="mono" text-anchor="start" fill="#B8662E" style="font-size:11.5px;font-weight:700;letter-spacing:2.2px;" >WHAT A MEMBER FEELS, AND WHAT I BUILT UNDER IT</text>
+<text x="928.0" y="40.0" class="mono" text-anchor="end" fill="#64748B" style="font-size:11px;font-weight:400;letter-spacing:1.8px;" >100 MILES OF SUMMER APP</text>
+<text x="32.0" y="80.0" class="mono" text-anchor="start" fill="#B8662E" style="font-size:10.5px;font-weight:700;letter-spacing:1.6px;" >ON THE SURFACE</text>
+<text x="560.0" y="80.0" class="mono" text-anchor="start" fill="#2B7A98" style="font-size:10.5px;font-weight:700;letter-spacing:1.6px;" >UNDERNEATH</text>
+<line x1="468" x2="468" y1="88" y2="376" stroke="#D3DCE6" stroke-dasharray="3 5"/>
+<path d="M376,118 H560" stroke="#D3DCE6" stroke-width="1.4"/><circle cx="468" cy="118" r="4" fill="#F7F9FC" stroke="#B8662E" stroke-width="1.4"/>
+<g class="motion"><circle r="3" fill="#2B7A98" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.050;0.060;0.200;0.230;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M376,118 H560" keyPoints="0;0;1;1" keyTimes="0;0.050;0.200;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle><circle r="7.2" fill="#2B7A98" opacity="0"><animate attributeName="opacity" values="0;0;.18;.18;0;0" keyTimes="0;0.050;0.060;0.200;0.230;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M376,118 H560" keyPoints="0;0;1;1" keyTimes="0;0.050;0.200;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle></g>
+<g class="rise" style="animation-delay:0.10s"><rect x="32" y="96" width="344" height="44" rx="10" fill="#FFFFFF" stroke="#B8662E" stroke-opacity=".45"/><text x="50.0" y="123.5" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:600;" >Miles that show up with no logging</text><rect x="560" y="96" width="368" height="44" rx="10" fill="#EDF2F7" fill-opacity=".55" stroke="#2B7A98" stroke-opacity=".4"/><text x="578.0" y="123.5" class="sans" text-anchor="start" fill="#334155" style="font-size:13.5px;font-weight:400;" >Wearable sync that never counts a walk twice</text></g>
+<path d="M376,176 H560" stroke="#D3DCE6" stroke-width="1.4"/><circle cx="468" cy="176" r="4" fill="#F7F9FC" stroke="#B8662E" stroke-width="1.4"/>
+<g class="motion"><circle r="3" fill="#2B7A98" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.170;0.180;0.320;0.350;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M376,176 H560" keyPoints="0;0;1;1" keyTimes="0;0.170;0.320;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle><circle r="7.2" fill="#2B7A98" opacity="0"><animate attributeName="opacity" values="0;0;.18;.18;0;0" keyTimes="0;0.170;0.180;0.320;0.350;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M376,176 H560" keyPoints="0;0;1;1" keyTimes="0;0.170;0.320;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle></g>
+<g class="rise" style="animation-delay:0.20s"><rect x="32" y="154" width="344" height="44" rx="10" fill="#FFFFFF" stroke="#B8662E" stroke-opacity=".45"/><text x="50.0" y="181.5" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:600;" >Coaching they can trust</text><rect x="560" y="154" width="368" height="44" rx="10" fill="#EDF2F7" fill-opacity=".55" stroke="#2B7A98" stroke-opacity=".4"/><text x="578.0" y="181.5" class="sans" text-anchor="start" fill="#334155" style="font-size:13.5px;font-weight:400;" >A check on every answer, with a safe reply ready</text></g>
+<path d="M376,234 H560" stroke="#D3DCE6" stroke-width="1.4"/><circle cx="468" cy="234" r="4" fill="#F7F9FC" stroke="#B8662E" stroke-width="1.4"/>
+<g class="motion"><circle r="3" fill="#2B7A98" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.290;0.300;0.440;0.470;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M376,234 H560" keyPoints="0;0;1;1" keyTimes="0;0.290;0.440;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle><circle r="7.2" fill="#2B7A98" opacity="0"><animate attributeName="opacity" values="0;0;.18;.18;0;0" keyTimes="0;0.290;0.300;0.440;0.470;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M376,234 H560" keyPoints="0;0;1;1" keyTimes="0;0.290;0.440;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle></g>
+<g class="rise" style="animation-delay:0.30s"><rect x="32" y="212" width="344" height="44" rx="10" fill="#FFFFFF" stroke="#B8662E" stroke-opacity=".45"/><text x="50.0" y="239.5" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:600;" >A wearable that stays connected</text><rect x="560" y="212" width="368" height="44" rx="10" fill="#EDF2F7" fill-opacity=".55" stroke="#2B7A98" stroke-opacity=".4"/><text x="578.0" y="239.5" class="sans" text-anchor="start" fill="#334155" style="font-size:13.5px;font-weight:400;" >Account linking that repairs a dropped connection</text></g>
+<path d="M376,292 H560" stroke="#D3DCE6" stroke-width="1.4"/><circle cx="468" cy="292" r="4" fill="#F7F9FC" stroke="#B8662E" stroke-width="1.4"/>
+<g class="motion"><circle r="3" fill="#2B7A98" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.410;0.420;0.560;0.590;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M376,292 H560" keyPoints="0;0;1;1" keyTimes="0;0.410;0.560;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle><circle r="7.2" fill="#2B7A98" opacity="0"><animate attributeName="opacity" values="0;0;.18;.18;0;0" keyTimes="0;0.410;0.420;0.560;0.590;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M376,292 H560" keyPoints="0;0;1;1" keyTimes="0;0.410;0.560;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle></g>
+<g class="rise" style="animation-delay:0.40s"><rect x="32" y="270" width="344" height="44" rx="10" fill="#FFFFFF" stroke="#B8662E" stroke-opacity=".45"/><text x="50.0" y="297.5" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:600;" >Problems fixed before anyone notices</text><rect x="560" y="270" width="368" height="44" rx="10" fill="#EDF2F7" fill-opacity=".55" stroke="#2B7A98" stroke-opacity=".4"/><text x="578.0" y="297.5" class="sans" text-anchor="start" fill="#334155" style="font-size:13.5px;font-weight:400;" >An ops console that shows sync problems first</text></g>
+<path d="M376,350 H560" stroke="#D3DCE6" stroke-width="1.4"/><circle cx="468" cy="350" r="4" fill="#F7F9FC" stroke="#B8662E" stroke-width="1.4"/>
+<g class="motion"><circle r="3" fill="#2B7A98" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.530;0.540;0.680;0.710;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M376,350 H560" keyPoints="0;0;1;1" keyTimes="0;0.530;0.680;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle><circle r="7.2" fill="#2B7A98" opacity="0"><animate attributeName="opacity" values="0;0;.18;.18;0;0" keyTimes="0;0.530;0.540;0.680;0.710;1" dur="9.00s" repeatCount="indefinite"/><animateMotion path="M376,350 H560" keyPoints="0;0;1;1" keyTimes="0;0.530;0.680;1" calcMode="linear" dur="9.00s" repeatCount="indefinite"/></circle></g>
+<g class="rise" style="animation-delay:0.50s"><rect x="32" y="328" width="344" height="44" rx="10" fill="#FFFFFF" stroke="#B8662E" stroke-opacity=".45"/><text x="50.0" y="355.5" class="sans" text-anchor="start" fill="#0C1119" style="font-size:14.5px;font-weight:600;" >A coach that only gets better</text><rect x="560" y="328" width="368" height="44" rx="10" fill="#EDF2F7" fill-opacity=".55" stroke="#2B7A98" stroke-opacity=".4"/><text x="578.0" y="355.5" class="sans" text-anchor="start" fill="#334155" style="font-size:13.5px;font-weight:400;" >A gate that blocks any update that answers worse</text></g>
+<text x="32.0" y="396.0" class="mono" text-anchor="start" fill="#64748B" style="font-size:11px;font-weight:400;" >Each line pairs something a member notices with the part of the system that makes it work.</text>
+</g>
+<rect x="1" y="1" width="958" height="408" rx="18" fill="none" stroke="#D3DCE6"/>
+</svg>

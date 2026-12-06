@@ -170,9 +170,10 @@ def playhead(path: str, start_frac: float, end_frac: float, cycle: float, color:
 def flash(shape: str, at_frac: float, cycle: float, peak: float = 0.22, width: float = 0.06) -> str:
     """Briefly light up `shape` (an SVG element missing its closing tag) at a point in the cycle."""
     a = at_frac
+    tag = shape.lstrip()[1:].split(None, 1)[0]  # close the same element we opened
     return (f'<g class="motion">{shape} opacity="0">'
             f'<animate attributeName="opacity" values="0;0;{peak};0;0" keyTimes="0;{a:.3f};{min(a + width / 2, 0.998):.3f};{min(a + width, 0.999):.3f};1" '
-            f'dur="{cycle:.2f}s" repeatCount="indefinite"/></rect></g>')
+            f'dur="{cycle:.2f}s" repeatCount="indefinite"/></{tag}></g>')
 
 
 def delay(seconds: float) -> str:
@@ -290,35 +291,48 @@ def build_hero(theme: str) -> str:
 # groups of people and are never added together.
 
 IMPACT = [
-    ("COMMUNITY", "copper", "270,000", "people in the 100 Miles", "of Summer community"),
-    ("PRODUCT USERS", "copper", "10,000+", "subscribers using the", "QUANTUM coach I built"),
-    ("REACHED", "ice", "12,000+", "people reached by Krowd", "Guide at live venues"),
-    ("CAMPUS", "green", "10,000", "people Scrappy AI was", "built to serve at UNT"),
-    ("TAUGHT", "green", "200+", "learners across the 20+", "workshops I ran"),
+    ("COMMUNITY", "copper", "270,000", "people in the 100 Miles", "of Summer community", "mos-icon"),
+    ("PRODUCT USERS", "copper", "10,000+", "subscribers using the", "QUANTUM coach I built", "mos-icon"),
+    ("REACHED", "ice", "12,000+", "people reached by Krowd", "Guide at live venues", "krowd-logo"),
+    ("CAMPUS", "green", "10,000", "people Scrappy AI was", "built to serve at UNT", "unt-logo"),
+    ("TAUGHT", "green", "200+", "learners across the 20+", "workshops I ran", "unt-logo"),
 ]
+# Columns that belong together, drawn as a labelled bracket above them.
+IMPACT_GROUPS = [(0, 3, "AT WORK  /  PRODUCTS I BUILT", "copper"), (3, 5, "AT UNT  /  RESEARCH AND TEACHING", "green")]
 
 
 def build_impact(theme: str) -> str:
     c = THEMES[theme]
-    W, H = 960, 214
+    W, H = 960, 250
     body = [text(32, 42, "THE PEOPLE BEHIND THE WORK", size=11.5, fill=c['copper'], family='mono', weight=700, spacing=2.4),
-            text(W - 32, 42, "EACH NUMBER SAYS WHAT IT COUNTS", size=11, fill=c['dim'], family='mono', anchor='end', spacing=1.8)]
+            text(W - 32, 42, "SEPARATE GROUPS, NEVER ADDED TOGETHER", size=11, fill=c['dim'], family='mono', anchor='end', spacing=1.8)]
     col = (W - 64) / len(IMPACT)
+    for first, end, label, key in IMPACT_GROUPS:
+        x1, x2 = 32 + first * col + (0 if first == 0 else 20), 32 + end * col - 20
+        body.append(f'<path d="M{x1:.1f} 76V68H{x2:.1f}V76" fill="none" stroke="{c[key]}" stroke-opacity=".45"/>'
+                    + text(x1, 60, label, size=10.5, fill=c[key], family='mono', weight=700, spacing=1.4))
     cycle = 9.0
-    for i, (tag, color_key, big, l1, l2) in enumerate(IMPACT):
+    seen = set()
+    for i, (tag, color_key, big, l1, l2, logo) in enumerate(IMPACT):
         x = 32 + i * col
         color = c[color_key]
         if i:
-            body.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="72" y2="186" stroke="{c["line"]}"/>')
+            body.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="98" y2="222" stroke="{c["line"]}"/>')
         pad = 0 if i == 0 else 20
-        body.append(flash(f'<rect x="{x + pad - 8:.1f}" y="66" width="{col - pad:.1f}" height="126" rx="10" fill="{color}"',
+        body.append(flash(f'<rect x="{x + pad - 8:.1f}" y="92" width="{col - pad:.1f}" height="134" rx="10" fill="{color}"',
                           0.08 + i * 0.1, cycle, peak=0.1, width=0.14))
-        body.append(f'<rect x="{x + pad:.1f}" y="78" width="22" height="3" rx="1.5" fill="{color}"/>'
-                    + text(x + pad, 102, tag, size=11, fill=color, family='mono', weight=700, spacing=1.6)
-                    + text(x + pad - 1, 144, big, size=34, fill=c['text'], weight=800, spacing=-1)
-                    + text(x + pad, 168, l1, size=13.5, fill=c['soft'])
-                    + text(x + pad, 186, l2, size=13.5, fill=c['soft']))
-    desc = "The people behind the work. " + " ".join(f"{t.title()}: {b} {l1} {l2}." for t, _, b, l1, l2 in IMPACT)
+        clip = f"impact-{logo}" + ("" if logo not in seen else f"-{i}")
+        seen.add(logo)
+        uri = logo_uri(logo, 20)
+        body.append(f'<clipPath id="{clip}"><rect x="{x + pad:.1f}" y="102" width="20" height="20" rx="5"/></clipPath>'
+                    f'<image x="{x + pad:.1f}" y="102" width="20" height="20" href="{uri}" xlink:href="{uri}" clip-path="url(#{clip})"/>'
+                    + text(x + pad + 28, 116.5, tag, size=11, fill=color, family='mono', weight=700, spacing=1.6)
+                    + text(x + pad - 1, 166, big, size=36, fill=c['text'], weight=800, spacing=-1)
+                    + text(x + pad, 192, l1, size=13.5, fill=c['soft'])
+                    + text(x + pad, 210, l2, size=13.5, fill=c['soft']))
+    desc = ("The people behind the work, in separate groups that are never added together. At work: "
+            + " ".join(f"{t.title()}: {b} {l1} {l2}." for t, _, b, l1, l2, _ in IMPACT[:3])
+            + " At UNT: " + " ".join(f"{t.title()}: {b} {l1} {l2}." for t, _, b, l1, l2, _ in IMPACT[3:]))
     return svg_document(W, H, "The people behind the work", desc, theme, "\n".join(body))
 
 
@@ -768,13 +782,12 @@ def build_atlas(theme: str) -> str:
                     f'<rect x="{bx}" y="{by + 18}" width="3" height="{box_h - 36}" rx="1.5" fill="{color}"/>'
                     + text(bx + 20, by + 32, title, size=10.5, fill=color, family='mono', weight=700, spacing=1.3)
                     + lines + "</g>")
-    photo = portrait_uri(150)
-    body.append(f"""<g class="rise" {delay(1.1)}>
-  <circle cx="{cx}" cy="{cy}" r="62" fill="{c['panel']}" stroke="{c['copper']}" stroke-width="1.6"/>
-  <clipPath id="atlasface"><circle cx="{cx}" cy="{cy - 10}" r="30"/></clipPath>
-  <image x="{cx - 30}" y="{cy - 40}" width="60" height="60" href="{photo}" xlink:href="{photo}" clip-path="url(#atlasface)"/>
-  {text(cx, cy + 40, "PAVAN", size=12, fill=c['copper'], family='mono', weight=700, anchor='middle', spacing=2)}
-</g>""")
+    # My logo at the centre: the same mark as the avatar, the hero and the sign-off.
+    body.append(f'<g class="rise" {delay(1.1)}>'
+                f'<circle cx="{cx}" cy="{cy}" r="62" fill="{c["panel"]}" stroke="{c["copper"]}" stroke-width="1.6"/>'
+                + logo_mark(cx - 26, cy - 40, 52, clip_id="atlas-logo")
+                + text(cx, cy + 40, "PAVAN", size=12, fill=c['copper'], family='mono', weight=700, anchor='middle', spacing=2)
+                + "</g>")
     body.append(text(W / 2, H - 22, "Links to every project are listed below this map", size=10.5, fill=c['dim'], family='mono', anchor='middle'))
     desc = " ".join(f"{t.title()}: {', '.join(p)}." for t, _, p in ATLAS)
     return svg_document(W, H, "Engineering atlas: projects grouped by the problem they investigate", desc, theme, "\n".join(body))

@@ -26,7 +26,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/impact-dark.svg"/>
   <source media="(prefers-color-scheme: light)" srcset="assets/impact-light.svg"/>
-  <img src="assets/impact-dark.svg" width="100%" alt="The people behind the work. Community: 270,000 people in the 100 Miles of Summer community. Product users: 10,000+ subscribers using the QUANTUM coach I built. Reached: 12,000+ people reached by Krowd Guide at live venues. Campus: 10,000 people Scrappy AI was built to serve at UNT. Taught: 200+ learners across the 20+ workshops I ran."/>
+  <img src="assets/impact-dark.svg" width="100%" alt="The people behind the work, in separate groups that are never added together. At work, products I built. Community: 270,000 people in the 100 Miles of Summer community. Product users: 10,000+ subscribers using the QUANTUM coach I built. Reached: 12,000+ people reached by Krowd Guide at live venues. At UNT, research and teaching. Campus: 10,000 people Scrappy AI was built to serve at UNT. Taught: 200+ learners across the 20+ workshops I ran."/>
 </picture>
 
 <br/>
@@ -35,11 +35,24 @@
 
 ## What I bring to a team
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/capabilities-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="assets/capabilities-light.svg"/>
+  <img src="assets/capabilities-dark.svg" width="100%" alt="What I bring to a team, six strengths, each with its proof. Business sense: I learn how a business runs and earns before writing code, proven by Revenue Signal. Product initiative: I find the product nobody has asked for yet, proven by QUANTUM. Agentic AI: the model proposes, then code and people decide, proven by Verity and Recovery Agent. Full stack: from the data model to the screen people use, proven by Move Relay and ShelfTrace. Engineering judgment: I question AI results, including my own, proven by Backstop. Research and teaching: built with faculty, and taught 200+ learners to build, proven by Scrappy AI."/>
+</picture>
+
+<details>
+<summary><b>More about how I work</b>, the story behind each strength</summary>
+<br/>
+
 - **I find opportunities inside a business.** I was hired to build the 100 Miles of Summer app, pitched an AI coach, and [QUANTUM](#building-the-coach-at-100-miles-of-summer) now serves 10,000+ subscribers.
 - **I learn unfamiliar industries quickly.** [Revenue Signal](https://github.com/ghantapavan93/Mox-Pes) follows a marketing team's lost customers back to the records behind them.
 - **I build across the whole stack.** [Move Relay](https://github.com/ghantapavan93/Utility-Connect---Move-Relay) is a complete product, from the data model to a live demo you can try to break.
 - **I question AI results, including my own.** [Backstop](#products-and-the-systems-behind-them) rejected my own fix when it failed on calls it had never seen. [Verity](https://github.com/ghantapavan93/Verity) checks every quote word for word.
 - **I design for how operations really run.** [ShelfTrace](https://github.com/ghantapavan93/ShelfTrace) catches the shelf and the register disagreeing on a price. [CanopyOps](#industries-i-explore) keeps a field crew's record true through a dead signal.
+- **I build with researchers and teach what I learn.** I built [Scrappy AI](#where-my-ai-engineering-started) with faculty at UNT, and ran 20+ workshops for 200+ learners.
+
+</details>
 
 <br/>
 
@@ -67,6 +80,22 @@ It is called the **QUANTUM Health Coach**. Today it is live in our iOS and Andro
   <sub>Screens from our App Store listing</sub>
 </p>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/quantum-map-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="assets/quantum-map-light.svg"/>
+  <img src="assets/quantum-map-dark.svg" width="100%" alt="What a member feels, and what I built under it. Miles that show up with no logging, from a wearable sync that never counts a walk twice. Coaching they can trust, from a check on every answer with a safe reply ready. A wearable that stays connected, from account linking that repairs a dropped connection. Problems fixed before anyone notices, from an ops console that shows sync problems first. A coach that only gets better, from a gate that blocks any update that answers worse."/>
+</picture>
+
+<details>
+<summary><b>What's underneath QUANTUM</b>, an exploded view of the live system</summary>
+<br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/quantum-xray-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="assets/quantum-xray-light.svg"/>
+  <img src="assets/quantum-xray-dark.svg" width="100%" alt="The engineering beneath the QUANTUM coach, a conceptual view of the live system. Apple Health, Garmin and other wearables feed an activity sync that counts every walk once. QUANTUM writes personal coaching from the member's own activity. An answer check reviews every answer before a member sees it. An approved answer reaches the member, and a rejected one is replaced by a safe reply. Beside the path sit three supporting controls: account linking, an ops console, and a release test gate."/>
+</picture>
+
 | What a member gets | What I built under it |
 |:---|:---|
 | Miles that show up without logging anything | A sync pipeline for Apple Health, Garmin and other wearables that never counts the same walk twice |
@@ -74,16 +103,6 @@ It is called the **QUANTUM Health Coach**. Today it is live in our iOS and Andro
 | A wearable that stays connected | Account linking that repairs itself when a wearable connection drops |
 | Problems fixed before anyone notices | An ops console that shows the team a sync problem before a member does |
 | A coach that only gets better | A test gate in our release pipeline that blocks any update that answers worse |
-
-<details>
-<summary><b>What's underneath QUANTUM</b>, from a wearable to a safe answer</summary>
-<br/>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/quantum-flow-dark.svg"/>
-  <source media="(prefers-color-scheme: light)" srcset="assets/quantum-flow-light.svg"/>
-  <img src="assets/quantum-flow-dark.svg" width="100%" alt="How QUANTUM answers a member, a simplified view. Apple Health, Garmin and other wearables feed an activity sync that never counts a walk twice. QUANTUM writes personal coaching. Every answer is checked. An answer that passes goes to the member, and one that fails is replaced by a safe reply."/>
-</picture>
 
 </details>
 
@@ -98,18 +117,10 @@ Get the app on the [App Store](https://apps.apple.com/us/app/100milessummer/id67
 I build products around failures that are easy to miss. Backstop is the one I learned the most from. Five more sit below it, each named for the question it investigates. Open any of them for the real product, the failure it was built around and the code.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/exhibit-backstop-dark.svg"/>
-  <source media="(prefers-color-scheme: light)" srcset="assets/exhibit-backstop-light.svg"/>
-  <img src="assets/exhibit-backstop-dark.svg" width="100%" alt="Backstop, insurance. A real screenshot of the compare runs screen beside the flow: a compliance rule changes, every prompt using it goes stale, a prompt fix looks better on tuning calls, the same fix gets worse on unseen calls, contracts block the release, and the result is pinned as a regression test."/>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/backstop-exhibit-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="assets/backstop-exhibit-light.svg"/>
+  <img src="assets/backstop-exhibit-dark.svg" width="100%" alt="Exhibit 01, Backstop, AI evaluation and change control for insurance. My best fix looked like a win, until it met calls it had never seen. A real screenshot of the compare runs screen sits beside the result, counted as wrong judgments out of 60 synthetic calls. On the 60 calls I tuned it on, my fix took wrong judgments from 20 down to 5, so it looked better. On 60 calls it had never seen, it took them from 5 up to 22, so it got worse. Neither prompt ships, and the failed fix is kept as a regression test."/>
 </picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/backstop-finding-dark.svg"/>
-  <source media="(prefers-color-scheme: light)" srcset="assets/backstop-finding-light.svg"/>
-  <img src="assets/backstop-finding-dark.svg" width="100%" alt="What Backstop caught in my own fix, as wrong judgments out of 60 calls. On the 60 calls I tuned it on, my fix took wrong judgments from 20 down to 5, so it looked better. On 60 calls it had never seen, it took them from 5 up to 22, so it got worse. Neither prompt ships. The failed fix is kept as a regression test."/>
-</picture>
-
-**My best fix looked like a win, until it met calls it had never seen.**
 
 Insurance teams change rules, prompts and models all the time, and an AI workflow can go wrong while every API stays green. Backstop tests each change against behavioural contracts before it ships. The result above is the one I learned the most from, and it was a plain contract that caught it, not the model's own explanation.
 
@@ -118,6 +129,24 @@ Insurance teams change rules, prompts and models all the time, and an AI workflo
   <a href="https://github.com/ghantapavan93/EIP-Proto/blob/main/docs/architecture.md">Architecture</a>&nbsp;&nbsp;&nbsp;&nbsp;
   <a href="https://github.com/ghantapavan93/EIP-Proto">Code</a>
 </p>
+
+<details>
+<summary><b>Inspect the experiment</b>, from a rule change to a blocked release</summary>
+<br/>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/exhibit-backstop-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="assets/exhibit-backstop-light.svg"/>
+  <img src="assets/exhibit-backstop-dark.svg" width="100%" alt="Backstop, the experiment step by step. A compliance rule changes, every prompt using it goes stale, a prompt fix looks better on tuning calls, the same fix gets worse on unseen calls, contracts block the release, and the result is pinned as a regression test."/>
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/backstop-finding-dark.svg"/>
+  <source media="(prefers-color-scheme: light)" srcset="assets/backstop-finding-light.svg"/>
+  <img src="assets/backstop-finding-dark.svg" width="100%" alt="The same result, one square per call. On the 60 calls I tuned it on, wrong judgments went from 20 down to 5. On 60 calls it had never seen, they went from 5 up to 22."/>
+</picture>
+
+</details>
 
 <details>
 <summary><b>What's underneath Backstop</b>, the path every change takes before it can ship</summary>
