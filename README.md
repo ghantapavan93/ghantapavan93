@@ -48,7 +48,7 @@
 - **I find opportunities inside a business.** I was hired to build the 100 Miles of Summer app, pitched an AI coach, and [QUANTUM](#building-the-coach-at-100-miles-of-summer) now serves 10,000+ subscribers.
 - **I learn unfamiliar industries quickly.** [Revenue Signal](https://github.com/ghantapavan93/Mox-Pes) follows a marketing team's lost customers back to the records behind them.
 - **I build across the whole stack.** [Move Relay](https://github.com/ghantapavan93/Utility-Connect---Move-Relay) is a complete product, from the data model to a live demo you can try to break.
-- **I question AI results, including my own.** [Backstop](#products-and-the-systems-behind-them) rejected my own fix when it failed on calls it had never seen. [Verity](https://github.com/ghantapavan93/Verity) checks every quote word for word.
+- **I question AI results, including my own.** [Backstop](#products-and-the-systems-behind-them) rejected my own fix when it failed on calls it had never seen. [Verity](https://github.com/ghantapavan93/verity) checks every quote word for word.
 - **I design for how operations really run.** [ShelfTrace](https://github.com/ghantapavan93/ShelfTrace) catches the shelf and the register disagreeing on a price. [CanopyOps](#industries-i-explore) keeps a field crew's record true through a dead signal.
 - **I build with researchers and teach what I learn.** I built [Scrappy AI](#where-my-ai-engineering-started) with faculty at UNT, and ran 20+ workshops for 200+ learners.
 
@@ -125,9 +125,9 @@ I build products around failures that are easy to miss. Backstop is the one I le
 Insurance teams change rules, prompts and models all the time, and an AI workflow can go wrong while every API stays green. Backstop tests each change against behavioural contracts before it ships. The result above is the one I learned the most from, and it was a plain contract that caught it, not the model's own explanation.
 
 <p>
-  <a href="https://github.com/ghantapavan93/EIP-Proto/blob/main/docs/reviewer-faq.md"><b>Read what changed my mind</b></a>&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/ghantapavan93/EIP-Proto/blob/main/docs/architecture.md">Architecture</a>&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/ghantapavan93/EIP-Proto">Code</a>
+  <a href="https://github.com/ghantapavan93/backstop/blob/main/docs/reviewer-faq.md"><b>Read what changed my mind</b></a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/ghantapavan93/backstop/blob/main/docs/architecture.md">Architecture</a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/ghantapavan93/backstop">Code</a>
 </p>
 
 <details>
@@ -166,8 +166,8 @@ I spend a lot of my time trying to break what I build. You're welcome to try too
 
 <p>
   <a href="https://utility-connect-move-relay.vercel.app/theater"><img src="assets/challenge/move-relay.svg" width="260" alt="Challenge 01, Move Relay. Lose an order reply, then see if it books twice."/></a>
-  <a href="https://github.com/ghantapavan93/Verity/blob/main/docs/GOLDENS.md#categories"><img src="assets/challenge/verity.svg" width="260" alt="Challenge 02, Verity. Catch a wrong conclusion, with the questions built to trick it."/></a>
-  <a href="https://github.com/ghantapavan93/EIP-Proto/blob/main/docs/reviewer-faq.md#the-measured-results-in-full-demo-acts-45"><img src="assets/challenge/backstop.svg" width="260" alt="Challenge 03, Backstop. Question my best fix, and see why I refused to ship it."/></a>
+  <a href="https://github.com/ghantapavan93/verity/blob/main/docs/GOLDENS.md#categories"><img src="assets/challenge/verity.svg" width="260" alt="Challenge 02, Verity. Catch a wrong conclusion, with the questions built to trick it."/></a>
+  <a href="https://github.com/ghantapavan93/backstop/blob/main/docs/reviewer-faq.md#the-measured-results-in-full-demo-acts-45"><img src="assets/challenge/backstop.svg" width="260" alt="Challenge 03, Backstop. Question my best fix, and see why I refused to ship it."/></a>
 </p>
 
 Some of the most useful things I learned came from ideas that looked promising and didn't survive testing.
@@ -182,9 +182,9 @@ Some of the most useful things I learned came from ideas that looked promising a
 <summary><b>Read each decision</b>, and the evidence that settled it</summary>
 <br/>
 
-- **Backstop:** my own prompt fix. It looked better on the calls I tuned it on and got worse on calls it had never seen. [The held out check](https://github.com/ghantapavan93/EIP-Proto/blob/main/docs/reviewer-faq.md#the-measured-results-in-full-demo-acts-45)
-- **Verity:** fuzzy quote matching. One quote that was almost right had a changed number in it, so every letter and digit still has to match. [Decisions log](https://github.com/ghantapavan93/Verity/blob/main/DECISIONS.md)
-- **Verity:** hybrid search. It found the right section more often but broke an answer that already worked, so it stays off by default. [Decisions log](https://github.com/ghantapavan93/Verity/blob/main/DECISIONS.md)
+- **Backstop:** my own prompt fix. It looked better on the calls I tuned it on and got worse on calls it had never seen. [The held out check](https://github.com/ghantapavan93/backstop/blob/main/docs/reviewer-faq.md#the-measured-results-in-full-demo-acts-45)
+- **Verity:** fuzzy quote matching. One quote that was almost right had a changed number in it, so every letter and digit still has to match. [Verifier rules](https://github.com/ghantapavan93/verity/blob/main/docs/VERIFIER.md)
+- **Verity:** hybrid search. It found the right section more often but broke an answer that already worked, so it stays off by default. [Decision record](https://github.com/ghantapavan93/verity/blob/main/docs/adr/0004-hybrid-retrieval.md)
 - **Revenue Signal:** AI itself. Every AI idea I tried failed the simplest test, which was whether the product got worse without it. [ADR 10, no AI in the build](https://github.com/ghantapavan93/Mox-Pes/blob/main/docs/decisions.md#adr-10-no-ai-in-the-build)
 
 </details>
@@ -224,9 +224,9 @@ When a provider's reply gets lost, the obvious fix is to retry, and that is how 
 A contract AI can quote the right passage and still reach the wrong conclusion. In Verity a local model answers, so contract text never leaves the machine. Code checks every quote word for word, and a person makes the call. I turned down fuzzy matching after one quote that was almost right turned out to have a changed number in it, and the decision log says why.
 
 <p>
-  <a href="https://github.com/ghantapavan93/Verity/blob/main/docs/CASEBOOK.md"><b>Read the casebook</b></a>&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/ghantapavan93/Verity/blob/main/DECISIONS.md">What I turned down</a>&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/ghantapavan93/Verity">Code</a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/ghantapavan93/verity/blob/main/docs/CASEBOOK.md"><b>Read the casebook</b></a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/ghantapavan93/verity/tree/main/docs/adr">Design decisions</a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/ghantapavan93/verity">Code</a>&nbsp;&nbsp;&nbsp;&nbsp;
   <sub>Live demo on request</sub>
 </p>
 
@@ -286,8 +286,8 @@ A closed work order does not prove a production line recovered. This agent write
 
 <p>
   <a href="https://efficast-vra.vercel.app"><b>Explore the product</b></a>&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/ghantapavan93/EfficastVRA/blob/main/docs/adr/0002-deterministic-verifier-not-the-llm.md">Why code decides</a>&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/ghantapavan93/EfficastVRA">Code</a>
+  <a href="https://github.com/ghantapavan93/verified-recovery-agent/blob/main/docs/adr/0002-deterministic-verifier-not-the-llm.md">Why code decides</a>&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/ghantapavan93/verified-recovery-agent">Code</a>
 </p>
 
 </details>
@@ -298,13 +298,13 @@ A closed work order does not prove a production line recovered. This agent write
 
 | The question | Where I explored it | The evidence |
 |:---|:---|:---|
-| Can an AI fix look better than it is? | Backstop | [Reviewer FAQ](https://github.com/ghantapavan93/EIP-Proto/blob/main/docs/reviewer-faq.md) |
-| Can a correct quote support a wrong conclusion? | Verity | [Casebook](https://github.com/ghantapavan93/Verity/blob/main/docs/CASEBOOK.md) and [decisions](https://github.com/ghantapavan93/Verity/blob/main/DECISIONS.md) |
+| Can an AI fix look better than it is? | Backstop | [Reviewer FAQ](https://github.com/ghantapavan93/backstop/blob/main/docs/reviewer-faq.md) |
+| Can a correct quote support a wrong conclusion? | Verity | [Casebook](https://github.com/ghantapavan93/verity/blob/main/docs/CASEBOOK.md) and [decisions](https://github.com/ghantapavan93/verity/tree/main/docs/adr) |
 | What should software do with a reply that never came back? | Move Relay | [Build ledger](https://github.com/ghantapavan93/Utility-Connect---Move-Relay/blob/main/docs/AI_BUILD_LEDGER.md) and [architecture](https://github.com/ghantapavan93/Utility-Connect---Move-Relay/blob/main/docs/ARCHITECTURE.md) |
 | What if the server crashes right after a customer pays? | Proof Layer | [Failure ledger](https://github.com/ghantapavan93/Lullaby/blob/main/docs/FAILURE_LEDGER.md) |
 | How do you know a price change landed everywhere? | ShelfTrace | [How it works](https://github.com/ghantapavan93/ShelfTrace/blob/main/HOW_IT_WORKS.md) |
 | How do you fix bad records without breaking the numbers? | Revenue Signal | [Design decisions](https://github.com/ghantapavan93/Mox-Pes/blob/main/docs/decisions.md) |
-| How do you prove a repair worked? | Verified Recovery Agent | [Recovery contract](https://github.com/ghantapavan93/EfficastVRA/blob/main/docs/RECOVERY_CONTRACT.md) |
+| How do you prove a repair worked? | Verified Recovery Agent | [Recovery contract](https://github.com/ghantapavan93/verified-recovery-agent/blob/main/docs/RECOVERY_CONTRACT.md) |
 | What happens when a field crew works offline and two edits collide? | CanopyOps | [Failure map](https://github.com/ghantapavan93/canopyops-uvm-/blob/main/docs/FAILURE-MAP.md) |
 | What should a release gate refuse to say? | Threshold | [Limitations](https://github.com/ghantapavan93/threshold/blob/main/docs/LIMITATIONS.md) |
 
@@ -421,9 +421,9 @@ Here is one of them up close.
 
 | If your team works on | Start with |
 |:---|:---|
-| AI evaluation and trust | [Backstop](https://github.com/ghantapavan93/EIP-Proto)&nbsp;&nbsp; [Verity](https://github.com/ghantapavan93/Verity)&nbsp;&nbsp; [QUANTUM coach](#building-the-coach-at-100-miles-of-summer) |
+| AI evaluation and trust | [Backstop](https://github.com/ghantapavan93/backstop)&nbsp;&nbsp; [Verity](https://github.com/ghantapavan93/verity)&nbsp;&nbsp; [QUANTUM coach](#building-the-coach-at-100-miles-of-summer) |
 | Recovery and reliability | [Move Relay](https://github.com/ghantapavan93/Utility-Connect---Move-Relay)&nbsp;&nbsp; [Proof Layer](https://github.com/ghantapavan93/Lullaby)&nbsp;&nbsp; [Daysheet](https://github.com/ghantapavan93/SoloHorses) |
-| Verifying operations | [ShelfTrace](https://github.com/ghantapavan93/ShelfTrace)&nbsp;&nbsp; [Verified Recovery Agent](https://github.com/ghantapavan93/EfficastVRA)&nbsp;&nbsp; [CanopyOps](https://github.com/ghantapavan93/canopyops-uvm-) |
+| Verifying operations | [ShelfTrace](https://github.com/ghantapavan93/ShelfTrace)&nbsp;&nbsp; [Verified Recovery Agent](https://github.com/ghantapavan93/verified-recovery-agent)&nbsp;&nbsp; [CanopyOps](https://github.com/ghantapavan93/canopyops-uvm-) |
 | Data and decisions | [Revenue Signal](https://github.com/ghantapavan93/Mox-Pes)&nbsp;&nbsp; [Threshold](https://github.com/ghantapavan93/threshold)&nbsp;&nbsp; [Value Shift](https://github.com/ghantapavan93/Ytech) |
 | Business workflows | [ISL Performance Compiler](https://github.com/ghantapavan93/ISL-Performance-Compiler)&nbsp;&nbsp; [NexusWatch](https://github.com/ghantapavan93/NexusWatch-MVP)&nbsp;&nbsp; [Savy Live Ops](https://github.com/ghantapavan93/Sicily) |
 | Consumer products | [Future Vision](https://github.com/ghantapavan93/100-Mos-Future-Vision)&nbsp;&nbsp; [First Scene](https://github.com/ghantapavan93/Ditto-Kinetic-)&nbsp;&nbsp; [FanFlow AI](https://github.com/ghantapavan93/FanFlow-AI) |
