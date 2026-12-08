@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="t d">
 <title id="t">Krowd Guide, founding software engineer</title>
-<desc id="d">Krowd Guide. Founding software engineer, June to December 2025. Live crowd intelligence for venues and events. 12,000+ people reached, field tested at AfroTech Houston. From a blank page to live venues: a founder's idea and a blank page, live heat maps of where crowds build, krowdguard tells attendees where not to go, field tested at afrotech houston, live traffic broke the first setup, kept it running for real events, operators now run the floor on the same signals.</desc>
+<desc id="d">Krowd Guide. Founding software engineer, June 2025 to January 2026. Live crowd intelligence for venues and events. 12,000+ people reached, field tested at AfroTech Houston. From a blank page to live venues: a founder's idea and a blank page, live heat maps of where crowds build, krowdguard tells attendees where not to go, field tested at afrotech houston, live traffic broke the first setup, kept it running for real events, operators now run the floor on the same signals.</desc>
 <defs>
   <pattern id="minor" width="24" height="24" patternUnits="userSpaceOnUse">
     <path d="M24 0H0V24" fill="none" stroke="#83C5DC" stroke-opacity="0.07" stroke-width="1"/>
@@ -171,7 +171,7 @@
 <text x="32.0" y="346.0" class="sans" text-anchor="start" fill="#B4C1CF" style="font-size:13.5px;font-weight:400;" >I was the first engineer. I worked with the founder</text>
 <text x="32.0" y="366.0" class="sans" text-anchor="start" fill="#B4C1CF" style="font-size:13.5px;font-weight:400;" >and the people running the venues, from the first</text>
 <text x="32.0" y="386.0" class="sans" text-anchor="start" fill="#B4C1CF" style="font-size:13.5px;font-weight:400;" >line of code to the night it had to hold.</text>
-<rect x="782.0" y="27" width="146.0" height="24" rx="12" fill="none" stroke="#24364D"/><text x="855.0" y="43.5" class="mono" text-anchor="middle" fill="#B4C1CF" style="font-size:11px;font-weight:400;letter-spacing:1.4px;" >JUN TO DEC 2025</text>
+<rect x="782.0" y="27" width="146.0" height="24" rx="12" fill="none" stroke="#24364D"/><text x="855.0" y="43.5" class="mono" text-anchor="middle" fill="#B4C1CF" style="font-size:11px;font-weight:400;letter-spacing:1.4px;" >JUN 2025–JAN 2026</text>
 <rect x="452" y="66" width="476" height="382" rx="14" fill="#111A26" stroke="#24364D"/>
 <text x="474.0" y="96.0" class="mono" text-anchor="start" fill="#7C8CA1" style="font-size:10.5px;font-weight:700;letter-spacing:1.6px;" >FROM A BLANK PAGE TO LIVE VENUES</text>
 <line x1="474" x2="906" y1="110" y2="110" stroke="#24364D"/>

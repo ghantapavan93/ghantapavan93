@@ -42,7 +42,6 @@ class Target:
 
 TARGETS = [
     Target("Move Relay", "https://utility-connect-move-relay.vercel.app/"),
-    Target("Verity", "https://ivo.pavankg.dev/", on_demand=True),
     Target("ShelfTrace", "https://shelf-trace.vercel.app/"),
     Target("Future Vision", "https://100-mos-future-vision.vercel.app/"),
     Target("Threshold", "https://threshold-bice.vercel.app/"),

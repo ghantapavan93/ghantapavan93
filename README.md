@@ -26,7 +26,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/impact-dark.svg"/>
   <source media="(prefers-color-scheme: light)" srcset="assets/impact-light.svg"/>
-  <img src="assets/impact-dark.svg" width="100%" alt="The people behind the work, in separate groups that are never added together. At work, products I built. Community: 270,000 people in the 100 Miles of Summer community. Product users: 10,000+ subscribers using the QUANTUM coach I built. Reached: 12,000+ people reached by Krowd Guide at live venues. At UNT, research and teaching. Campus: 10,000 people Scrappy AI was built to serve at UNT. Taught: 200+ learners across the 20+ workshops I ran."/>
+  <img src="assets/impact-dark.svg" width="100%" alt="The people behind the work, in separate groups that are never added together. At work, products I built. Community: 270,000 people in the 100 Miles of Summer community. Product users: 5,000 to 10,000 subscribers using the QUANTUM coach I built. Reached: 12,000+ people reached by Krowd Guide at live venues. At UNT, research and teaching. Campus: 10,000 people Scrappy AI was built to serve at UNT. Taught: 200+ learners across the 20+ workshops I ran."/>
 </picture>
 
 <br/>
@@ -45,7 +45,7 @@
 <summary><b>More about how I work</b>, the story behind each strength</summary>
 <br/>
 
-- **I find opportunities inside a business.** I was hired to build the 100 Miles of Summer app, pitched an AI coach, and [QUANTUM](#building-the-coach-at-100-miles-of-summer) now serves 10,000+ subscribers.
+- **I find opportunities inside a business.** I was hired to build the 100 Miles of Summer app, pitched an AI coach, and [QUANTUM](#building-the-coach-at-100-miles-of-summer) now serves 5,000 to 10,000 subscribers.
 - **I learn unfamiliar industries quickly.** [Revenue Signal](https://github.com/ghantapavan93/Mox-Pes) follows a marketing team's lost customers back to the records behind them.
 - **I build across the whole stack.** [Move Relay](https://github.com/ghantapavan93/Utility-Connect---Move-Relay) is a complete product, from the data model to a live demo you can try to break.
 - **I question AI results, including my own.** [Backstop](#products-and-the-systems-behind-them) rejected my own fix when it failed on calls it had never seen. [Verity](https://github.com/ghantapavan93/verity) checks every quote word for word.
@@ -72,7 +72,7 @@ I build the first version fast, with AI beside me, because a working product tea
 
 100 Miles of Summer is a summer challenge where members walk, run or hike 100 miles and cheer each other on along the way. I joined the team to build the app, then pitched the founders on putting an AI coach inside it. They said yes, and I built it from the first line of code to the release.
 
-It is called the **QUANTUM Health Coach**. Today it is live in our iOS and Android apps for more than **10,000 subscribers**, and we are rolling it out in stages to the whole community of **270,000 people**. It is the first AI the company has ever shipped.
+It is called the **QUANTUM Health Coach**. Today it is live in our iOS and Android apps for **5,000 to 10,000 subscribers**, and we are rolling it out in stages to the whole community of **270,000 people**. It is the first AI the company has ever shipped.
 
 <p align="center">
   <a href="https://apps.apple.com/us/app/100milessummer/id6762247223"><img src="assets/app-showcase.png" width="86%" alt="Three screens from the 100 Miles of Summer app: the leaderboard, the home dashboard with miles walked this summer, and community events."/></a>
@@ -364,7 +364,7 @@ I also designed and ran more than 20 workshops for over 200 learners, from first
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/krowd-dark.svg"/>
   <source media="(prefers-color-scheme: light)" srcset="assets/krowd-light.svg"/>
-  <img src="assets/krowd-dark.svg" width="100%" alt="Krowd Guide. Founding software engineer, June to December 2025. Live crowd intelligence for venues and events. 12,000+ people reached, field tested at AfroTech Houston. From a blank page to live venues: a founder's idea and a blank page, live heat maps of where crowds build, KrowdGuard tells attendees where not to go, field tested at AfroTech Houston, live traffic broke the first setup, kept it running for real events, and operators now run the floor on the same signals."/>
+  <img src="assets/krowd-dark.svg" width="100%" alt="Krowd Guide. Founding software engineer, June 2025 to January 2026. Live crowd intelligence for venues and events. 12,000+ people reached, field tested at AfroTech Houston. From a blank page to live venues: a founder's idea and a blank page, live heat maps of where crowds build, KrowdGuard tells attendees where not to go, field tested at AfroTech Houston, live traffic broke the first setup, kept it running for real events, and operators now run the floor on the same signals."/>
 </picture>
 
 KrowdGuard is the agent I built for attendees. As a crowd builds, it tells people which areas to avoid, using the same live signals the operators watch. When live traffic broke the first setup, I stayed with it until it held.
@@ -474,7 +474,6 @@ Here is one of them up close.
 | Live product | Status |
 |---|---|
 | [Move Relay](https://utility-connect-move-relay.vercel.app/) <sub>`utility-connect-move-relay.vercel.app`</sub> | 🟢 up |
-| [Verity](https://ivo.pavankg.dev/) <sub>`ivo.pavankg.dev`</sub> | 🟢 up |
 | [ShelfTrace](https://shelf-trace.vercel.app/) <sub>`shelf-trace.vercel.app`</sub> | 🟢 up |
 | [Future Vision](https://100-mos-future-vision.vercel.app/) <sub>`100-mos-future-vision.vercel.app`</sub> | 🟢 up |
 | [Threshold](https://threshold-bice.vercel.app/) <sub>`threshold-bice.vercel.app`</sub> | 🟢 up |
