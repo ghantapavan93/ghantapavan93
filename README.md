@@ -26,7 +26,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/impact-dark.svg"/>
   <source media="(prefers-color-scheme: light)" srcset="assets/impact-light.svg"/>
-  <img src="assets/impact-dark.svg" width="100%" alt="The people behind the work, in separate groups that are never added together. At work, products I built. Community: 270,000 people in the 100 Miles of Summer community. Product users: 5,000 to 10,000 subscribers using the QUANTUM coach I built. Reached: 12,000+ people reached by Krowd Guide at live venues. At UNT, research and teaching. Campus: 10,000 people Scrappy AI was built to serve at UNT. Taught: 200+ learners across the 20+ workshops I ran."/>
+  <img src="assets/impact-dark.svg" width="100%" alt="The people behind the work, in separate groups that are never added together. At work, products I built. Community: 270,000 people in the 100 Miles of Summer community. Product users: 5,000 to 10,000 subscribers using the QUANTUM coach I built. Reached: 12,000+ people reached by Krowd Guide at live venues. At UNT, research and teaching. Team: 5 people on the core team that built Scrappy AI. Taught: 200+ learners across the 20+ workshops I ran."/>
 </picture>
 
 <br/>
@@ -72,7 +72,7 @@ I build the first version fast, with AI beside me, because a working product tea
 
 100 Miles of Summer is a summer challenge where members walk, run or hike 100 miles and cheer each other on along the way. I joined the team to build the app, then pitched the founders on putting an AI coach inside it. They said yes, and I built it from the first line of code to the release.
 
-It is called the **QUANTUM Health Coach**. Today it is live in our iOS and Android apps for **5,000 to 10,000 subscribers**, and we are rolling it out in stages to the whole community of **270,000 people**. It is the first AI the company has ever shipped.
+It is called the **QUANTUM Health Coach**. Today it is live in our iOS and Android apps for **5,000 to 10,000 subscribers**, and we are rolling it out in stages to the whole community of **270,000 people**.
 
 <p align="center">
   <a href="https://apps.apple.com/us/app/100milessummer/id6762247223"><img src="assets/app-showcase.png" width="86%" alt="Three screens from the 100 Miles of Summer app: the leaderboard, the home dashboard with miles walked this summer, and community events."/></a>
@@ -83,7 +83,7 @@ It is called the **QUANTUM Health Coach**. Today it is live in our iOS and Andro
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/quantum-map-dark.svg"/>
   <source media="(prefers-color-scheme: light)" srcset="assets/quantum-map-light.svg"/>
-  <img src="assets/quantum-map-dark.svg" width="100%" alt="What a member feels, and what I built under it. Miles that show up with no logging, from a wearable sync that never counts a walk twice. Coaching they can trust, from a check on every answer with a safe reply ready. A wearable that stays connected, from account linking that repairs a dropped connection. Problems fixed before anyone notices, from an ops console that shows sync problems first. A coach that only gets better, from a gate that blocks any update that answers worse."/>
+  <img src="assets/quantum-map-dark.svg" width="100%" alt="What a member feels, and what I built under it. Miles that show up with no logging, from a wearable sync built to count each walk once. Coaching they can trust, from a check on every answer with a safe reply ready. A wearable that stays connected, from account linking rebuilt as a multi-stage workflow. Defects that stay fixed, from regression tests written for each recurring defect. A coach that only gets better, from a gate that blocks any update that answers worse."/>
 </picture>
 
 <details>
@@ -93,15 +93,15 @@ It is called the **QUANTUM Health Coach**. Today it is live in our iOS and Andro
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/quantum-xray-dark.svg"/>
   <source media="(prefers-color-scheme: light)" srcset="assets/quantum-xray-light.svg"/>
-  <img src="assets/quantum-xray-dark.svg" width="100%" alt="The engineering beneath the QUANTUM coach, a conceptual view of the live system. Apple Health, Garmin and other wearables feed an activity sync that counts every walk once. QUANTUM writes personal coaching from the member's own activity. An answer check reviews every answer before a member sees it. An approved answer reaches the member, and a rejected one is replaced by a safe reply. Beside the path sit three supporting controls: account linking, an ops console, and a release test gate."/>
+  <img src="assets/quantum-xray-dark.svg" width="100%" alt="The engineering beneath the QUANTUM coach, a conceptual view of the live system. Garmin and Android Health Connect feed an activity sync built to count each walk once. QUANTUM writes personal coaching from the member's own activity. An answer check reviews every answer before a member sees it. An approved answer reaches the member, and a rejected one is replaced by a safe reply. Beside the path sit three supporting controls: account linking, regression tests, and a release test gate."/>
 </picture>
 
 | What a member gets | What I built under it |
 |:---|:---|
-| Miles that show up without logging anything | A sync pipeline for Apple Health, Garmin and other wearables that never counts the same walk twice |
+| Miles that show up without logging anything | A sync pipeline for Garmin and Android Health Connect, built around idempotency and deduplication so a walk is counted once |
 | Coaching they can trust | A check on every answer before a member sees it, with a safe reply ready if one fails |
-| A wearable that stays connected | Account linking that repairs itself when a wearable connection drops |
-| Problems fixed before anyone notices | An ops console that shows the team a sync problem before a member does |
+| A wearable that stays connected | Account linking rebuilt as a multi-stage workflow, raising linking success to ~91% |
+| Defects that stay fixed | Each recurring defect becomes a regression test, with stronger validation and retries |
 | A coach that only gets better | A test gate in our release pipeline that blocks any update that answers worse |
 
 </details>
@@ -335,10 +335,10 @@ At the University of North Texas I helped start the AI First Discovery Initiativ
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/scrappy-dark.svg"/>
   <source media="(prefers-color-scheme: light)" srcset="assets/scrappy-light.svg"/>
-  <img src="assets/scrappy-dark.svg" width="100%" alt="Scrappy AI at the University of North Texas, part of the AI First Discovery Initiative. A real screenshot of the Scrappy assistant beside a photo of me teaching a JavaScript workshop at Discovery Park. Built for a campus community of 10,000, by a five person core team with faculty support. I designed and ran 20+ workshops for 200+ learners. Published in the UNT Digital Library in 2025."/>
+  <img src="assets/scrappy-dark.svg" width="100%" alt="Scrappy AI at the University of North Texas, part of the AI First Discovery Initiative. A real screenshot of the Scrappy assistant beside a photo of me teaching a JavaScript workshop at Discovery Park. Built by a five person core team with faculty support. I designed and ran 20+ workshops for 200+ learners. Published in the UNT Digital Library in 2025."/>
 </picture>
 
-On a five person core team, I helped build **Scrappy AI**, a campus assistant for a community of about 10,000 students, faculty and researchers. It answers from UNT sources and shows where each answer came from, so people can check it for themselves. The part I am proudest of is that people kept using it after I graduated.
+On a five person core team, I helped build **Scrappy AI**, a campus assistant for UNT students, faculty and researchers. It answers from UNT sources and shows where each answer came from, so people can check it for themselves.
 
 I also designed and ran more than 20 workshops for over 200 learners, from first lines of Python and JavaScript to building their own AI projects. Teaching is where I learned to explain a system simply, and I still use that every day.
 
@@ -364,10 +364,10 @@ I also designed and ran more than 20 workshops for over 200 learners, from first
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/krowd-dark.svg"/>
   <source media="(prefers-color-scheme: light)" srcset="assets/krowd-light.svg"/>
-  <img src="assets/krowd-dark.svg" width="100%" alt="Krowd Guide. Founding software engineer, June 2025 to January 2026. Live crowd intelligence for venues and events. 12,000+ people reached, field tested at AfroTech Houston. From a blank page to live venues: a founder's idea and a blank page, live heat maps of where crowds build, KrowdGuard tells attendees where not to go, field tested at AfroTech Houston, live traffic broke the first setup, kept it running for real events, and operators now run the floor on the same signals."/>
+  <img src="assets/krowd-dark.svg" width="100%" alt="Krowd Guide. Founding software engineer, June 2025 to January 2026. Live crowd intelligence for venues and events. 12,000+ people reached, field tested at AfroTech Houston. From a blank page to live venues: a founder's idea and a blank page, live heat maps of where crowds build, KrowdGuard flags risk for operators, field tested at AfroTech Houston, live traffic broke the first setup, kept it running for real events, and operators now run the floor on the same signals."/>
 </picture>
 
-KrowdGuard is the agent I built for attendees. As a crowd builds, it tells people which areas to avoid, using the same live signals the operators watch. When live traffic broke the first setup, I stayed with it until it held.
+KrowdGuard is the AI operations agent I built. As a crowd builds, it flags risky areas from the same live signals the operators watch, and hands decisions to a person. When live traffic broke the first setup, I stayed with it until it held.
 
 <details>
 <summary><b>Where I've built</b>, every role in one table</summary>
@@ -376,7 +376,7 @@ KrowdGuard is the agent I built for attendees. As a crowd builds, it tells peopl
 | Company | Role | What I built |
 |---|---|---|
 | **100 Miles of Summer** | Software Engineer, Full Stack AI<br/><sub>2026 to now</sub> | The iOS and Android apps, the wearable sync pipeline and the QUANTUM Health Coach. I work directly with the founders. |
-| **Krowd Guide** | Founding Software Engineer<br/><sub>2025</sub> | Live crowd intelligence, KrowdGuard for attendees and the operator dashboards used during live events. |
+| **Krowd Guide** | Founding Software Engineer<br/><sub>2025 to 2026</sub> | Live crowd intelligence, the KrowdGuard operations agent and the operator dashboards used during live events. |
 | **University of North Texas** | Outreach and Research Assistant<br/><sub>2023 to 2025</sub> | Scrappy AI and other retrieval assistants for students and faculty, 20+ workshops, and mentoring students through their first AI projects. |
 
 </details>
