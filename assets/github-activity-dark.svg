@@ -416,6 +416,7 @@
 <rect x="917.5" y="112.2" width="10.5" height="10.5" rx="2.2" fill="#24364D" opacity="0.55"/>
 <rect x="917.5" y="125.3" width="10.5" height="10.5" rx="2.2" fill="#24364D" opacity="0.55"/>
 <rect x="917.5" y="138.4" width="10.5" height="10.5" rx="2.2" fill="#24364D" opacity="0.55"/>
+<rect x="917.5" y="151.5" width="10.5" height="10.5" rx="2.2" fill="#24364D" opacity="0.55"/>
 <g class="motion"><rect x="236.30000000000004" y="82" width="14.5" height="97.1" rx="3" fill="#E9A16D" opacity="0"><animate attributeName="x" values="234.30000000000004;915.5" dur="7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.16;.16;0" keyTimes="0;.08;.92;1" dur="7s" repeatCount="indefinite"/></rect></g>
 <text x="236.3" y="201.1" class="mono" text-anchor="start" fill="#7C8CA1" style="font-size:10px;font-weight:400;" >less</text>
 <rect x="270.3" y="192.10000000000002" width="10.5" height="10.5" rx="2.2" fill="#24364D" opacity="0.55"/>
